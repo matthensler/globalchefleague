@@ -65,7 +65,7 @@ PRESS_LOGOS = [("la-times.png", "Los Angeles Times"), ("chicago-tribune.png", "C
 NATIONALS_PARTNERS = [("hofbrauhaus.png", "Hofbräuhaus Las Vegas"), ("breakthru.png", "Breakthru Beverage"), ("fresh-and-less.png", "Fresh and Less Market"),
                       ("boxed-water.png", "Boxed Water"), ("red-bull.png", "Red Bull"), ("food-beverage-magazine.png", "Food & Beverage Magazine")]
 
-STAGES = [("01", "Local Battle", "Chefs compete in cities across the globe. A mystery ingredient basket, often featuring a sponsor's hero product, kicks off each event. 45 minutes. Full kitchen. Live audience.", ""),
+STAGES = [("01", "Local Battle", "Chefs compete in cities across the globe. A mystery ingredient basket or a pantry run, often featuring a sponsor's hero product, kicks off each event. 45 minutes. Full kitchen. Live audience.", ""),
           ("02", "World Battle", "City champions advance to the World Battle. One chef. One title. The World Battle champion is crowned on stage in front of thousands, with your brand written into every moment of the journey.", "gold")]
 
 # ------------------------------------------------------------------

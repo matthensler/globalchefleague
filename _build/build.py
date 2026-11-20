@@ -268,7 +268,7 @@ def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld
       <div class="foot-col"><div class="eyebrow">Programs</div><a href="{r}chef-battle/">Chef Battle</a><a href="{r}chef-battle/nationals/">Chef Battle Nationals</a><a href="{r}chef-relief/">Chef Relief</a></div>
       <div class="foot-col"><div class="eyebrow">Questions</div><a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a><a href="{r}terms/">Terms &amp; Conditions</a><a href="{r}privacy/">Privacy Policy</a></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="year">{YEAR}</span> Global Chef League</span><span>GlobalChefLeague.com</span></div>
+    <div class="foot-bottom"><span>© <span id="year">{YEAR}</span> Global Chef League</span><span>A <a href="https://hoptoit.events" target="_blank" rel="noopener">Hop To It</a> Production</span></div>
   </div>
 </footer>'''
     else:
@@ -290,7 +290,7 @@ def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld
       <div class="foot-col"><div class="eyebrow">Legal</div><a href="{r}terms/">Terms &amp; Conditions</a><a href="{r}privacy/">Privacy Policy</a><a href="{r}directory-disclaimer/">Directory Disclaimer</a></div>
       <div class="foot-col"><div class="eyebrow">The League</div><a href="{r}competitions/">Chef Battle</a><a href="{r}competitions/#world-chef-cup">World Chef Cup</a><span>ChefCon</span></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="year">{YEAR}</span> Global Chef League</span><span>GlobalChefLeague.com</span></div>
+    <div class="foot-bottom"><span>© <span id="year">{YEAR}</span> Global Chef League</span><span>A <a href="https://hoptoit.events" target="_blank" rel="noopener">Hop To It</a> Production</span></div>
   </div>
 </footer>'''
     gtm_head = (f"""<!-- Google Tag Manager -->
@@ -1116,6 +1116,7 @@ def sitemap():
 exec(open(Path(__file__).parent / "chefbattle.py", encoding="utf-8").read())
 exec(open(Path(__file__).parent / "chefrelief.py", encoding="utf-8").read())
 exec(open(Path(__file__).parent / "sweepstakes.py", encoding="utf-8").read())
+exec(open(Path(__file__).parent / "markets.py", encoding="utf-8").read())
 
 if __name__ == "__main__":
     if LANDING_MODE:
@@ -1128,6 +1129,7 @@ if __name__ == "__main__":
         chef_battle_pages()
         chef_relief_page()
         sweepstakes_pages()
+        market_pages()
     else:
         home(); directory()
         for c in MEMBERS + CHEFS: profile(c)
