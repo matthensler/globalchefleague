@@ -23,7 +23,7 @@ def sweepstakes_pages():
                 '<div class="t">Entry Form Coming Soon<span class="dot">.</span></div>'
                 f'<p>The entry form will appear right here. Questions? Email <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>.</p></div>')
     legal = ('No purchase or donation necessary. A purchase or donation will not increase your chances of winning. '
-             'Void where prohibited. Open worldwide to entrants 18 and older (or the age of majority where they live). Sweepstakes runs November 28 to December 15, 2026 (Pacific Time). See <a href="' + rules + '">Official Rules</a> '
+             'Void where prohibited. Open worldwide where sweepstakes are permitted by law, to entrants 18 and older (or the age of majority where they live). Sweepstakes runs November 28 to December 15, 2026 (Pacific Time). See <a href="' + rules + '">Official Rules</a> '
              'for entry deadlines, prize details, and winner selection.')
     movement = [("Compete", "Take on fellow chefs in Chef Battle and pursue the World Chef Cup."),
                 ("Connect", "Build your professional profile and become part of a global culinary community."),

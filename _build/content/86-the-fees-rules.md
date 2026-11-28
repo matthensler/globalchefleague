@@ -2,7 +2,7 @@
 
 ## 1. ELIGIBILITY
 
-The Global Chef League 86 THE FEES! Sweepstakes (“Sweepstakes”) is open to individuals worldwide who are eighteen (18) years of age or older, or the age of majority in their country, state or province of residence if older, at the time of entry.
+The Global Chef League 86 THE FEES! Sweepstakes (“Sweepstakes”) is open to individuals worldwide, in countries and jurisdictions where sweepstakes are legally permitted, who are eighteen (18) years of age or older, or the age of majority in their country, state or province of residence if older, at the time of entry. Entrants are responsible for confirming that participation is permitted where they live.
 
 Employees, contractors, directors and officers of Sponsor and its respective parent companies, subsidiaries, affiliates, advertising agencies, promotional partners and other organizations involved in the administration, development, fulfillment or execution of the Sweepstakes, as well as their immediate family members and individuals residing in the same household, are not eligible to enter or win.
 
