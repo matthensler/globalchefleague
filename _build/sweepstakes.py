@@ -5,7 +5,7 @@
 #   None = the entry section shows a "form opens soon" card instead of the form.
 SWEEP_FORM = None
 # SWEEP_EMBED: paste the sweepstakes software's embed code here (a """...""" string). Takes priority over SWEEP_FORM.
-SWEEP_EMBED = None
+SWEEP_EMBED = """<div id="103790-ymju9hgc" class="sw_container"><script type="text/javascript" src="https://sweepwidget.com/w/j/w_init.js"></script></div>"""  # SweepWidget
 SWEEP_SHARE = "assets/img/share/share-86-the-fees.jpg"
 
 def sweepstakes_pages():
