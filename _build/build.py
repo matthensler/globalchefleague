@@ -21,6 +21,7 @@ from pathlib import Path
 SITE_URL      = "https://www.globalchefleague.com"    # used for canonical links + sitemap
 STRIPE_LINK   = "https://buy.stripe.com/aFa4gB5Kd0nX3OP5Y89ws02"
 GTM_ID        = "GTM-PDL674QJ"   # Google Tag Manager container. "" to turn off.
+GA4_ID        = "G-BXGJ6DNLDR"   # Google Analytics 4, loaded directly. Don't also add a GA4 tag for this ID inside GTM (double counting).
 LANDING_MODE  = True   # True = recruitment landing page only (pre-launch). False = full 9-page site.
 FORM_CONTACT  = "https://formspree.io/f/REPLACE_CONTACT_FORM_ID"
 FORM_PROFILE  = "https://formspree.io/f/REPLACE_PROFILE_FORM_ID"
@@ -312,6 +313,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }})(window,document,'script','dataLayer','{GTM_ID}');</script>
 <!-- End Google Tag Manager -->
 """ if GTM_ID else "")
+    if GA4_ID:
+        gtm_head += f"""<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA4_ID}');</script>
+"""
     gtm_body = (f"""<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
