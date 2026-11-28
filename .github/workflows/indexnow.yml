@@ -1,0 +1,57 @@
+# Tells Bing (and other IndexNow search engines) about changed pages after each push to main.
+# Run it by hand from the Actions tab ("Run workflow") to submit every page in sitemap.xml.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "sitemap.xml"]
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Wait for GitHub Pages to publish
+        run: sleep 120
+
+      - name: Submit URLs to IndexNow
+        env:
+          KEY: f53f997e0616d5f4bf36736fc0cde0e8
+          HOST: www.globalchefleague.com
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.request
+          key, host = os.environ["KEY"], os.environ["HOST"]
+          site = f"https://{host}/"
+          listed = re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml", encoding="utf-8").read())
+          if os.environ["EVENT"] == "workflow_dispatch":
+              urls = listed
+          else:
+              changed = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"],
+                                       capture_output=True, text=True).stdout.split()
+              urls = []
+              for f in changed:
+                  if f == "index.html":
+                      u = site
+                  elif f.endswith("/index.html"):
+                      u = site + f[: -len("index.html")]
+                  else:
+                      continue
+                  if u in listed:          # only pages that are meant to be public
+                      urls.append(u)
+          if not urls:
+              print("No public pages changed; nothing to submit.")
+              raise SystemExit
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"{site}{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req) as r:
+              print("IndexNow response:", r.status)
+          print("Submitted:", *urls, sep="\n  ")
+          PY
