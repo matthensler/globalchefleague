@@ -24,6 +24,7 @@ GTM_ID        = "GTM-PDL674QJ"   # Google Tag Manager container. "" to turn off.
 LANDING_MODE  = True   # True = recruitment landing page only (pre-launch). False = full 9-page site.
 FORM_CONTACT  = "https://formspree.io/f/REPLACE_CONTACT_FORM_ID"
 FORM_PROFILE  = "https://formspree.io/f/REPLACE_PROFILE_FORM_ID"
+SOCIAL = [("Instagram", "https://www.instagram.com/globalchefleague/"), ("Facebook", "https://www.facebook.com/globalchefleague")]
 CONTACT_EMAIL = "hello@globalchefleague.com"
 BASE_PATH     = "/"   # site root path. "/" for a custom domain (globalchefleague.com).
                       # For a github.io project URL use "/REPO-NAME/". Only the 404 page uses this.
@@ -230,6 +231,16 @@ LANDING_NAV = [("Sample Profile", "#profile"), ("Chef Battle", "chef-battle/"), 
 # (e.g. the Find a Chef directory once there are enough member profiles).
 EXTRA_PAGES = {"directory": False, "membership": False, "about": False, "contact": False}
 
+
+SOCIAL_ICONS = {
+    "Instagram": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>',
+    "Facebook": '<svg viewBox="4 3.5 16 18" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>',
+}
+
+def social_links():
+    return '<div class="foot-social">' + "".join(
+        f'<a href="{u}" target="_blank" rel="noopener" aria-label="Global Chef League on {n}">{SOCIAL_ICONS[n]}</a>' for n, u in SOCIAL) + '</div>'
+
 def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld=None, crumbs=None):
     minimal = LANDING_MODE
     depth = path.count("/")  # "chefs/maria-santos/index.html" -> 2
@@ -263,7 +274,7 @@ def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld
         footer = f'''<footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div><img src="{r}assets/img/gcl-logo-stacked-white.svg" alt="Global Chef League" width="115" height="96"><p class="foot-tag">Compete. Get Discovered. Get Booked.</p></div>
+      <div><img src="{r}assets/img/gcl-logo-stacked-white.svg" alt="Global Chef League" width="115" height="96"><p class="foot-tag">Compete. Get Discovered. Get Booked.</p>{social_links()}</div>
       <div class="foot-col"><div class="eyebrow">The League</div><a href="{e(STRIPE_LINK)}">Become a League Chef — $25/Year</a><a href="{r}#profile">See a Sample Profile</a><a href="{r}#faq">FAQ</a>{foot_extra}</div>
       <div class="foot-col"><div class="eyebrow">Programs</div><a href="{r}chef-battle/">Chef Battle</a><a href="{r}chef-battle/nationals/">Chef Battle Nationals</a><a href="{r}chef-relief/">Chef Relief</a></div>
       <div class="foot-col"><div class="eyebrow">Questions</div><a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a><a href="{r}terms/">Terms &amp; Conditions</a><a href="{r}privacy/">Privacy Policy</a></div>
@@ -285,7 +296,7 @@ def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld
         footer = f'''<footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div><img src="{r}assets/img/gcl-logo-stacked-white.svg" alt="Global Chef League" width="115" height="96"><p class="foot-tag">Compete. Get Discovered. Get Booked.</p></div>
+      <div><img src="{r}assets/img/gcl-logo-stacked-white.svg" alt="Global Chef League" width="115" height="96"><p class="foot-tag">Compete. Get Discovered. Get Booked.</p>{social_links()}</div>
       <div class="foot-col"><div class="eyebrow">Explore</div><a href="{r}chefs/">Find a Chef</a><a href="{r}competitions/">Competitions</a><a href="{r}membership/">Membership</a><a href="{r}about/">About</a><a href="{r}contact/">Contact</a></div>
       <div class="foot-col"><div class="eyebrow">Legal</div><a href="{r}terms/">Terms &amp; Conditions</a><a href="{r}privacy/">Privacy Policy</a><a href="{r}directory-disclaimer/">Directory Disclaimer</a></div>
       <div class="foot-col"><div class="eyebrow">The League</div><a href="{r}competitions/">Chef Battle</a><a href="{r}competitions/#world-chef-cup">World Chef Cup</a><span>ChefCon</span></div>
@@ -606,7 +617,8 @@ def landing():
            "sport": "Food sport (competitive cooking)",
            "description": "Global Chef League gives chefs more ways to compete, get discovered and get booked, through Chef Battle live cooking competitions and League Chef profiles.",
            "subOrganization": [{"@type": "Organization", "name": "Chef Battle", "url": SITE_URL.rstrip("/") + "/chef-battle/"},
-                               {"@type": "Organization", "name": "Chef Relief", "url": SITE_URL.rstrip("/") + "/chef-relief/"}]}
+                               {"@type": "Organization", "name": "Chef Relief", "url": SITE_URL.rstrip("/") + "/chef-relief/"}],
+           "sameAs": [u for _, u in SOCIAL]}
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Global Chef League", "url": SITE_URL.rstrip("/") + "/"}
     page("index.html", "Global Chef League | Compete. Get Discovered. Get Booked.",
          "Join Global Chef League for $25/year. Compete in Chef Battle, get your own chef profile, and get booked directly with no booking commissions.",
