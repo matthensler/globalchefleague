@@ -1,260 +1,258 @@
-# GLOBAL CHEF LEAGUE SWEEPSTAKES
+**NO PURCHASE, PAYMENT, MEMBERSHIP OR DONATION NECESSARY TO ENTER OR WIN. A PURCHASE, PAYMENT OR DONATION WILL NOT INCREASE YOUR CHANCES OF WINNING. VOID WHERE PROHIBITED BY LAW.**
 
-**86 WINNERS. ZERO EXCUSES.**
+## 1. ELIGIBILITY
 
-**NO PURCHASE OR PAYMENT NECESSARY TO ENTER OR WIN. A PURCHASE WILL NOT INCREASE YOUR CHANCES OF WINNING. VOID WHERE PROHIBITED BY LAW.**
+The Global Chef League 86 THE FEES! Sweepstakes (“Sweepstakes”) is open only to legal residents of the fifty (50) United States and the District of Columbia who are eighteen (18) years of age or older at the time of entry.
 
-### 1. Sweepstakes Overview
+Employees, contractors, directors and officers of Sponsor and its respective parent companies, subsidiaries, affiliates, advertising agencies, promotional partners and other organizations involved in the administration, development, fulfillment or execution of the Sweepstakes, as well as their immediate family members and individuals residing in the same household, are not eligible to enter or win.
 
-The Global Chef League Sweepstakes (“Sweepstakes”) is sponsored by Playbook Group, parent company of Global Chef League (“Sponsor”).
+The Sweepstakes is subject to all applicable federal, state and local laws and regulations and is void where prohibited or restricted by law.
 
-The Sweepstakes offers eligible participants the opportunity to win complimentary Global Chef League memberships.
+## 2. SPONSOR
 
-A total of eighty-six (86) winners will be selected:
+The Sweepstakes is sponsored and administered by Playbook Group (“Sponsor”) on behalf of Global Chef League.
 
-- Ten (10) Lifetime Global Chef League Membership winners.
-- Seventy-six (76) One-Year Global Chef League Membership winners.
+All questions, comments, inquiries or complaints regarding the Sweepstakes should be directed to hello@globalchefleague.com.
 
-By participating, entrants agree to comply with these Official Rules and the decisions of Sponsor regarding Sweepstakes administration, subject to applicable law.
+## 3. SWEEPSTAKES PERIOD
 
-### 2. Eligibility
+The Sweepstakes begins on November 28, 2026, at 12:00:01 a.m. Pacific Time (“PT”) and ends on December 15, 2026, at 11:59:59 p.m. PT (“Sweepstakes Period”).
 
-The Sweepstakes is open to legal residents of the fifty (50) United States and the District of Columbia who are eighteen (18) years of age or older at the time of entry.
+All eligible entries must be received during the Sweepstakes Period. Sponsor’s designated computer system shall serve as the official timekeeping device for the Sweepstakes.
 
-No professional culinary experience, employment in the restaurant industry, or existing Global Chef League membership is required.
+Sponsor reserves the right to modify, suspend or terminate the Sweepstakes Period when reasonably necessary and permitted by applicable law.
 
-Employees, officers, directors, contractors, and representatives of Sponsor, its affiliated companies, and agencies involved in administering the Sweepstakes, together with their immediate family members and household members, are ineligible.
+## 4. HOW TO ENTER
 
-The Sweepstakes is subject to all applicable federal, state, and local laws and regulations and is void where prohibited.
+During the Sweepstakes Period, eligible individuals may enter by visiting https://www.globalchefleague.com/sweepstakes or accessing the official Sweepstakes entry form through Global Chef League’s website, social media channels or other authorized promotional communications.
 
-### 3. Sweepstakes Entry Period
+Entrants must complete and submit the official entry form, provide all required information and agree to these Official Rules.
 
-The Sweepstakes begins on **Sunday, November 15, 2026, at 12:00:01 AM Pacific Time** and ends on **Monday, December 14, 2026, at 11:59:59 PM Pacific Time** (“Sweepstakes Period”).
+All information submitted must be accurate, complete and truthful.
 
-All entries, including bonus entries, must be received during the Sweepstakes Period to be eligible.
+No purchase, paid membership, payment or charitable donation is required to enter or win.
 
-Sponsor's designated timekeeping system will serve as the official clock.
+Incomplete, inaccurate, fraudulent, automated or otherwise invalid entries may be disqualified at Sponsor’s discretion.
 
-### 4. How to Enter
+## 5. ADDITIONAL ENTRIES
 
-To enter the Sweepstakes, eligible individuals must:
+Entrants may have opportunities to earn additional entries by completing qualifying activities identified on the official Sweepstakes entry page.
 
-1. Visit https://globalchefleague.com/sweepstakes.
-2. Complete the official Sweepstakes registration form.
-3. Provide their name, valid email address, and any other required eligibility information.
-4. Confirm they are at least eighteen (18) years old and agree to these Official Rules.
-5. Submit their registration during the Sweepstakes Period.
+Additional entries will be awarded in accordance with the instructions and entry limits communicated for each qualifying activity.
 
-Each eligible participant may complete one (1) initial registration.
+All qualifying activities must be completed during the Sweepstakes Period. No purchase, payment or donation is required to earn additional entries.
 
-**Bonus Entries**
+Entrants are prohibited from using automated entry systems, bots, scripts, multiple identities, fraudulent email addresses or other methods designed to circumvent the entry process or obtain unauthorized additional entries.
 
-Following initial registration, participants may earn additional Sweepstakes entries by completing qualifying activities offered through the official Sweepstakes platform.
+Sponsor reserves the right to verify all entries and disqualify any entrant suspected of manipulating or abusing the entry process.
 
-Qualifying activities may include:
+## 6. WINNER SELECTION AND ODDS OF WINNING
 
-- Visiting designated Global Chef League website pages.
-- Completing designated surveys or promotional activities.
-- Exploring designated Global Chef League membership information.
-- Other eligible activities identified within the Sweepstakes platform.
+On or about December 16, 2026, Sponsor will conduct a random drawing from all eligible entries received during the Sweepstakes Period.
 
-The number of bonus entries awarded for each activity and any per-action limits will be disclosed in the Sweepstakes platform.
+A total of eighty-six (86) potential winners will be selected, consisting of ten (10) lifetime membership winners and seventy-six (76) one-year membership winners.
 
-Certain activities may be completed only once, while others may be repeatable, as indicated in the platform.
+Odds of winning depend on the total number of eligible entries received and the number of valid entries submitted by each entrant.
 
-There is no overall entry limit unless otherwise specified in the Sweepstakes platform.
+Limit one (1) prize per individual.
 
-Where required by applicable law, participants will be offered a free alternative method to obtain equivalent bonus entries without completing promotional activities. Instructions and applicable limits will be disclosed in the Sweepstakes platform.
+All decisions regarding eligibility, entry validity, winner selection and prize fulfillment shall be made by Sponsor and shall be final and binding, subject to applicable law.
 
-**Social Media Restrictions**
+## 7. PRIZES
 
-Participants are not required or incentivized to share, repost, tag other individuals, or otherwise publicize the Sweepstakes through Facebook or Instagram.
+A total of eighty-six (86) Global Chef League memberships will be awarded as follows:
 
-Sharing, reposting, or tagging others on Meta platforms will not award additional Sweepstakes entries.
+**Grand Prizes — Ten (10) Winners**
 
-**No Purchase Necessary**
+Each Grand Prize winner will receive one (1) complimentary lifetime membership to Global Chef League.
 
-No purchase, payment, membership fee, merchandise purchase, or charitable donation is required to enter or win.
+Lifetime membership provides access to applicable Global Chef League membership benefits without recurring standard membership dues for as long as Global Chef League continues to operate and offer the applicable membership program.
 
-Purchasing Global Chef League merchandise, joining Global Chef League as a paying member, or making a donation to Chef Relief will not increase the chances of winning.
+**Additional Prizes — Seventy-Six (76) Winners**
 
-Sponsor reserves the right to verify completion of qualifying activities and disqualify fraudulent, automated, duplicate, or otherwise invalid entries.
+Each additional prize winner will receive one (1) complimentary one-year membership to Global Chef League.
 
-### 5. Sweepstakes Prizes
+The one-year membership will remain valid for twelve (12) months from the date of membership activation.
 
-A total of eighty-six (86) prizes will be awarded.
+Complimentary memberships may include access to applicable membership benefits, including:
 
-**Grand Prizes — 10 Winners**
+- Global Chef League professional membership.
+- Professional chef directory participation.
+- Culinary networking opportunities.
+- Eligible Chef Battle competition opportunities.
+- Industry events and professional development opportunities.
+- Awards, recognition and other applicable member programs.
+- Additional membership benefits made available by Global Chef League.
 
-Ten (10) winners will each receive one (1) complimentary Lifetime Global Chef League Membership.
+All membership benefits are subject to applicable program terms, eligibility requirements, availability and participation guidelines.
 
-A Lifetime Membership remains valid for the lifetime of the individual winner, provided the Global Chef League membership program continues to operate and the winner remains in compliance with applicable membership terms.
+Membership does not guarantee acceptance into any competition, event, award program or other opportunity.
 
-A Lifetime Membership does not guarantee the perpetual operation of Global Chef League or any particular membership benefit.
+Prizes do not include travel, transportation, accommodations, meals, merchandise, event admission or other incidental expenses unless expressly included in the applicable membership benefits.
 
-**Additional Prizes — 76 Winners**
+## 8. PRIZE CONDITIONS
 
-Seventy-six (76) winners will each receive one (1) complimentary One-Year Global Chef League Membership.
+All prizes are non-transferable, non-refundable and may not be exchanged for cash, credit or other compensation.
 
-Each One-Year Membership will remain valid for twelve (12) consecutive months beginning upon activation.
+Prizes may not be sold, assigned or transferred to another individual.
 
-One-Year Memberships will not automatically renew as paid memberships without the winner's affirmative authorization.
+Sponsor reserves the right to substitute a prize of equal or greater value if an advertised prize becomes unavailable for reasons beyond Sponsor’s reasonable control.
 
-**General Prize Conditions**
+Global Chef League reserves the right to modify, discontinue or introduce membership benefits, programs, services and opportunities in accordance with its applicable membership terms.
 
-All memberships are subject to Global Chef League membership terms and conditions.
+Complimentary membership does not guarantee that specific membership benefits will remain available indefinitely.
 
-Prizes are nontransferable and cannot be exchanged for cash.
+No automatic paid renewal or financial obligation will result from accepting a complimentary membership. Winners of one-year memberships may elect to renew their memberships at the applicable membership rate following expiration.
 
-Sponsor reserves the right to substitute a prize of equal or greater value if a stated prize becomes unavailable.
+## 9. WINNER NOTIFICATION AND PRIZE ACCEPTANCE
 
-### 6. Winner Selection and Odds
+Potential winners will be notified by email using the email address provided at the time of entry.
 
-The official random drawing will take place on or about **Tuesday, December 15, 2026**.
+Each entrant is responsible for monitoring their email account, including spam and junk mail folders, for communications regarding the Sweepstakes.
 
-Winners will be selected through random drawings conducted by Sponsor or its designated Sweepstakes administrator.
+Potential winners may be required to confirm their eligibility, verify their identity, accept the prize and complete any applicable membership registration requirements.
 
-Winners will be selected in the following order:
+If a potential winner cannot be contacted, fails to respond within fifteen (15) calendar days of the initial notification, declines the prize, provides inaccurate information or is otherwise determined to be ineligible, the potential winner may forfeit the prize.
 
-1. Ten (10) eligible participants will be randomly selected to receive Lifetime Global Chef League Memberships.
-2. All entries associated with those ten winners will be removed from subsequent drawings.
-3. Seventy-six (76) additional eligible participants will be randomly selected to receive One-Year Global Chef League Memberships.
+Sponsor reserves the right to select an alternate winner through a random drawing from the remaining eligible entries.
 
-Each participant may win a maximum of one (1) prize.
+A potential winner is not considered an official winner until eligibility has been verified and all applicable prize acceptance requirements have been satisfied.
 
-**Odds of Winning**
+## 10. TAXES AND INCIDENTAL EXPENSES
 
-The odds of winning depend on the total number of eligible entries received and the number of valid entries earned by each participant.
+All applicable federal, state and local taxes associated with the receipt, acceptance or use of a prize are the sole responsibility of the winner.
 
-Participants who earn additional eligible entries will have proportionately greater chances of winning than participants with fewer entries.
+Any expenses not expressly identified as part of a prize are the responsibility of the winner.
 
-Sponsor's decisions regarding eligibility, entry validation, and winner selection are final, subject to applicable law.
+Sponsor may require a winner to provide documentation necessary to comply with applicable tax reporting or regulatory requirements, including an IRS Form W-9, where applicable.
 
-### 7. Winner Notification and Prize Claim
+## 11. VERIFICATION OF ELIGIBILITY
 
-Potential winners will be notified by email using the email address provided during registration.
+Sponsor reserves the right to verify the eligibility of any entrant or potential winner.
 
-Potential winners must respond within seven (7) calendar days of the initial notification and complete any reasonably required verification.
+Potential winners may be required to complete and return an Affidavit of Eligibility, Liability Release, Publicity Release, Prize Acceptance Form or other documentation reasonably required by Sponsor and permitted by applicable law.
 
-If a potential winner cannot be contacted, fails to respond, is determined to be ineligible, or otherwise fails to comply with these Official Rules, the prize may be forfeited and an alternate winner may be randomly selected.
+Failure to comply with these requirements or these Official Rules may result in disqualification and forfeiture of the prize, except where prohibited by applicable law.
 
-Sponsor may require winners to complete eligibility verification, a liability release, or other documentation where legally permitted.
+## 12. PUBLICITY, LIKENESS AND PROMOTIONAL RIGHTS
 
-Membership prizes will be activated following verification and acceptance.
+Except where prohibited by applicable law, by accepting a prize, each winner grants Sponsor, Global Chef League and their respective affiliates, partners, representatives, agents, licensees and authorized third parties a worldwide, perpetual, irrevocable, royalty-free and non-exclusive right to use, reproduce, publish, display, distribute, edit and otherwise utilize the winner’s name, likeness, image, photograph, voice, video footage, professional title, biographical information, statements, testimonials and voluntarily submitted content for advertising, marketing, publicity, promotional, editorial and commercial purposes.
 
-### 8. Global Chef League Membership Terms
+Such rights may be exercised across any media or communication channel, whether now existing or developed in the future, including but not limited to websites, social media, digital advertising, email marketing, print publications, press releases, promotional materials, presentations and event-related communications.
 
-Membership prizes are subject to the Global Chef League membership terms and conditions.
+The winner acknowledges and agrees that such use may occur without further notice, approval, inspection, compensation, payment, royalties or other consideration, except where required by applicable law.
 
-Membership benefits may include:
+Sponsor shall have no obligation to use any such materials or information.
 
-- Access to Global Chef League member profiles and directory features.
-- Eligibility to apply for participation in Chef Battle competitions.
-- Access to designated membership opportunities and benefits.
-- Other features and benefits made available through Global Chef League.
+To the fullest extent permitted by applicable law, the winner waives any right to inspect or approve the finished materials and releases Sponsor and its authorized representatives from claims arising from the authorized use of such materials under this provision.
 
-Membership does not guarantee selection to compete in Chef Battle, availability of competitions in a particular geographic area, employment, restaurant bookings, compensation, or access to any particular event.
+Where separate consent is required by applicable law, Sponsor will obtain such consent before using the applicable materials.
 
-Sponsor may modify membership features and benefits in accordance with the applicable membership terms.
+## 13. PRIVACY AND USE OF INFORMATION
 
-### 9. Taxes and Expenses
+Information collected in connection with the Sweepstakes may be used to administer the Sweepstakes, verify eligibility, contact entrants, notify winners, fulfill prizes and prevent fraudulent activity.
 
-Winners are solely responsible for any applicable federal, state, or local taxes associated with receiving or using a prize.
+Entrants may also be provided with opportunities to receive communications regarding Global Chef League, Chef Battle, industry events, membership opportunities, culinary programs and related initiatives.
 
-Any expenses not expressly included in the prize description are the responsibility of the winner.
+Consent to receive optional promotional communications is not required to enter or win the Sweepstakes.
 
-Sponsor may require tax documentation where applicable by law.
+Entrants may unsubscribe from promotional email communications at any time using the unsubscribe mechanism provided in such communications.
 
-### 10. Publicity
+Personal information will be handled in accordance with applicable privacy laws and Global Chef League’s applicable Privacy Policy.
 
-Except where prohibited by law, acceptance of a prize constitutes permission for Sponsor to use a winner's name, city and state of residence, and prize information for Sweepstakes-related promotional purposes without additional compensation.
+Questions regarding the collection or use of personal information may be directed to hello@globalchefleague.com.
 
-Any use of a winner's photograph, likeness, testimonial, or other personal content will be subject to applicable law and any required consent.
+## 14. SOCIAL MEDIA PLATFORM DISCLAIMER
 
-### 11. Privacy and Marketing Communications
+The Sweepstakes is in no way sponsored, endorsed, administered by or associated with Facebook, Instagram, Meta Platforms, Inc., LinkedIn or any other third-party social media platform through which the Sweepstakes may be promoted.
 
-Personal information collected in connection with the Sweepstakes will be handled in accordance with Sponsor's Privacy Policy, available at:
+By entering, each entrant acknowledges that they are providing information to Sponsor and not to any third-party social media platform.
 
-https://globalchefleague.com/privacy
+To the fullest extent permitted by applicable law, each entrant releases Facebook, Instagram, Meta Platforms, Inc., LinkedIn and other applicable social media platforms from claims arising out of or relating to participation in the Sweepstakes.
 
-Information collected may be used to administer the Sweepstakes, verify eligibility, contact potential winners, and fulfill prizes.
+Questions, comments or complaints regarding the Sweepstakes must be directed to Sponsor at hello@globalchefleague.com and not to any social media platform.
 
-Participants may separately choose to receive Global Chef League news, competition announcements, membership opportunities, merchandise updates, and other promotional communications.
+Sharing a Sweepstakes promotion on a personal Facebook timeline, sharing on a friend’s timeline or tagging friends on Facebook is not required or permitted as a method of earning entries.
 
-Consent to receive promotional communications is optional and is not required to enter or win.
+## 15. LIMITATION OF LIABILITY
 
-Participants who opt in may unsubscribe from marketing communications at any time.
+To the fullest extent permitted by applicable law, Sponsor, Global Chef League and their respective parent companies, subsidiaries, affiliates, officers, directors, employees, contractors, agents, representatives, promotional partners and service providers (“Released Parties”) shall not be responsible for:
 
-### 12. Optional Surveys and Culinary Submissions
+- Lost, late, incomplete, inaccurate, misdirected or undeliverable entries.
+- Technical failures, website interruptions, network outages or computer malfunctions.
+- Unauthorized human or electronic intervention in the entry process.
+- Errors in Sweepstakes administration, promotional materials, winner selection or prize fulfillment.
+- Email delivery failures or other communication interruptions.
+- Unauthorized access to, alteration of or interference with Sweepstakes entries.
+- Losses or damages arising from participation in the Sweepstakes or acceptance or use of any prize, except where liability cannot lawfully be excluded.
 
-Participants may be invited to provide optional information regarding their culinary background, restaurant affiliations, menus, signature dishes, interest in Chef Battle competitions, restaurant industry nights, or support for Chef Relief.
+To the extent permitted by applicable law, prizes are provided “as is” and without warranties of any kind, whether express or implied, except as expressly stated in these Official Rules or applicable membership terms.
 
-Responses to optional questions are not required for initial registration.
+Nothing in these Official Rules shall exclude or limit liability where such exclusion or limitation is prohibited by applicable law.
 
-If a designated survey qualifies for bonus entries, the available entry opportunities and any free alternative method will be disclosed in the Sweepstakes platform.
+## 16. RELEASE AND WAIVER
 
-Submission of menus, photographs, recipes, or other original materials does not transfer ownership of those materials to Sponsor.
+By participating in the Sweepstakes, each entrant, on behalf of themselves and their heirs, assigns and legal representatives, agrees, to the extent permitted by applicable law, to release and hold harmless the Released Parties from claims, demands, actions, losses, damages, liabilities, costs or expenses arising out of or relating to:
 
-Sponsor will obtain any additional permissions required before using submitted materials for public promotional or commercial purposes.
+a. Participation in any aspect of the Sweepstakes.
 
-Participation in the Sweepstakes does not automatically constitute entry into a separate Global Chef League awards program or culinary competition.
+b. Acceptance, receipt, possession or use of any prize.
 
-### 13. Release and Limitation of Liability
+c. Participation in Global Chef League membership programs or related opportunities awarded through the Sweepstakes.
 
-By participating, entrants agree, to the extent permitted by applicable law, to release and hold harmless Sponsor, its affiliates, officers, directors, employees, agents, contractors, and promotional partners from claims arising out of participation in the Sweepstakes or acceptance or use of a prize, except where such release is prohibited by law.
+d. The authorized use of the entrant’s name, likeness, photographs, video footage, audio recordings or other information for promotional purposes.
 
-Sponsor is not responsible for lost, late, incomplete, misdirected, corrupted, or technically unsuccessful entries; internet or software failures; unauthorized interference; or other circumstances beyond Sponsor's reasonable control.
+e. The entrant’s violation of these Official Rules or applicable law.
 
-Nothing in these Official Rules excludes liability that cannot lawfully be excluded.
+This release does not apply to claims or liabilities that cannot lawfully be waived or released.
 
-### 14. Sweepstakes Administration
+## 17. GENERAL CONDITIONS
 
-Sponsor reserves the right to disqualify any participant who attempts to manipulate the entry process, interfere with Sweepstakes operations, submit fraudulent information, or violate these Official Rules.
+Sponsor reserves the right to disqualify any individual who:
 
-If fraud, technical failure, unauthorized intervention, or other circumstances beyond Sponsor's reasonable control compromise the integrity or proper operation of the Sweepstakes, Sponsor may suspend, modify, or terminate the Sweepstakes, subject to applicable law.
+- Violates these Official Rules.
+- Provides false, misleading or fraudulent information.
+- Tampers with or attempts to manipulate the entry process.
+- Uses automated or unauthorized methods of entry.
+- Interferes with the administration, security or integrity of the Sweepstakes.
+- Engages in unlawful, abusive, threatening or disruptive conduct related to the Sweepstakes.
 
-If the Sweepstakes is terminated early, Sponsor may select winners from eligible entries received before termination, where legally permissible.
+Sponsor reserves the right to cancel, terminate, modify or suspend the Sweepstakes if fraud, technical failures, unauthorized intervention, human error, force majeure or other circumstances beyond Sponsor’s reasonable control impair the integrity, fairness, security or proper administration of the Sweepstakes.
 
-### 15. Social Media Disclaimer and Release
+If the Sweepstakes is terminated before the scheduled closing date, Sponsor may, where reasonably practicable and permitted by law, select winners through a random drawing from eligible entries received before termination.
 
-This Sweepstakes is in no way sponsored, endorsed, administered by, or associated with Meta Platforms, Inc., Facebook, Instagram, or any other social media platform used to promote the Sweepstakes.
+Any material changes to these Official Rules will be communicated through the official Sweepstakes website or other appropriate channels.
 
-By entering, participants acknowledge that they are providing their information to Playbook Group and Global Chef League, not to Meta.
+## 18. DISPUTES AND GOVERNING LAW
 
-To the fullest extent permitted by applicable law, each participant fully releases and holds harmless Meta Platforms, Inc., Facebook, Instagram, and their respective affiliates, officers, directors, employees, and representatives from any and all liability, claims, damages, or losses arising from or related to participation in the Sweepstakes.
+Except where prohibited by applicable law, the Sweepstakes and these Official Rules shall be governed by and construed in accordance with the laws of the State of California, without regard to its conflict-of-law principles.
 
-Questions regarding the Sweepstakes should be directed to hello@globalchefleague.com and not to Meta or its affiliated platforms.
+Any dispute arising out of or relating to the Sweepstakes shall be brought before a court of competent jurisdiction in Los Angeles County, California, except where applicable law provides otherwise.
 
-### 16. Governing Law
+Nothing in these Official Rules shall deprive an entrant of any non-waivable rights or protections available under applicable law.
 
-Except where prohibited by applicable law, these Official Rules shall be governed by the laws of the State of **[State]**, without regard to conflict-of-law principles.
+## 19. WINNERS LIST
 
-Any disputes shall be handled in accordance with applicable law.
+A list of Sweepstakes winners may be requested following the completion of the Sweepstakes by sending an email to hello@globalchefleague.com with the subject line “86 THE FEES! Sweepstakes Winners List.”
 
-### 17. Official Winners List
+Winner information will be provided in accordance with applicable laws and privacy requirements.
 
-To request a list of Sweepstakes winners, send an email to **hello@globalchefleague.com** with the subject line “Global Chef League Sweepstakes Winners List.”
+## 20. SEVERABILITY
 
-Requests must be received within sixty (60) days following the official drawing date.
+If any provision of these Official Rules is determined to be invalid, unlawful or unenforceable, the remaining provisions shall remain in full force and effect to the extent permitted by applicable law.
 
-The winners list may include each winner's first name, last initial, city, state, and prize awarded, as permitted by applicable law.
+## 21. ACCEPTANCE OF OFFICIAL RULES
 
-### 18. Sponsor Information
+By submitting an entry, each entrant acknowledges that they have read, understood and agreed to comply with these Official Rules and the decisions of Sponsor regarding the administration of the Sweepstakes.
 
-**Playbook Group**
+Participation constitutes acceptance of these Official Rules.
 
-Parent Company of Global Chef League
+## 22. CONTACT INFORMATION
+
+For questions regarding the Sweepstakes, eligibility, entry requirements, prize fulfillment or these Official Rules, please contact:
+
+Global Chef League
 
 Email: hello@globalchefleague.com
 
-Website: https://globalchefleague.com
-
-Sweepstakes Entry Page: https://globalchefleague.com/sweepstakes
-
-Official Sweepstakes Rules: https://globalchefleague.com/sweepstakes/rules
-
-### 19. Acceptance of Official Rules
-
-By entering the Global Chef League Sweepstakes, participants acknowledge that they have read, understand, and agree to comply with these Official Rules.
-
-**NO PURCHASE NECESSARY. VOID WHERE PROHIBITED BY LAW.**
+**NO PURCHASE, PAYMENT, MEMBERSHIP OR DONATION NECESSARY TO ENTER OR WIN. VOID WHERE PROHIBITED.**

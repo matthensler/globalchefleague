@@ -1,5 +1,5 @@
 # "86 The Fees" sweepstakes — loaded by build.py (exec'd into its namespace).
-# Page: /sweepstakes/   Official Rules: /sweepstakes/rules/ (from content/86-the-fees-rules.md)
+# Page: /sweepstakes/   Official Rules: /sweepstakesrules/ (old /sweepstakes/rules/ redirects) (from content/86-the-fees-rules.md)
 #
 # SWEEP_FORM: paste the Google Form link here once it's made (the "Send > link" URL).
 #   None = the entry section shows a "form opens soon" card instead of the form.
@@ -9,7 +9,7 @@ SWEEP_EMBED = None
 SWEEP_SHARE = "assets/img/share/share-86-the-fees.jpg"
 
 def sweepstakes_pages():
-    rules = "{R}sweepstakes/rules/"
+    rules = "{R}sweepstakesrules/"
     enter = "#enter"
     if SWEEP_EMBED:
         form = f'<div class="sw-form sw-form--embed">{SWEEP_EMBED}</div>'
@@ -20,10 +20,10 @@ def sweepstakes_pages():
                 f'<p class="legal" style="margin-top:12px">Form not loading? <a href="{e(SWEEP_FORM)}" target="_blank" rel="noopener">Open the entry form in a new tab</a>.</p>')
     else:
         form = ('<div class="sw-form sw-form--soon"><div class="eyebrow">Entry Form</div>'
-                '<div class="t">Entries Open November 15<span class="dot">.</span></div>'
+                '<div class="t">Entry Form Coming Soon<span class="dot">.</span></div>'
                 f'<p>The entry form will appear right here. Questions? Email <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>.</p></div>')
     legal = ('No purchase or donation necessary. A purchase or donation will not increase your chances of winning. '
-             'Void where prohibited. Open to legal residents of the 50 U.S. and D.C., 18 and older. Sweepstakes runs November 15 to December 14, 2026 (Pacific Time). See <a href="' + rules + '">Official Rules</a> '
+             'Void where prohibited. Open to legal residents of the 50 U.S. and D.C., 18 and older. Sweepstakes runs November 28 to December 15, 2026 (Pacific Time). See <a href="' + rules + '">Official Rules</a> '
              'for entry deadlines, prize details, and winner selection.')
     movement = [("Compete", "Take on fellow chefs in Chef Battle and pursue the World Chef Cup."),
                 ("Connect", "Build your professional profile and become part of a global culinary community."),
@@ -38,7 +38,7 @@ def sweepstakes_pages():
       <h1 class="sw-title"><span class="sw-86">86</span><span class="sw-fees">The Fees!</span></h1>
       <p class="sw-kicker">86 Winners. Zero Membership Fees.</p>
       <p>Enter the 86 The Fees Sweepstakes, made for chefs. We're giving away 86 FREE Global Chef League memberships, and entering is free!</p>
-      <p class="sw-dates">Enter November 15 – December 14, 2026</p>
+      <p class="sw-dates">Enter November 28 – December 15, 2026</p>
       <div class="btn-row">{btn("Enter to Win", enter, "primary", "lg")}{btn("Sweepstakes Rules", rules, "inverse", "lg")}</div>
     </div>
     <div class="sw-ticket" aria-label="86 free memberships: 10 lifetime and 76 one-year">
@@ -112,8 +112,15 @@ def sweepstakes_pages():
     if src.exists():
         content = md_to_html(src.read_text(encoding="utf-8"), subheads=True)
         rb = f'''
-<section class="bg-navy page-hero" style="padding:72px 0"><div class="wrap"><div class="eyebrow" style="margin-bottom:14px">Global Chef League Sweepstakes</div><h1 class="h1 h1--sm">Official Rules<span class="dot">.</span></h1></div></section>
+<section class="bg-navy page-hero" style="padding:72px 0"><div class="wrap"><div class="eyebrow" style="margin-bottom:14px">86 The Fees! Sweepstakes</div><h1 class="h1 h1--sm">Official Rules<span class="dot">.</span></h1></div></section>
 <section class="section--md"><div class="wrap legal-body">{content}<p style="margin-top:32px"><a href="{{R}}sweepstakes/">Back to the sweepstakes</a></p></div></section>'''
-        page("sweepstakes/rules/index.html", "Global Chef League Sweepstakes: Official Rules",
-             "Official Rules for the Global Chef League Sweepstakes: 86 free memberships, November 15 to December 14, 2026. No purchase necessary.", rb, image=SWEEP_SHARE,
-             crumbs=[("Home", ""), ("86 The Fees Sweepstakes", "sweepstakes/"), ("Official Rules", "sweepstakes/rules/")])
+        page("sweepstakesrules/index.html", "86 The Fees! Sweepstakes: Official Rules",
+             "Official Rules for the Global Chef League 86 THE FEES! Sweepstakes: 86 free memberships, November 28 to December 15, 2026. No purchase necessary.", rb, image=SWEEP_SHARE,
+             crumbs=[("Home", ""), ("86 The Fees Sweepstakes", "sweepstakes/"), ("Official Rules", "sweepstakesrules/")])
+        old = ROOT / "sweepstakes" / "rules" / "index.html"
+        old.parent.mkdir(parents=True, exist_ok=True)
+        new = SITE_URL.rstrip("/") + "/sweepstakesrules/"
+        old.write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Official Rules</title>'
+                       f'<link rel="canonical" href="{new}"><meta name="robots" content="noindex">'
+                       f'<meta http-equiv="refresh" content="0; url=../../sweepstakesrules/"></head>'
+                       f'<body><p><a href="../../sweepstakesrules/">Official Rules</a></p></body></html>', encoding="utf-8")
