@@ -138,7 +138,7 @@ MEMBERS = [
          services=[("Private dining", "From $125/dinner"), ("Catering and special events", "Contact for Pricing"), ("Cooking classes", "Contact for Pricing"), ("Corporate events", "Contact for Pricing"), ("Culinary experiences", "From $150")],
          specialties=["Modern American", "Southeast Asian", "Southeast Asian Street Food", "Tasting Menus", "Global Flavors"],
          email="chrisejones816@gmail.com", phone="+18163790014", phone_display="(816) 379-0014",
-         website="", instagram="", facebook="", booking="",
+         website="", instagram="https://www.instagram.com/carrot_daikon.kc/", facebook="", booking="",
          photo="assets/img/chefs/chris-jones.jpg", photo_pos="center 25%",
          gallery=["assets/img/chefs/chris-jones-1.jpg"]),
 ]
