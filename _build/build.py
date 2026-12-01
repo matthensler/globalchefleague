@@ -129,6 +129,18 @@ MEMBERS = [
          website="https://milehighcook.net", instagram="https://www.instagram.com/themilehighcook/", facebook="https://www.facebook.com/MileHighCook", booking="https://milehighcook.net/contact-us",
          photo="assets/img/chefs/steve-ingber.jpg", photo_pos="center 20%",
          gallery=["assets/img/chefs/steve-ingber-1.jpg"]),
+    dict(slug="chris-jones", no="04", name="Chris Jones", sample=False,
+         tagline="Executive Chef & Concept Developer, Carrot & Daikon",
+         city="Kansas City, Missouri", region="Missouri",
+         primary_role="League Chef", achievements=["League Champion"], titles=["Kansas City Chef Battle Champion"], chapter="",
+         specialty="Southeast Asian", rate="From $90", stat_rate="From $90", area="Greater Kansas City",
+         bio='Chef Chris Jones is a Kansas City-based chef, culinary creative, and entrepreneur whose approach to food is driven by curiosity, craftsmanship, and a desire to challenge the expected.\n\nWith a background in executive chef leadership, restaurant development, catering, and independent culinary ventures, Chris has built his career around more than cooking. His experience spans the demands of running professional kitchens, developing culinary concepts, mentoring teams, designing menus, and creating experiences that leave a lasting impression.\n\nHis culinary identity draws inspiration from a broad range of traditions, with a particular appreciation for Southeast Asian cuisine, modern American cooking, and the intersection of global flavors. He enjoys taking familiar ingredients and techniques, looking at them from a different perspective, and creating something unexpected without losing the integrity of the food.\n\nThroughout his career, Chris has held executive culinary roles at Vivilore and Kahi-Noy, developing his ability to move between distinct culinary environments while maintaining a focus on quality, execution, and innovation.\n\nHis latest creative venture, Carrot & Daikon, represents an extension of that philosophy. Built around bold flavors, fresh ingredients, and approachable food, the concept explores the energy of Southeast Asian street food through a contemporary Kansas City lens.\n\nChris believes great cooking is about more than technical ability or beautiful presentation. It’s about understanding ingredients, respecting traditions, taking creative risks, and creating moments that bring people together.\n\nWhether leading a kitchen, developing a new concept, executing a private dining experience, or building an independent brand, his goal remains the same: to create food with intention, personality, and a point of view.',
+         services=[("Private dining", "From $125/dinner"), ("Catering and special events", "Contact for Pricing"), ("Cooking classes", "Contact for Pricing"), ("Corporate events", "Contact for Pricing"), ("Culinary experiences", "From $150")],
+         specialties=["Modern American", "Southeast Asian", "Southeast Asian Street Food", "Tasting Menus", "Global Flavors"],
+         email="chrisejones816@gmail.com", phone="+18163790014", phone_display="(816) 379-0014",
+         website="", instagram="", facebook="", booking="",
+         photo="assets/img/chefs/chris-jones.jpg", photo_pos="center 25%",
+         gallery=["assets/img/chefs/chris-jones-1.jpg"]),
 ]
 
 # Which chef is featured in the home hero card
