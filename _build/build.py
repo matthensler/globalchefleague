@@ -141,6 +141,18 @@ MEMBERS = [
          website="", instagram="https://www.instagram.com/carrot_daikon.kc/", facebook="", booking="",
          photo="assets/img/chefs/chris-jones.jpg", photo_pos="center 25%",
          gallery=["assets/img/chefs/chris-jones-1.jpg"]),
+    dict(slug="christina-trikoris", no="05", name="Christina", sample=False,
+         tagline="Baking & Pastry Chef · Army Veteran",
+         city="Clarksville, Tennessee", region="Tennessee",
+         primary_role="League Chef", achievements=[], titles=["2022 World Food Championship Jelly & Biscuit Queen Champion", "2021 World Food Championship, Biscuits & Jam: 2nd Place", "Top 20, Taste of America Challenge (Golden Ticket to the 2024 WFC Dessert Competition)"], chapter="",
+         specialty="Baking & Pastry", rate="", stat_rate="", area="Clarksville, TN & Fort Campbell, KY",
+         bio="I'm originally from Alabama and an Army veteran. I've worked in restaurants and military kitchens, and taught Culinary Arts and Advanced Pastry. Baking has always been my passion. I love getting creative in the kitchen, trying different flavor combinations, and taking a traditional recipe and giving it my own spin.\n\nHonors include the Chairman of the Joint Chiefs of Staff Challenge Coin, presented by Admiral Michael G. Mullen (2009), and the 101st Sustainment Brigade Coin for Excellence (2008), received while serving as an Army cook in a dining facility.",
+         services=[],
+         specialties=["Baking & Pastry", "Southern Cuisine", "Greek Cuisine"],
+         email="cltrikoris@crimson.ua.edu", phone="", phone_display="",
+         website="", instagram="https://www.instagram.com/chaos_baker_/", facebook="", tiktok="https://www.tiktok.com/@chaos_baker_84", booking="",
+         photo="assets/img/chefs/christina-trikoris.jpg", photo_pos="center 20%",
+         gallery=["assets/img/chefs/christina-trikoris-1.jpg"]),
 ]
 
 # Which chef is featured in the home hero card
@@ -691,7 +703,7 @@ def directory():
     page("chefs/index.html", "Find a Chef", "Find a League Chef for private dining, catering, cooking classes, corporate events and culinary experiences. Contact chefs directly — no booking commissions.", body, active="Find a Chef")
 
 def profile(c):
-    c = dict(dict(sample=True, tagline="", phone_display="", facebook="", photo="", photo_pos="center 25%", gallery=[], extra_stat=None), **c)
+    c = dict(dict(sample=True, tagline="", phone_display="", facebook="", tiktok="", photo="", photo_pos="center 25%", gallery=[], extra_stat=None), **c)
     first = c["name"].split()[0]
     rest = " ".join(c["name"].split()[1:])
     is_cp = c["primary_role"] == "Chapter President" and c["chapter"] and (not LANDING_MODE or not c["sample"])
@@ -720,6 +732,7 @@ def profile(c):
     if c["website"]: links.append(f'<a href="{e(c["website"])}" target="_blank" rel="noopener">Website</a>')
     if c["instagram"]: links.append(f'<a href="{e(c["instagram"])}" target="_blank" rel="noopener">Instagram</a>')
     if c["facebook"]: links.append(f'<a href="{e(c["facebook"])}" target="_blank" rel="noopener">Facebook</a>')
+    if c["tiktok"]: links.append(f'<a href="{e(c["tiktok"])}" target="_blank" rel="noopener">TikTok</a>')
     if c["booking"]: links.append(f'<a href="{e(c["booking"])}" target="_blank" rel="noopener">Booking Website</a>')
     direct = ""
     if not c["sample"] and (c["email"] or c["phone"]):
@@ -729,7 +742,7 @@ def profile(c):
         direct = f'<div class="clines">{rows_}</div>'
     titles = ""
     if c["titles"]:
-        titles = '<div class="p-sec"><h2>Championship Titles</h2><div class="rule rule--sm"></div><div class="badges">' + "".join(f'<span class="badge badge--award" style="height:30px;padding:0 12px;font-size:13px">★ {e(t)}</span>' for t in c["titles"]) + "</div></div>"
+        titles = '<div class="p-sec"><h2>Championship Titles</h2><div class="rule rule--sm"></div><div class="badges">' + "".join(f'<span class="badge badge--award" style="height:auto;min-height:30px;padding:7px 12px;font-size:13px;line-height:1.3;white-space:normal;text-align:left;max-width:100%">★ {e(t)}</span>' for t in c["titles"]) + "</div></div>"
     bio = "".join(f"<p>{e(par.strip())}</p>" for par in c["bio"].split("\n\n") if par.strip())
     def img(label, src, light=False, pos="center"):
         if src:
@@ -749,7 +762,7 @@ def profile(c):
     <div class="stack" style="gap:22px;padding-bottom:8px">
       <div class="crumbs">{crumbs}</div>
       <div class="badges">{badges_hdr}</div>
-      <h1 class="h-hero">Chef {e(first)}<br>{e(rest)}<span class="dot">.</span></h1>
+      <h1 class="h-hero">{(f"Chef {e(first)}<br>{e(rest)}") if rest else (f"Chef<br>{e(first)}")}<span class="dot">.</span></h1>
       {f'<div class="profile-tagline">{e(c["tagline"])}</div>' if c["tagline"] else ""}
       <div class="profile-loc">{e(c["city"])}</div>
       <div class="stats{" two" if len(stats) == 2 else ""}">{stat_html}</div>
@@ -762,7 +775,7 @@ def profile(c):
       {'<p class="sample-note">Sample profile for layout. Not an actual Global Chef League member.</p>' if c["sample"] else ""}
       <div class="p-sec p-bio"><h2>About Me</h2><div class="rule rule--sm"></div>{bio}</div>
       {titles}
-      <div class="p-sec"><h2>My Services</h2><div class="rule rule--sm"></div><div class="svc-list">{svcs}</div></div>
+      {f'<div class="p-sec"><h2>My Services</h2><div class="rule rule--sm"></div><div class="svc-list">{svcs}</div></div>' if svcs else ""}
       <div class="p-sec"><h2>Culinary Specialties</h2><div class="rule rule--sm"></div><div class="badges" style="gap:8px">{specs}</div></div>
       {gal}
     </div>
@@ -780,7 +793,7 @@ def profile(c):
     person = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": f"Chef {c['name']}",
               "jobTitle": c.get("tagline") or "Chef", "address": {"@type": "PostalAddress", "addressLocality": c["city"].split(",")[0], "addressRegion": c["region"]},
               "memberOf": {"@type": "Organization", "name": "Global Chef League"},
-              "sameAs": [u for u in [c["website"], c["instagram"], c["facebook"]] if u and u != "#"],
+              "sameAs": [u for u in [c["website"], c["instagram"], c["facebook"], c["tiktok"]] if u and u != "#"],
               **({"image": SITE_URL.rstrip("/") + "/" + c["photo"]} if c.get("photo") else {})}}
     page(f"chefs/{c['slug']}/index.html", f"Chef {c['name']}", f"Chef {c['name']}, {c['specialty']} chef in {c['city']}" + (f", {c['tagline']}" if c['primary_role'] == "Chapter President" and not c['sample'] else "") + (f". {c['rate']}" if c['rate'] else "") + ". View services and contact the chef directly.", body, active="Find a Chef", noindex=c["sample"] and LANDING_MODE, jsonld=[] if c["sample"] else [person], image=c["photo"] or None)
 
