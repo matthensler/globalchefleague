@@ -146,6 +146,7 @@ MEMBERS = [
          city="Clarksville, Tennessee", region="Tennessee",
          primary_role="League Chef", achievements=[], titles=["2022 World Food Championship Jelly & Biscuit Queen Champion", "2021 World Food Championship, Biscuits & Jam: 2nd Place", "Top 20, Taste of America Challenge (Golden Ticket to the 2024 WFC Dessert Competition)"], chapter="",
          specialty="Baking & Pastry", rate="", stat_rate="", area="Clarksville, TN & Fort Campbell, KY",
+         specialty_stat=True,  # show Specialty in the header instead of her first title
          bio="I'm originally from Alabama and an Army veteran. I've worked in restaurants and military kitchens, and taught Culinary Arts and Advanced Pastry. Baking has always been my passion. I love getting creative in the kitchen, trying different flavor combinations, and taking a traditional recipe and giving it my own spin.\n\nHonors include the Chairman of the Joint Chiefs of Staff Challenge Coin, presented by Admiral Michael G. Mullen (2009), and the 101st Sustainment Brigade Coin for Excellence (2008), received while serving as an Army cook in a dining facility.",
          services=[],
          specialties=["Baking & Pastry", "Southern Cuisine", "Greek Cuisine"],
@@ -710,7 +711,7 @@ def profile(c):
     stats = [("Starting at", c["stat_rate"], "")] if c["stat_rate"] else []
     if is_cp: stats.append(("Chapter", c["chapter"], ""))
     if c["area"] and not (is_cp and c["area"] == c["chapter"]): stats.append(("Service area", c["area"], ""))
-    if c["titles"]:
+    if c["titles"] and not c.get("specialty_stat"):
         stats.append(("Title", c["titles"][0], "gold sm"))
     else:
         stats.append(("Specialty", c["specialty"], ""))
