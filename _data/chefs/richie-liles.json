@@ -1,0 +1,37 @@
+{
+  "slug": "richie-liles",
+  "name": "Richie Liles",
+  "tagline": "Mexican Chef",
+  "city": "Urbana, Ohio",
+  "region": "Ohio",
+  "primary_role": "League Chef",
+  "chapter": "",
+  "achievements": [],
+  "titles": [],
+  "specialty_stat": true,
+  "specialty": "Mexican",
+  "rate": "",
+  "stat_rate": "",
+  "area": "Urbana ohio",
+  "bio": "I can make it all.",
+  "services": [
+    [
+      "Private dining",
+      "Contact for Pricing"
+    ]
+  ],
+  "specialties": [
+    "Baked Goods"
+  ],
+  "email": "",
+  "phone": "",
+  "phone_display": "",
+  "website": "",
+  "booking": "",
+  "instagram": "",
+  "tiktok": "",
+  "facebook": "",
+  "photo": "assets/img/chefs/richie-liles.jpg",
+  "photo_pos": "center 25%",
+  "gallery": []
+}
