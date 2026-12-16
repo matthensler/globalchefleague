@@ -156,6 +156,35 @@ MEMBERS = [
          gallery=["assets/img/chefs/christina-trikoris-1.jpg"]),
 ]
 
+# ---- Profiles published automatically from the Google Form ----
+# The "Global Chef League Profiles" Apps Script writes one JSON file per chef to _data/chefs/
+# (public fields only) and its photos to assets/img/chefs/. A chef listed above always wins
+# over a JSON file with the same slug, so hand-edited profiles are never overwritten.
+FORM_DEFAULTS = dict(sample=False, tagline="", city="", region="", primary_role="League Chef",
+                     achievements=[], titles=[], chapter="", specialty="", rate="", stat_rate="",
+                     area="", bio="", services=[], specialties=[], email="", phone="",
+                     phone_display="", website="", instagram="", facebook="", tiktok="",
+                     booking="", photo="", photo_pos="center 25%", gallery=[], specialty_stat=True)
+
+def _load_form_chefs():
+    folder = Path(__file__).resolve().parent.parent / "_data" / "chefs"
+    have = {m["slug"] for m in MEMBERS}
+    for f in sorted(folder.glob("*.json")) if folder.exists() else []:
+        try:
+            raw = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError as err:
+            print(f"Skipping {f.name}: {err}")
+            continue
+        c = dict(FORM_DEFAULTS, **{k: v for k, v in raw.items() if k in FORM_DEFAULTS or k in ("slug", "name")})
+        if not c.get("slug") or not c.get("name") or c["slug"] in have:
+            continue
+        c["services"] = [tuple(x) for x in c["services"]]
+        c["no"] = f"{len(MEMBERS) + 1:02d}"
+        MEMBERS.append(c)
+        have.add(c["slug"])
+
+_load_form_chefs()
+
 # Which chef is featured in the home hero card
 FEATURED = "maria-santos"
 
@@ -728,7 +757,8 @@ def profile(c):
     elif c["phone"]:
         contact_href = "tel:" + c["phone"]
     else:
-        contact_href = c["booking"]
+        contact_href = (c["booking"] or c["website"] or c["instagram"] or c["tiktok"] or c["facebook"]
+                        or f"mailto:{CONTACT_EMAIL}?subject=" + f"Contact%20Chef%20{c['name']}".replace(" ", "%20"))
     links = []
     if c["website"]: links.append(f'<a href="{e(c["website"])}" target="_blank" rel="noopener">Website</a>')
     if c["instagram"]: links.append(f'<a href="{e(c["instagram"])}" target="_blank" rel="noopener">Instagram</a>')
@@ -743,7 +773,7 @@ def profile(c):
         direct = f'<div class="clines">{rows_}</div>'
     titles = ""
     if c["titles"]:
-        titles = '<div class="p-sec"><h2>Championship Titles</h2><div class="rule rule--sm"></div><div class="badges">' + "".join(f'<span class="badge badge--award" style="height:auto;min-height:30px;padding:7px 12px;font-size:13px;line-height:1.3;white-space:normal;text-align:left;max-width:100%">★ {e(t)}</span>' for t in c["titles"]) + "</div></div>"
+        titles = '<div class="p-sec"><h2>Titles &amp; Awards</h2><div class="rule rule--sm"></div><div class="badges">' + "".join(f'<span class="badge badge--award" style="height:auto;min-height:30px;padding:7px 12px;font-size:13px;line-height:1.3;white-space:normal;text-align:left;max-width:100%">★ {e(t)}</span>' for t in c["titles"]) + "</div></div>"
     bio = "".join(f"<p>{e(par.strip())}</p>" for par in c["bio"].split("\n\n") if par.strip())
     def img(label, src, light=False, pos="center"):
         if src:
