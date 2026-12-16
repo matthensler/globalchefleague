@@ -1,0 +1,50 @@
+{
+  "slug": "aljilia-prelow",
+  "name": "Aljilia",
+  "tagline": "League Chef",
+  "city": "Baton Rouge, Louisiana East Baton Rouge Parish",
+  "region": "Louisiana East Baton Rouge Parish",
+  "primary_role": "League Chef",
+  "chapter": "",
+  "achievements": [],
+  "titles": [],
+  "specialty_stat": true,
+  "specialty": "Louisiana Cajun & Creole Cuisine",
+  "rate": "From $75/guest",
+  "stat_rate": "From $75",
+  "area": "Baton Rouge and Surrounding Areas",
+  "bio": "My name is Chef Aljilia, and I am the founder of Golden Roux, a private chef and catering brand built around my passion for food, creativity, and memorable dining experiences.\n\nMy culinary foundation comes from years of hands-on experience in restaurant kitchens, food preparation, and restaurant operations. Throughout my career, I have developed an appreciation for the discipline, creativity, and attention to detail required to deliver exceptional food.\n\nMy cooking style is rooted in Southern comfort food, with strong influences from Louisiana Cajun and Creole traditions. I enjoy bringing familiar flavors into a more elevated dining experience through thoughtful ingredients, bold seasoning, creative combinations, and beautiful presentation.\n\nThrough Golden Roux, I am developing a culinary identity that celebrates the richness of Southern cuisine while embracing modern techniques and upscale presentation. I believe food should do more than satisfy an appetite; it should create an experience that people remember.\n\nAs Chef Aljilia, I look forward to continuing to grow, challenge myself creatively, and share my passion for cooking with a broader culinary community.",
+  "services": [
+    [
+      "Private dining",
+      "Contact for Pricing"
+    ],
+    [
+      "Catering and special events",
+      "Contact for Pricing"
+    ],
+    [
+      "Corporate events",
+      "Contact for Pricing"
+    ]
+  ],
+  "specialties": [
+    "Louisiana Cajun & Creole Cuisine",
+    "Seafood Specialties",
+    "Upscale Private Dining",
+    "Gourmet Catering & Buffet Presentation"
+  ],
+  "email": "goldenroux225@gmail.com",
+  "phone": "+12252391215",
+  "phone_display": "(225) 239-1215",
+  "website": "",
+  "booking": "",
+  "instagram": "",
+  "tiktok": "",
+  "facebook": "https://www.facebook.com/share/1KghyBz9aR/?mibextid=wwXIfr",
+  "photo": "assets/img/chefs/aljilia-prelow.jpg",
+  "photo_pos": "center 25%",
+  "gallery": [
+    "assets/img/chefs/aljilia-prelow-1.jpg"
+  ]
+}
