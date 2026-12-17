@@ -674,7 +674,7 @@ def cb_communities():
 </section>"""
     page("chef-battle/communities/index.html", "Bring Chef Battle to Your Community | Host Communities",
          "Chef Battle partners with CVBs, chambers of commerce, downtown associations and municipalities to bring a live culinary competition to their communities.",
-         body, active="Chef Battle", image="assets/img/share/share-chef-battle.jpg",
+         body, active="Chef Battle", image="assets/img/share/share-chef-battle-communities.jpg",
          crumbs=[("Home", ""), ("Chef Battle", "chef-battle/"), ("Host Communities", "chef-battle/communities/")])
 
 def chef_battle_pages():
