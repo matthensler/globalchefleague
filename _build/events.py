@@ -13,13 +13,13 @@ PARTNER_IMG = "assets/img/partners/"
 
 EVENTS = [
     dict(slug="fox-cities", city="Fox Cities", state="WI",
-         date_text="Thursday, April 29, 2027 · 6:00 PM",   # e.g. "Thursday, March 12, 2027 · 6:00–9:00 PM"
-         start_iso="2027-04-29T18:00:00-05:00", end_iso="",  # Central time (CDT) in April
+         date_text="Thursday, April 29, 2027 · 6:00–9:00 PM",   # e.g. "Thursday, March 12, 2027 · 6:00–9:00 PM"
+         start_iso="2027-04-29T18:00:00-05:00", end_iso="2027-04-29T21:00:00-05:00",  # Central time (CDT) in April
          video="DrYVjEJmXxE",     # YouTube video ID for "See How It Works"; "" hides the section
          schedule="",             # e.g. "Doors 5:30 PM · Competition 6:00 PM · Awards 8:30 PM"
          area_line="A live cooking competition and food event in Menasha, Wisconsin, at Waverly Beach Bar & Grille on Lake Winnebago, minutes from Appleton and Neenah in the heart of the Fox Cities.",
          seo_title="Chef Battle Fox Cities | Cooking Competition in Menasha, WI",
-         seo_desc="Thursday, April 29, 2027 at Waverly Beach in Menasha, WI: watch Fox Cities chefs compete live, taste their dishes and vote. Get tickets.",
+         seo_desc="Thursday, April 29, 2027, 6–9 PM at Waverly Beach in Menasha, WI: watch Fox Cities chefs compete live, taste their dishes and vote. Get tickets.",
          short_date="Thu, Apr 29, 2027",
          venue="Waverly Beach Bar & Grille", address="N8770 Fire Lane 1", locality="Menasha", region="WI", postal="54952",
          eventbrite_id="", ticket_url="",
@@ -104,18 +104,25 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
         f'<a class="ev-sp-logo" href="{e(u)}" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="{e(a)}"><img src="{{R}}{PARTNER_IMG}{f}" alt="{e(a)} logo" loading="lazy"></a>'
         for a, f, u in items)}</div></div>''' for l, items in sponsor_rows)
 
-    faqs = [("What chefs are participating?", "Competing chefs will be announced leading up to the event. Check back here for updates."),
-            ("How does the competition work?", "Chefs have 45 minutes to cook. Judges use Global Chef League's proprietary judging format for the Judge's Choice Award; guests sample dishes and vote for the Crowd's Choice Award. Both winners are announced during the awards ceremony."),
-            ("What types of food will be served?", "Every chef brings their own culinary style and creativity to the competition. Tastings vary by chef and dish."),
-            ("Will there be enough food for a full meal?", "Chef Battle is a culinary tasting experience, not a traditional sit-down meal. Guests receive tasting-sized portions from participating chefs."),
-            ("Can you accommodate food allergies or dietary restrictions?", "Specific dietary accommodations cannot be guaranteed. Ask the participating chef about ingredients before sampling; if you are unsure whether a dish is safe for you, do not sample it."),
+    faqs = [("Am I guaranteed a seat?", "No. Our events are meant to be interactive, so we encourage guests to visit the different stations. Most chefs are stuck in the kitchen and we rarely get to see them, so take this opportunity to watch their skills and ask questions about what they are doing!"),
+            ("Will I have to wait in line?", "Yes. The chefs are preparing tastes for you to have the best experience, so expect to wait. Most chefs are stuck in the kitchen and we rarely get to see them, so take this opportunity to watch their skills and ask questions about what they are doing!"),
+            ("How should I get in line?", "Each station will have a line, so grab a bite from one station, then go to the next station line of your choice. Think of going to a fair where you'd visit each stand individually."),
+            ("What time should I arrive?", "Please arrive at the start time. We won't open doors before that."),
+            ("Should I eat before?", "The event isn't meant to be a full meal, but to provide you with a live event/show experience."),
+            ("How will I know what's going on?", "We have a host who makes announcements throughout the event to guide your experience. Please pay attention: the host may be announcing that you won a prize, which you certainly don't want to miss, or giving safety instructions."),
+            ("Will food be served to me if I have a seat?", "No. All guests are expected to get their bites from the chefs' stations."),
+            ("What chefs are participating?", "We'll add participants to this page and/or social media as we receive them. Take a look at our past participants and types of food to get a sense of the event. Chefs are subject to change without notice."),
+            ("How big is my sample?", "Chefs are only giving you a taste, so one bite."),
+            ("Will I receive samples from all the chefs?", "Most of the time, yes. Since it is a timed event, some chefs may crack under pressure and can't deliver, which is why we have plenty of chefs. If they can't make the samples in time, they won't get your vote, so they try their best!"),
+            ("What types of food are served?", "Due to the nature of the event, the chefs decide what dish to make. We advise that you ask the chef about the dish before sampling if you have any dietary or allergy restrictions."),
+            ("Are children allowed?", "Yes, but no strollers are allowed. Children 2 and under are free."),
+            ("How do the chefs know what's going on and how they are being judged?", "The chefs receive a competitor's kit that includes the rules and judging criteria before the event. In addition, we have a conference call to review the event details, including the timing and quantity of samples to be made. The chefs agree to competitor terms when they register."),
             ("Will beverages be available?", "Yes. A cash bar will be available; beverages are sold separately. Guests must be 21 or older with a valid government-issued photo ID to purchase alcoholic beverages."),
-            ("Is seating guaranteed?", "No. General admission is standing room only, and seating is not guaranteed."),
-            ("Are children allowed?", "Yes. Discounted tickets are available for ages 3–11; children ages 2 and under are admitted free. All children must be accompanied by an adult. Strollers are not permitted."),
-            ("Are there special discounts for seniors or groups?", "No separate discount is offered unless otherwise advertised."),
-            ("What is the refund policy?", "All sales are final. Promotions and discounts cannot be applied to previously purchased tickets."),
-            ("How can I contact the organizer?", "Visit globalchefleague.com to contact our team.")]
-    fq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)
+            ("What's the refund policy?", "All sales are final. Promotions and discounts don't apply to previously purchased tickets. Event details, including vendors, location, time and date, are subject to change with or without notice."),
+            ("How can I sponsor Chef Battle: " + city + "?", "We'd love to have you. Email hello@globalchefleague.com for sponsorship opportunities."),
+            ("How can I contact the organizer with further questions?", "Email hello@globalchefleague.com.")]
+    MAIL = "hello@globalchefleague.com"
+    fq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a).replace(MAIL, f"<a href=\"mailto:{MAIL}\">{MAIL}</a>")}</p></details>' for q, a in faqs)
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}]
     if ev["start_iso"]:
@@ -229,6 +236,8 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
   <div class="wrap">
     {head_block("Thank You to Our Sponsors &amp; Partners", eyebrow="Partners")}
     <div class="ev-sp">{sp}</div>
+    <div class="ev-sp-cta"><div><div class="t">Become a Sponsor<span class="dot">.</span></div><p>Put your brand in front of a live {e(city)} food crowd. Pantry, presenting and partner opportunities are available.</p></div>
+    {btn("Sponsor This Event", "mailto:hello@globalchefleague.com?subject=" + quote(f"Sponsorship: {name}"), "primary", "", attrs='data-track="sponsor_inquiry"')}</div>
   </div>
 </section>
 
@@ -236,7 +245,7 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
   <div class="wrap" style="max-width:900px">
     {head_block("Frequently Asked Questions", eyebrow="FAQ")}
     <div class="faq">{fq}</div>
-    <p class="legal" style="margin-top:24px">Event organizers and venue staff reserve the right to refuse service or remove any guest who appears intoxicated, engages in disruptive behavior or compromises the safety or enjoyment of others, without a refund.</p>
+    <p class="legal" style="margin-top:24px"><strong>Disclaimer:</strong> Items may be served raw or undercooked. Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness. The attendee assumes all risks by consuming samples, and Chef Battle, competing chefs, sponsors and partners are not responsible for any illness. For the safety of all our guests in a live cooking environment, we require all attendees to follow our staff's instructions. We have the right to ask you to leave, without any refund of any kind, if you are not following instructions, harassing or being disrespectful to guests or staff, disrupting the event, intoxicated, or refusing to comply with our production of the event.</p>
   </div>
 </section>
 
