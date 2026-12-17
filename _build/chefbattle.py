@@ -610,7 +610,7 @@ def cb_communities():
          'Bring Chef Battle<br>to Your Community<span class="dot">.</span>',
          "Celebrate your culinary community, support local businesses and put your city on the culinary map.",
          btn("Become a Host Community", host, "primary", "lg", attrs=attrs) + btn("Learn More About Chef Battle", "{R}chef-battle/", "inverse", "lg"),
-         "outdoor-crowd.jpg", "Crowd at a Chef Battle community event", "center",
+         "competition-floor.jpg", "Chefs competing on the Chef Battle floor", "center",
          extra='<p class="label" style="color:var(--on-navy-muted)">Local Talent · Local Impact · Global Stage</p>')}
 
 <section class="section">
