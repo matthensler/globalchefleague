@@ -1,0 +1,45 @@
+{
+  "slug": "trevor-josti",
+  "name": "Trevor Josti",
+  "tagline": "Small-batch Cookies Chef",
+  "city": "Manchester, New Hampshire",
+  "region": "New Hampshire",
+  "primary_role": "League Chef",
+  "chapter": "",
+  "achievements": [],
+  "titles": [],
+  "specialty_stat": true,
+  "specialty": "Small-batch Cookies",
+  "rate": "",
+  "stat_rate": "",
+  "area": "New Hampshire and New England",
+  "bio": "Trevor Josti is Managing Partner of Maggie's Munchies, a New England bakery in Manchester, New Hampshire, run with founder Maggie Josti. We serve 1/4 LB REAL Old-Fashioned New England Cookies, baked fresh in small batches, for corporate events, weddings, and special occasions across New England. Our cookies are also stocked by local shops and served from our event trailer at festivals and markets.",
+  "services": [
+    [
+      "Catering and special events",
+      "Contact for Pricing"
+    ],
+    [
+      "Corporate events",
+      "Contact for Pricing"
+    ]
+  ],
+  "specialties": [
+    "New England Baking",
+    "Small-batch Cookies",
+    "Corporate Gifting",
+    "Wedding Favors",
+    "Event Catering"
+  ],
+  "email": "info@therealmaggiesmunchies.com",
+  "phone": "",
+  "phone_display": "",
+  "website": "https://theREALmaggiesmunchies.com",
+  "booking": "",
+  "instagram": "",
+  "tiktok": "",
+  "facebook": "",
+  "photo": "assets/img/chefs/trevor-josti.jpg",
+  "photo_pos": "center 25%",
+  "gallery": []
+}
