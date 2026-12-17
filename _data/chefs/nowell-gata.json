@@ -1,0 +1,57 @@
+{
+  "slug": "nowell-gata",
+  "name": "Nowell Gata",
+  "tagline": "Anything. Everything. Chef",
+  "city": "Poquoson, Virginia",
+  "region": "Virginia",
+  "primary_role": "League Chef",
+  "chapter": "",
+  "achievements": [],
+  "titles": [],
+  "specialty_stat": true,
+  "specialty": "Anything. Everything.",
+  "rate": "From $75/Guest",
+  "stat_rate": "From $75",
+  "area": "Hampton Roads, Virginia",
+  "bio": "Chef Nowell is a Virginia-based culinary leader with 20 years in professional kitchens and currently serves as Director of Culinary at Verena at the Reserve in Williamsburg, Virginia. His cooking is built on classic technique applied to international flavors — drawing from a wide range of traditions rather than a single cuisine — and shaped by two decades of leading teams, developing menus, and executing at volume without letting standards slip. He believes good technique is what lets a dish travel: the fundamentals stay constant while the flavor reference points can come from anywhere.",
+  "services": [
+    [
+      "Private dining",
+      "Contact for Pricing"
+    ],
+    [
+      "Catering and special events",
+      "Contact for Pricing"
+    ],
+    [
+      "Cooking classes",
+      "Contact for Pricing"
+    ],
+    [
+      "Corporate events",
+      "Contact for Pricing"
+    ],
+    [
+      "Culinary experiences",
+      "Contact for Pricing"
+    ]
+  ],
+  "specialties": [
+    "Farm To Table",
+    "Modern Filipino",
+    "American Regional"
+  ],
+  "email": "nowell.gata@gmail.com",
+  "phone": "+13144490082",
+  "phone_display": "(314) 449-0082",
+  "website": "",
+  "booking": "",
+  "instagram": "",
+  "tiktok": "",
+  "facebook": "",
+  "photo": "assets/img/chefs/nowell-gata.jpg",
+  "photo_pos": "center 25%",
+  "gallery": [
+    "assets/img/chefs/nowell-gata-1.jpg"
+  ]
+}
