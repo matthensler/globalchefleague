@@ -974,6 +974,40 @@ h1,h2,h3,p{margin:0}
   .ev-hero::before{background:linear-gradient(90deg,#0E0E10 0%,#0E0E10 40%,rgba(14,14,16,.55) 52%,rgba(14,14,16,.15) 75%,rgba(14,14,16,.1) 100%)}
 }
 @media (min-width:1700px){.ev-hero{background-size:cover;background-position:center}}
+/* Ticket tiers + Judge's Seat */
+#tickets .ev-prices{grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.ev-price-blurb{font-size:15px;color:var(--ink)}
+.ev-price-note{font-size:13px;color:var(--ink-500);margin-top:auto;padding-top:6px}
+.ev-price-cta{margin-top:8px}
+.ev-child{margin-top:24px;display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center;padding:22px 26px;background:var(--bone);border-left:6px solid var(--red)}
+.ev-child-n{font:800 20px/1.2 var(--f-display);color:var(--ink)}.ev-child-n span{font:900 30px/1 var(--f-num);color:var(--red);margin-left:6px}
+.ev-child p{font-size:15px}
+#tickets .ev-checkout{min-height:0}
+.ev-judge{background:#0B0B0C;color:#E9E4D8;border-top:4px solid #C9A24A;border-bottom:4px solid #C9A24A;padding:96px 0}
+.ev-judge-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ev-judge-pic{position:relative}
+.ev-judge-pic img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:45% center;display:block;filter:saturate(.9)}
+.ev-judge-pic::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px solid #C9A24A;z-index:-1}
+.ev-judge-pic{z-index:0;isolation:isolate}
+.ev-judge-flag{display:inline-block;background:#C9A24A;color:#0B0B0C;font:700 13px/1 var(--f-label,inherit);letter-spacing:.18em;text-transform:uppercase;padding:9px 14px}
+.ev-judge-h{font:900 clamp(36px,4.4vw,56px)/1 var(--f-display);text-transform:uppercase;color:#fff;margin:18px 0 10px}
+.ev-judge-price{font:900 72px/1 var(--f-num);color:#C9A24A;margin-bottom:18px}
+.ev-judge-lead{font-size:18px;color:#E9E4D8}
+.ev-judge-list{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.ev-judge-list li{position:relative;padding-left:22px;font-size:15px;color:#D6D0C2}
+.ev-judge-list li::before{content:"";position:absolute;left:0;top:.45em;width:9px;height:9px;background:#C9A24A;transform:rotate(45deg)}
+.ev-judge-tag{font-weight:700;color:#fff;margin-bottom:22px}
+.ev-judge-btn{background:#C9A24A;color:#0B0B0C;border:2px solid #C9A24A}
+.ev-judge-btn:hover{background:#E0BD62;border-color:#E0BD62;color:#0B0B0C}
+.ev-judge-btn.is-sold{background:transparent;color:#C9A24A;cursor:default}
+.ev-judge-fine{font-size:12px;color:#9A948A;margin-top:16px}
+@media (max-width:900px){
+  #tickets .ev-prices{grid-template-columns:1fr}
+  .ev-child{grid-template-columns:1fr;gap:10px}
+  .ev-judge{padding:64px 0}.ev-judge-in{grid-template-columns:1fr;gap:40px}
+  .ev-judge-pic img{aspect-ratio:16/10}.ev-judge-pic::after{inset:10px -10px -10px 10px}
+  .ev-judge-list{grid-template-columns:1fr}.ev-judge-price{font-size:60px}
+}
 </style>
 </head>
 <body>
@@ -1022,6 +1056,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="foot-bottom"><span>© <span id="year">2026</span> Global Chef League</span><span>A <a href="https://hoptoit.events" target="_blank" rel="noopener">Hop To It</a> Production</span></div>
   </div>
 </footer>
-<script src="../assets/js/site.js?v=052145a3" defer></script>
+<script src="../assets/js/site.js?v=c3604b4c" defer></script>
 </body>
 </html>

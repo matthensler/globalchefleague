@@ -24,7 +24,18 @@ EVENTS = [
          venue="Waverly Beach Bar & Grille", address="N8770 Fire Lane 1", locality="Menasha", region="WI", postal="54952",
          eventbrite_id="", ticket_url="",
          early_bird=True,        # "Early Bird" labels + "prices will increase"; set False when the tier ends
-         prices=[("General Admission", "Ages 12+", "$25", 25), ("Children's Admission", "Ages 3–11", "$15", 15)],
+         # Ticket cards: (name, sub-label, price text, price number, blurb, bullets, note)
+         prices=[("General Admission", "Ages 12+", "$25", 25, "",
+                  ["Admission to the live Chef Battle competition", "Tastings from competing chefs", "Crowd's Choice voting ballot", "Live entertainment and awards ceremony"],
+                  "General admission is standing room only, and seating is not guaranteed."),
+                 ("Reserved Seating", "Per seat", "$40", 40, "Elevate your Chef Battle experience with premium reserved seating.",
+                  ["All general admission benefits", "Guaranteed seat at an assigned table with premium placement"],
+                  "Reserved seating is limited. Individual ticket holders may share a table with other guests."),
+                 ("Reserved Table of 8", "Eight guests", "$300", 300, "Experience Chef Battle together with your own exclusive table.",
+                  ["Admission for eight guests", "All general admission benefits for each guest", "Exclusive use of an assigned table", "Guaranteed seating together and premium placement"],
+                  "Perfect for corporate outings, client entertainment, celebrations and groups of food enthusiasts.")],
+         child_price=("Children's Admission", "Ages 3–11", "$15", 15),
+         judge_seat=dict(price="$750", value=750, sold_out=False, img="judges.jpg"),
          hero_img="competition-floor.jpg",
          hosts=[("Hosted by", "Fox Cities Convention & Visitors Bureau", "fox-cities-cvb.svg", "https://www.foxcities.org/"),
                 ("Official Venue Sponsor", "Waverly Beach Bar & Grille", "waverly-beach.png", "https://waverlybeach.com/")],
@@ -48,7 +59,9 @@ def event_page(ev):
     tattrs = 'target="_blank" rel="noopener" data-track="ticket_click"' if tickets_href.startswith("http") else 'data-track="ticket_click"'
     eb = ev.get("early_bird")
     ga_price = ev["prices"][0][2]
-    def get_tix(kind="primary", size="lg", hero=False):
+    def get_tix(kind="primary", size="lg", hero=False, label=None):
+        if label and on_sale:
+            return btn(label, tickets_href, kind, size, attrs=tattrs)
         if not on_sale:
             label = "Early Bird Tickets Coming Soon" if eb else "Tickets Coming Soon"
         elif eb:
@@ -71,11 +84,15 @@ def event_page(ev):
            ("Vote", "Cast your vote for your favorite chef and help decide the Crowd's Choice Award.", "crowd.jpg", "Chef Battle guests tasting and voting")]
     exph = "".join(f'''<div class="ev-exp"><div class="ev-exp-pic"><img src="{{R}}{CB_IMG}{img}" alt="{e(alt)}" loading="lazy"></div>
 <div class="ev-exp-t">{e(t)}<span class="dot">.</span></div><p>{e(d)}</p></div>''' for t, d, img, alt in exp)
-    incl = ["Admission to the live Chef Battle competition", "Tasting-sized samples from competing chefs",
-            "Crowd's Choice voting ballot", "Live entertainment and awards ceremony"]
-    price_cards = "".join(f'''<div class="ev-price{" ev-price--eb" if eb and i == 0 else ""}">{'<span class="ev-eb">Early Bird · Prices Will Increase</span>' if eb and i == 0 else ""}<div class="label">{e(a)}</div>
-<div class="ev-price-n">{"Early Bird " if eb and i == 0 else ""}{e(n)}</div>
-<div class="ev-price-v">{e(p)}</div>{ticklist(incl)}</div>''' for i, (n, a, p, _) in enumerate(ev["prices"]))
+    def price_card(t):
+        n, a, p, _, blurb, bullets, note = t
+        return f'''<div class="ev-price{" ev-price--eb" if eb else ""}">{'<span class="ev-eb">Early Bird</span>' if eb else ""}<div class="label">{e(a)}</div>
+<div class="ev-price-n">{"Early Bird " if eb else ""}{e(n)}</div>
+<div class="ev-price-v">{e(p)}</div>{f'<p class="ev-price-blurb">{e(blurb)}</p>' if blurb else ""}{ticklist(bullets)}
+<p class="ev-price-note">{e(note)}</p><div class="ev-price-cta">{get_tix("primary", "", label="Get Tickets")}</div></div>'''
+    price_cards = "".join(price_card(t) for t in ev["prices"])
+    cp = ev.get("child_price")
+    js = ev.get("judge_seat")
     if ev["eventbrite_id"]:
         eid = e(ev["eventbrite_id"])
         checkout = f'''<div class="ev-checkout"><div id="eventbrite-widget-container-{eid}"></div></div>
@@ -104,13 +121,18 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
         f'<a class="ev-sp-logo" href="{e(u)}" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="{e(a)}"><img src="{{R}}{PARTNER_IMG}{f}" alt="{e(a)} logo" loading="lazy"></a>'
         for a, f, u in items)}</div></div>''' for l, items in sponsor_rows)
 
-    faqs = [("Am I guaranteed a seat?", "No. Our events are meant to be interactive, so we encourage guests to visit the different stations. Most chefs are stuck in the kitchen and we rarely get to see them, so take this opportunity to watch their skills and ask questions about what they are doing!"),
+    faqs = [
+            ("Is seating guaranteed?", "General admission is standing room only, and seating is not guaranteed. Our events are meant to be interactive, so we encourage guests to visit the different stations and watch the chefs work. Reserved Seating and Reserved Table guests receive guaranteed seating at an assigned table with premium placement."),
+            ("Can I reserve an entire table for my group?", "Yes! Reserved Tables accommodate eight guests and include exclusive use of an assigned table, premium placement and all general admission benefits for each guest."),
+            ("Can I sit with friends if we purchase individual reserved seating tickets?", "We will make every effort to accommodate seating requests, but seating together is only guaranteed when purchasing a full Reserved Table."),
+            ("Can I be a judge at Chef Battle?", "Yes! One exclusive Judge's Seat is available for purchase. Join the official judging panel, participate in Global Chef League's proprietary judging format and help determine the Judge's Choice Award winner."),
+            ("Will ticket prices increase?", "Yes. Early bird admission is available at introductory pricing. Purchase early for the best available price and selection."),
             ("Will I have to wait in line?", "Yes. The chefs are preparing tastes for you to have the best experience, so expect to wait. Most chefs are stuck in the kitchen and we rarely get to see them, so take this opportunity to watch their skills and ask questions about what they are doing!"),
             ("How should I get in line?", "Each station will have a line, so grab a bite from one station, then go to the next station line of your choice. Think of going to a fair where you'd visit each stand individually."),
             ("What time should I arrive?", "Please arrive at the start time. We won't open doors before that."),
             ("Should I eat before?", "The event isn't meant to be a full meal, but to provide you with a live event/show experience."),
             ("How will I know what's going on?", "We have a host who makes announcements throughout the event to guide your experience. Please pay attention: the host may be announcing that you won a prize, which you certainly don't want to miss, or giving safety instructions."),
-            ("Will food be served to me if I have a seat?", "No. All guests are expected to get their bites from the chefs' stations."),
+            ("Will food be served to me if I have a seat?", "No. All guests, including reserved seating guests, are expected to get their bites from the chefs' stations."),
             ("What chefs are participating?", "We'll add participants to this page and/or social media as we receive them. Take a look at our past participants and types of food to get a sense of the event. Chefs are subject to change without notice."),
             ("I'm a chef interested in competing. How can I participate?", "All competing chefs must be members of Global Chef League. If you're interested in competing at Chef Battle: " + city + " or learning more about membership and competition opportunities, please contact us at hello@globalchefleague.com for more information."),
             ("How big is my sample?", "Chefs are only giving you a taste, so one bite."),
@@ -138,10 +160,37 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
                    "location": {"@type": "Place", "name": ev["venue"], "address": {"@type": "PostalAddress", "streetAddress": ev["address"],
                                 "addressLocality": ev["locality"], "addressRegion": ev["region"], "postalCode": ev["postal"], "addressCountry": "US"}},
                    "organizer": {"@type": "Organization", "name": "Global Chef League", "url": SITE_URL},
-                   "offers": [{"@type": "Offer", "name": ("Early Bird " if eb and i == 0 else "") + n, "price": str(v), "priceCurrency": "USD", "url": offer_url,
-                               "availability": "https://schema.org/InStock" if on_sale else "https://schema.org/PreOrder"}
-                              for i, (n, _, _, v) in enumerate(ev["prices"])]})
+                   "offers": [{"@type": "Offer", "name": ("Early Bird " if eb else "") + t[0], "price": str(t[3]), "priceCurrency": "USD", "url": offer_url,
+                               "availability": "https://schema.org/InStock" if on_sale else "https://schema.org/PreOrder"} for t in ev["prices"]]
+                             + ([{"@type": "Offer", "name": cp[0] + " (" + cp[1] + ")", "price": str(cp[3]), "priceCurrency": "USD", "url": offer_url,
+                                  "availability": "https://schema.org/InStock" if on_sale else "https://schema.org/PreOrder"}] if cp else [])
+                             + ([{"@type": "Offer", "name": "Exclusive Judge's Seat", "price": str(js["value"]), "priceCurrency": "USD", "url": offer_url, "inventoryLevel": {"@type": "QuantitativeValue", "value": 0 if js["sold_out"] else 1},
+                                  "availability": "https://schema.org/SoldOut" if js["sold_out"] else ("https://schema.org/LimitedAvailability" if on_sale else "https://schema.org/PreOrder")}] if js else [])})
 
+    judge_html = ""
+    if js:
+        perks = ["Official seat on the Chef Battle judging panel", "Dedicated VIP tableside service", "Exclusive tastings of competition dishes prepared for the judges",
+                 "Participation in Global Chef League's proprietary judging format", "Recognition as an official guest judge", "Behind-the-scenes access",
+                 "Participation in the official awards ceremony", "Photo opportunities with fellow judges and competing chefs"]
+        # Before tickets go on sale, the judge CTA opens an email so the one seat can still be claimed.
+        jhref = tickets_href if on_sale else "mailto:hello@globalchefleague.com?subject=" + quote(f"Judge's Seat: {name}")
+        jcta = ('<span class="btn btn--lg ev-judge-btn is-sold" aria-disabled="true">Sold Out</span>' if js["sold_out"] else
+                f'<a class="btn btn--lg ev-judge-btn" href="{e(jhref)}" {tattrs if on_sale else 'data-track="ticket_click"'} data-tier="judge">Secure Your Judge\'s Seat</a>')
+        judge_html = f'''<section class="ev-judge" id="judges-seat" style="scroll-margin-top:76px">
+  <div class="wrap ev-judge-in">
+    <div class="ev-judge-pic"><img src="{{R}}{CB_IMG}{js["img"]}" alt="Judges tasting dishes at the Chef Battle judges' table" loading="lazy"></div>
+    <div class="ev-judge-copy">
+      <div class="ev-judge-flag">{"Sold Out" if js["sold_out"] else "Only One Ticket Available"}</div>
+      <h2 class="ev-judge-h">Exclusive Judge's Seat</h2>
+      <div class="ev-judge-price">{e(js["price"])}</div>
+      <p class="ev-judge-lead">Think you have what it takes to be a culinary judge? Go beyond the crowd and take your seat at the official Chef Battle judges' table for the ultimate VIP experience.</p>
+      <ul class="ev-judge-list">{"".join(f"<li>{e(x)}</li>" for x in perks)}</ul>
+      <p class="ev-judge-tag">One seat. One exclusive opportunity. An unforgettable culinary experience.</p>
+      {jcta}
+      <p class="ev-judge-fine">Participation is subject to official competition rules and conflict-of-interest requirements.</p>
+    </div>
+  </div>
+</section>'''
     video_html = ""
     if ev.get("video"):
         video_html = f'''<section class="section" id="how-it-works" style="padding-top:0;scroll-margin-top:76px">
@@ -204,15 +253,17 @@ var o=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{f.src=f.s
 <section class="section" id="tickets" style="scroll-margin-top:76px">
   <div class="wrap">
     {head_block("Get Your Tickets", eyebrow="Tickets")}
-    {f'<p class="measure" style="font-size:18px;margin:-32px 0 32px;color:var(--ink)"><strong>Buy early and save!</strong> General admission prices will increase.</p>' if eb else ""}
-    <div class="ev-tix">
-      <div class="ev-prices">{price_cards}</div>
-      {checkout}
-    </div>
-    <p class="legal" style="margin-top:24px;max-width:860px">Children ages 2 and under are admitted free but do not receive a separate tasting allocation or voting ballot. Children must be accompanied by a ticketed adult. General admission is standing room only; seating is not guaranteed. Beverages are sold separately. All sales are final.</p>
+    <p class="measure" style="font-size:18px;margin:-32px 0 8px;color:var(--ink)">Choose how you want to experience Chef Battle: {e(city)}, from standing room general admission to premium reserved seating or the ultimate experience at the official judges' table.</p>
+    {'<p class="measure" style="font-size:18px;margin:0 0 32px;color:var(--ink)"><strong>Buy early and save!</strong> Ticket prices will increase.</p>' if eb else '<div style="height:24px"></div>'}
+    <div class="ev-prices">{price_cards}</div>
+    {f'''<div class="ev-child"><div><div class="label">{e(cp[1])}</div><div class="ev-child-n">{e(cp[0])} <span>{e(cp[2])}</span></div></div>
+    <p>Includes admission to the live competition, chef tastings, Crowd's Choice voting, live entertainment and awards ceremony. Children must be accompanied by a ticketed adult. Children ages 2 and under are admitted free but do not receive a separate tasting allocation or voting ballot. Children requiring guaranteed seating must have a reserved seating ticket.</p></div>''' if cp else ""}
+    <p class="legal" style="margin:16px 0 40px">Beverages are available for purchase separately at the cash bar. All sales are final.</p>
+    {checkout}
   </div>
 </section>
 
+{judge_html}
 <section class="section bg-bone" id="chefs">
   <div class="wrap">
     {head_block("Meet the Competing Chefs", eyebrow="The Chefs")}
