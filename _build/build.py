@@ -1191,6 +1191,7 @@ exec(open(Path(__file__).parent / "chefbattle.py", encoding="utf-8").read())
 exec(open(Path(__file__).parent / "chefrelief.py", encoding="utf-8").read())
 exec(open(Path(__file__).parent / "sweepstakes.py", encoding="utf-8").read())
 exec(open(Path(__file__).parent / "markets.py", encoding="utf-8").read())
+exec(open(Path(__file__).parent / "events.py", encoding="utf-8").read())
 
 if __name__ == "__main__":
     if LANDING_MODE:
@@ -1204,6 +1205,7 @@ if __name__ == "__main__":
         chef_relief_page()
         sweepstakes_pages()
         market_pages()
+        event_pages()
     else:
         home(); directory()
         for c in MEMBERS + CHEFS: profile(c)

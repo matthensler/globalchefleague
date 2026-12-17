@@ -1,0 +1,230 @@
+# Chef Battle EVENT pages (one live event in one city) — loaded by build.py.
+# Page: /chef-battle/<slug>/   Reusable: copy the dict in EVENTS for the next market.
+#
+# Until an event has a confirmed date AND ticket sales (eventbrite_id or ticket_url), the page
+# is built as a DRAFT: live at its URL for review, but hidden from Google, Bing and the sitemap.
+#
+# eventbrite_id: the number at the end of the Eventbrite event URL
+#   (eventbrite.com/e/chef-battle-fox-cities-tickets-123456789012 → "123456789012").
+#   Set it and the page shows Eventbrite's checkout right on the page.
+# ticket_url: use instead of eventbrite_id to send ticket buttons to any other checkout page.
+
+PARTNER_IMG = "assets/img/partners/"
+
+EVENTS = [
+    dict(slug="fox-cities", city="Fox Cities", state="WI",
+         date_text="",            # e.g. "Thursday, March 12, 2027 · 6:00–9:00 PM"
+         start_iso="", end_iso="",  # e.g. "2027-03-12T18:00:00-06:00"
+         schedule="",             # e.g. "Doors 5:30 PM · Competition 6:00 PM · Awards 8:30 PM"
+         venue="Waverly Beach Bar & Grille", address="N8770 Fire Lane 1", locality="Menasha", region="WI", postal="54952",
+         eventbrite_id="", ticket_url="",
+         prices=[("General Admission", "Ages 12+", "$25", 25), ("Children's Admission", "Ages 3–11", "$15", 15)],
+         hero_img="competition-floor.jpg",
+         hosts=[("Hosted by", "Fox Cities Convention & Visitors Bureau", "fox-cities-cvb.svg", "https://www.foxcities.org/"),
+                ("Official Venue Sponsor", "Waverly Beach Bar & Grille", "waverly-beach.png", "https://www.waverlybeach.com/")],
+         pantry=[],      # [("Name", "logo-file.png", "https://...")]
+         sponsors=[],    # same shape
+         chefs=[],       # [("Chef Name", "Restaurant", "assets/img/...jpg", "https://... or chefs/slug/")]
+         share_img="assets/img/share/share-chef-battle.jpg"),
+]
+
+def event_pages():
+    for ev in EVENTS:
+        event_page(ev)
+
+def event_page(ev):
+    from urllib.parse import quote
+    city = ev["city"]
+    name = f"Chef Battle: {city}"
+    on_sale = bool(ev["eventbrite_id"] or ev["ticket_url"])
+    draft = not (ev["date_text"] and on_sale)
+    tickets_href = ev["ticket_url"] if (ev["ticket_url"] and not ev["eventbrite_id"]) else "#tickets"
+    tattrs = 'target="_blank" rel="noopener" data-track="ticket_click"' if tickets_href.startswith("http") else 'data-track="ticket_click"'
+    get_tix = lambda kind="primary", size="lg": btn("Get Tickets" if on_sale else "Tickets Coming Soon", tickets_href, kind, size, attrs=tattrs)
+    full_addr = f'{ev["address"]}, {ev["locality"]}, {ev["region"]}'
+    maps_q = quote(f'{ev["venue"]}, {full_addr}')
+    when = e(ev["date_text"]) if ev["date_text"] else "Date &amp; time coming soon"
+
+    def logo(label, alt, f, url, cls="ev-logo"):
+        img = f'<img src="{{R}}{PARTNER_IMG}{f}" alt="{e(alt)} logo" loading="lazy">'
+        inner = f'<a href="{e(url)}" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="{e(alt)}">{img}</a>' if url else img
+        return f'<div class="{cls}"><div class="label">{e(label)}</div><div class="ev-logo-box">{inner}</div></div>'
+
+    strip = "".join(logo(l, a, f, u, "ev-strip-item") for l, a, f, u in ev["hosts"])
+    exp = [("Watch", "Experience the excitement of a live, 45-minute culinary competition.", "competing.jpg", "Chef competing live at Chef Battle"),
+           ("Taste", "Sample culinary creations from competing local chefs.", "dishes.jpg", "Tasting plates from Chef Battle chefs"),
+           ("Vote", "Cast your vote for your favorite chef and help decide the Crowd's Choice Award.", "crowd.jpg", "Chef Battle guests tasting and voting")]
+    exph = "".join(f'''<div class="ev-exp"><div class="ev-exp-pic"><img src="{{R}}{CB_IMG}{img}" alt="{e(alt)}" loading="lazy"></div>
+<div class="ev-exp-t">{e(t)}<span class="dot">.</span></div><p>{e(d)}</p></div>''' for t, d, img, alt in exp)
+    incl = ["Admission to the live Chef Battle competition", "Tasting-sized samples from competing chefs",
+            "Crowd's Choice voting ballot", "Live entertainment and awards ceremony"]
+    price_cards = "".join(f'''<div class="ev-price"><div class="label">{e(a)}</div><div class="ev-price-n">{e(n)}</div>
+<div class="ev-price-v">{e(p)}</div>{ticklist(incl)}</div>''' for n, a, p, _ in ev["prices"])
+    if ev["eventbrite_id"]:
+        eid = e(ev["eventbrite_id"])
+        checkout = f'''<div class="ev-checkout"><div id="eventbrite-widget-container-{eid}"></div></div>
+<script src="https://www.eventbrite.com/static/widgets/eb_widgets.js"></script>
+<script>window.EBWidgets && window.EBWidgets.createWidget({{widgetType:"checkout",eventId:"{eid}",iframeContainerId:"eventbrite-widget-container-{eid}",iframeContainerHeight:520,
+onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_category:"tickets",event_label:"{e(name)}"}});}}}});</script>'''
+    else:
+        checkout = f'''<div class="ev-checkout ev-checkout--soon"><div class="label">Ticket Checkout</div>
+<div class="t">{"Get your tickets" if on_sale else "Tickets on sale soon"}<span class="dot">.</span></div>
+<p>{"Secure checkout opens in a new tab." if on_sale else "Ticket sales open soon. Follow Global Chef League on social media for the on-sale date."}</p>
+{get_tix() if on_sale else ""}</div>'''
+
+    if ev["chefs"]:
+        chefs_html = '<div class="ev-chefs">' + "".join(
+            f'''<a class="ev-chef" href="{e(u if u.startswith("http") else "{R}" + u)}"><div class="ev-chef-pic"><img src="{{R}}{e(img)}" alt="Chef {e(n)}" loading="lazy"></div>
+<div class="ev-chef-n">Chef {e(n)}</div><div class="label">{e(r)}</div></a>''' for n, r, img, u in ev["chefs"]) + "</div>"
+    else:
+        chefs_html = '<div class="ev-soon-card"><p>Competing chefs will be announced leading up to the event. Check back for updates and follow Global Chef League on social media.</p></div>'
+
+    sponsor_rows = [(h[0], [(h[1], h[2], h[3])]) for h in ev["hosts"]]
+    if ev["pantry"]:
+        sponsor_rows.append(("Official Pantry Sponsor" + ("s" if len(ev["pantry"]) > 1 else ""), ev["pantry"]))
+    if ev["sponsors"]:
+        sponsor_rows.append(("Additional Sponsors & Partners", ev["sponsors"]))
+    sp = "".join(f'''<div class="ev-sp-row"><div class="label">{e(l)}</div><div class="ev-sp-logos">{"".join(
+        f'<a class="ev-sp-logo" href="{e(u)}" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="{e(a)}"><img src="{{R}}{PARTNER_IMG}{f}" alt="{e(a)} logo" loading="lazy"></a>'
+        for a, f, u in items)}</div></div>''' for l, items in sponsor_rows)
+
+    faqs = [("What chefs are participating?", "Competing chefs will be announced leading up to the event. Check back here for updates."),
+            ("How does the competition work?", "Chefs have 45 minutes to cook. Judges use Global Chef League's proprietary judging format for the Judge's Choice Award; guests sample dishes and vote for the Crowd's Choice Award. Both winners are announced during the awards ceremony."),
+            ("What types of food will be served?", "Every chef brings their own culinary style and creativity to the competition. Tastings vary by chef and dish."),
+            ("Will there be enough food for a full meal?", "Chef Battle is a culinary tasting experience, not a traditional sit-down meal. Guests receive tasting-sized portions from participating chefs."),
+            ("Can you accommodate food allergies or dietary restrictions?", "Specific dietary accommodations cannot be guaranteed. Ask the participating chef about ingredients before sampling; if you are unsure whether a dish is safe for you, do not sample it."),
+            ("Will beverages be available?", "Yes. A cash bar will be available; beverages are sold separately. Guests must be 21 or older with a valid government-issued photo ID to purchase alcoholic beverages."),
+            ("Is seating guaranteed?", "No. General admission is standing room only, and seating is not guaranteed."),
+            ("Are children allowed?", "Yes. Discounted tickets are available for ages 3–11; children ages 2 and under are admitted free. All children must be accompanied by an adult. Strollers are not permitted."),
+            ("Are there special discounts for seniors or groups?", "No separate discount is offered unless otherwise advertised."),
+            ("What is the refund policy?", "All sales are final. Promotions and discounts cannot be applied to previously purchased tickets."),
+            ("How can I contact the organizer?", "Visit globalchefleague.com to contact our team.")]
+    fq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)
+    ld = [{"@context": "https://schema.org", "@type": "FAQPage",
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}]
+    if ev["start_iso"]:
+        offer_url = ev["ticket_url"] or (f'https://www.eventbrite.com/e/{ev["eventbrite_id"]}' if ev["eventbrite_id"] else SITE_URL.rstrip("/") + f"/chef-battle/{ev['slug']}/")
+        ld.append({"@context": "https://schema.org", "@type": "Event", "name": name, "startDate": ev["start_iso"],
+                   **({"endDate": ev["end_iso"]} if ev["end_iso"] else {}),
+                   "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                   "image": [SITE_URL.rstrip("/") + "/" + CB_IMG + ev["hero_img"]],
+                   "description": "Watch local chefs compete in 45 minutes, taste their dishes and vote for your favorite.",
+                   "location": {"@type": "Place", "name": ev["venue"], "address": {"@type": "PostalAddress", "streetAddress": ev["address"],
+                                "addressLocality": ev["locality"], "addressRegion": ev["region"], "postalCode": ev["postal"], "addressCountry": "US"}},
+                   "organizer": {"@type": "Organization", "name": "Global Chef League", "url": SITE_URL},
+                   "offers": [{"@type": "Offer", "name": n, "price": str(v), "priceCurrency": "USD", "url": offer_url,
+                               "availability": "https://schema.org/InStock"} for n, _, _, v in ev["prices"]]})
+
+    body = f'''
+<section class="ev-hero" style="--hero:url('{{R}}{CB_IMG}{ev["hero_img"]}')">
+  <div class="wrap ev-hero-in">
+    <div class="eyebrow">A Global Chef League Event · {e(city)}, {e(ev["state"])}</div>
+    <h1 class="ev-h1">Chef Battle<span class="ev-colon">:</span><br>{e(city)}<span class="dot">.</span></h1>
+    <div class="ev-wtv">Watch. Taste. Vote.</div>
+    <p class="ev-tag">Local Chefs. 45 Minutes. You Help Decide!</p>
+    <div class="ev-when"><div><span class="label">When</span><strong>{when}</strong></div><div><span class="label">Where</span><strong>{e(ev["venue"])}, {e(ev["locality"])}, {e(ev["region"])}</strong></div></div>
+    <div class="btn-row">{get_tix()}{btn("How It Works", "#experience", "inverse", "lg")}</div>
+  </div>
+  <div class="ev-strip"><div class="wrap ev-strip-in">{strip}</div></div>
+</section>
+
+<section class="section" id="experience" style="scroll-margin-top:76px">
+  <div class="wrap">
+    <div class="roster-head">
+      <div class="stack"><div class="eyebrow">The Experience</div><h2 class="h2">Experience Chef Battle Live<span class="dot">.</span></h2><div class="rule"></div></div>
+      <div class="stack" style="gap:14px">
+        <p style="font-size:18px;color:var(--ink)">You've watched cooking competitions on television. Now experience one live! Global Chef League's Chef Battle is coming to the Fox Cities, bringing together talented local chefs for an action-packed culinary showdown.</p>
+        <p>Competing chefs have just 45 minutes to showcase their creativity, culinary skills and expertise as they battle for local bragging rights, championship honors and an opportunity to compete at the World Chef Cup.</p>
+        <p>But you're not just watching the competition. You're part of it! Sample dishes from competing chefs, discover new flavors and cast your vote to help crown the Crowd's Choice Award winner.</p>
+        <p style="font-weight:700;color:var(--ink)">The competition is live. The food is real. And your vote counts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-bone" style="padding-top:72px">
+  <div class="wrap">
+    {head_block("Watch. Taste. Vote", eyebrow="What to Expect")}
+    <div class="ev-exps">{exph}</div>
+    <p class="measure" style="font-size:18px;margin-top:40px">Enjoy live entertainment, discover local culinary talent and celebrate the winners during the awards ceremony. Beverages will be available for purchase at the cash bar.</p>
+  </div>
+</section>
+
+<section class="section bg-ink-dark">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">The Awards</div><h2 class="h2" style="color:#fff">Two Awards. Two Ways to Win<span class="dot">.</span></h2><div class="rule"></div></div>
+    <div class="ev-awards">
+      <div class="ev-award"><div class="label">Decided by the judges</div><div class="t">Judge's Choice</div><p>A panel of judges will evaluate competing chefs using Global Chef League's proprietary judging format to determine the official Fox Cities Chef Battle Champion.</p></div>
+      <div class="ev-award ev-award--crowd"><div class="label">Decided by you</div><div class="t">Crowd's Choice</div><p>This is where you come in! Sample dishes from competing chefs and cast your vote for your favorite. The chef who wins over the crowd will take home the Crowd's Choice Award.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tickets" style="scroll-margin-top:76px">
+  <div class="wrap">
+    {head_block("Get Your Tickets", eyebrow="Tickets")}
+    <div class="ev-tix">
+      <div class="ev-prices">{price_cards}</div>
+      {checkout}
+    </div>
+    <p class="legal" style="margin-top:24px;max-width:860px">Children ages 2 and under are admitted free but do not receive a separate tasting allocation or voting ballot. Children must be accompanied by a ticketed adult. General admission is standing room only; seating is not guaranteed. Beverages are sold separately. All sales are final.</p>
+  </div>
+</section>
+
+<section class="section bg-bone" id="chefs">
+  <div class="wrap">
+    {head_block("Meet the Competing Chefs", eyebrow="The Chefs")}
+    <p class="measure" style="font-size:18px;margin:-32px 0 32px">Get to know the local culinary talent taking the stage at Chef Battle: {e(city)}.</p>
+    {chefs_html}
+  </div>
+</section>
+
+<section class="section" id="location">
+  <div class="wrap ev-loc">
+    <div class="stack" style="gap:16px">
+      <div class="eyebrow">Event Location</div>
+      <h2 class="h2">{e(ev["venue"])}<span class="dot">.</span></h2>
+      <div class="rule"></div>
+      <p style="font-size:18px;color:var(--ink)">{e(full_addr)}</p>
+      <p><strong style="color:var(--ink)">{when}</strong>{f"<br>{e(ev['schedule'])}" if ev["schedule"] else ""}</p>
+      <div class="btn-row">{btn("Get Directions", "https://www.google.com/maps/search/?api=1&query=" + maps_q, "secondary", "", attrs='target="_blank" rel="noopener"')}{get_tix("primary", "")}</div>
+    </div>
+    <div class="ev-map"><iframe title="Map to {e(ev["venue"])}" src="https://www.google.com/maps?q={maps_q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+
+<section class="section bg-bone" id="sponsors">
+  <div class="wrap">
+    {head_block("Thank You to Our Sponsors &amp; Partners", eyebrow="Partners")}
+    <div class="ev-sp">{sp}</div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="scroll-margin-top:76px">
+  <div class="wrap" style="max-width:900px">
+    {head_block("Frequently Asked Questions", eyebrow="FAQ")}
+    <div class="faq">{fq}</div>
+    <p class="legal" style="margin-top:24px">Event organizers and venue staff reserve the right to refuse service or remove any guest who appears intoxicated, engages in disruptive behavior or compromises the safety or enjoyment of others, without a refund.</p>
+  </div>
+</section>
+
+<section class="section--band bg-navy">
+  <div class="wrap band-grid">
+    <div class="stack" style="gap:12px"><div class="eyebrow">About Chef Battle</div>
+      <p style="font-size:18px;color:var(--on-navy)">Chef Battle is a live culinary competition series from Global Chef League celebrating local chefs, culinary destinations and the excitement of competitive cooking. <a href="{{R}}chef-battle/" style="color:#fff">Learn more about Chef Battle</a>.</p>
+      <p class="legal">A Global Chef League event. Produced by <a href="https://hoptoit.events" target="_blank" rel="noopener" style="color:#fff">Hop To It Events</a>.</p></div>
+    {get_tix()}
+  </div>
+</section>
+
+<div class="ev-sticky">{get_tix("primary", "")}</div>
+<script>
+document.addEventListener("click", function (ev) {{
+  var a = ev.target.closest("[data-track]"); if (!a || !window.gtag) return;
+  gtag("event", a.dataset.track, {{event_category: "{e(name)}", event_label: a.dataset.sponsor || a.textContent.trim(), link_url: a.href}});
+}});
+</script>'''
+    page(f"chef-battle/{ev['slug']}/index.html", f"Chef Battle {city} | Live Cooking Competition",
+         f"Watch local chefs compete in 45 minutes, taste their dishes and vote for your favorite at Chef Battle: {city}. Get tickets for this live culinary showdown.",
+         body, active="Chef Battle", noindex=draft, image=ev["share_img"], jsonld=ld,
+         crumbs=[("Home", ""), ("Chef Battle", "chef-battle/"), (city, f"chef-battle/{ev['slug']}/")])

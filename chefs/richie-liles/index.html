@@ -880,6 +880,81 @@ h1,h2,h3,p{margin:0}
 .foot-social svg{width:18px;height:18px}
 .cb-mosaic--1{grid-template-columns:1fr;grid-template-rows:440px}
 @media (max-width:900px){.cb-mosaic--1{grid-template-columns:1fr;grid-template-rows:280px}}
+
+/* ---------- Chef Battle event pages ---------- */
+.ev-hero{position:relative;background:#0E0E10 var(--hero) center/cover no-repeat;color:#fff}
+.ev-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,16,.92) 0%,rgba(14,14,16,.78) 50%,rgba(14,14,16,.45) 100%)}
+.ev-hero-in{position:relative;padding-top:96px;padding-bottom:72px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.ev-hero .eyebrow{color:var(--red)}
+.ev-h1{font:900 84px/.92 var(--f-display);text-transform:uppercase;letter-spacing:-.02em;margin:0;color:#fff}
+.ev-colon{color:var(--red)}
+.ev-wtv{font:900 44px/1 var(--f-num);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.ev-tag{font:700 22px/1.25 var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:#E6E6E9;margin:0}
+.ev-when{display:flex;gap:40px;flex-wrap:wrap;margin:6px 0 8px;padding:16px 0;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.ev-when .label{display:block;color:var(--red);margin-bottom:6px}
+.ev-when strong{font:600 18px/1.3 var(--f-body);color:#fff}
+.ev-strip{position:relative;background:#fff;border-top:6px solid var(--red)}
+.ev-strip-in{display:flex;gap:56px;align-items:center;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.ev-strip-item{display:flex;align-items:center;gap:18px}
+.ev-strip-item .label{color:var(--ink-500);max-width:90px;line-height:1.3}
+.ev-strip-item img{height:84px;width:auto;display:block}
+.ev-exps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ev-exp{background:#fff;display:flex;flex-direction:column}
+.ev-exp-pic{aspect-ratio:4/3;overflow:hidden}
+.ev-exp-pic img{width:100%;height:100%;object-fit:cover}
+.ev-exp-t{font:900 44px/1 var(--f-num);text-transform:uppercase;color:var(--ink);padding:24px 26px 8px}
+.ev-exp p{padding:0 26px 28px;margin:0;font-size:17px}
+.ev-awards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ev-award{border:1px solid rgba(255,255,255,.16);border-top:6px solid #fff;padding:36px 34px;display:flex;flex-direction:column;gap:12px}
+.ev-award--crowd{border-top-color:var(--red)}
+.ev-award .label{color:var(--red)}
+.ev-award .t{font:900 34px/1 var(--f-display);text-transform:uppercase;color:#fff}
+.ev-award p{color:#C9C9CF;font-size:17px;margin:0}
+.ev-tix{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.ev-prices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ev-price{border:1px solid var(--ink-200);border-top:6px solid var(--red);padding:28px 26px;display:flex;flex-direction:column;gap:10px}
+.ev-price .label{color:var(--ink-500)}
+.ev-price-n{font:800 20px/1.15 var(--f-display);color:var(--ink)}
+.ev-price-v{font:900 64px/1 var(--f-num);color:var(--red);margin-bottom:8px}
+.ev-price .cb-list li{font-size:15px}
+.ev-checkout{border:1px solid var(--ink-200);min-height:420px;background:#fff}
+.ev-checkout--soon{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:40px;background:var(--bone);border:2px dashed var(--ink-300)}
+.ev-checkout--soon .label{color:var(--red)}
+.ev-checkout--soon .t{font:900 34px/1 var(--f-display);text-transform:uppercase;color:var(--ink)}
+.ev-chefs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ev-chef{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px}
+.ev-chef-pic{aspect-ratio:4/5;overflow:hidden;background:var(--navy)}
+.ev-chef-pic img{width:100%;height:100%;object-fit:cover}
+.ev-chef-n{font:900 20px/1.1 var(--f-display);text-transform:uppercase;color:var(--ink);margin-top:8px}
+.ev-soon-card{background:#fff;border-left:6px solid var(--red);padding:28px 32px;max-width:760px}
+.ev-soon-card p{margin:0;font-size:18px}
+.ev-loc{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.ev-map{aspect-ratio:4/3;border:1px solid var(--ink-200)}
+.ev-map iframe{width:100%;height:100%;border:0;display:block}
+.ev-sp{display:flex;flex-direction:column;gap:28px}
+.ev-sp-row{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;border-top:1px solid var(--ink-200);padding-top:24px}
+.ev-sp-row .label{color:var(--ink-500)}
+.ev-sp-logos{display:flex;gap:24px;flex-wrap:wrap}
+.ev-sp-logo{background:#fff;border:1px solid var(--ink-200);height:120px;min-width:220px;padding:16px 28px;display:flex;align-items:center;justify-content:center}
+.ev-sp-logo img{max-height:88px;max-width:220px;width:auto}
+.ev-sticky{display:none}
+@media (max-width:900px){
+  .ev-h1{font-size:52px}.ev-wtv{font-size:32px}.ev-tag{font-size:17px}
+  .ev-hero-in{padding-top:64px;padding-bottom:48px}
+  .ev-hero::before{background:linear-gradient(180deg,rgba(14,14,16,.88),rgba(14,14,16,.8))}
+  .ev-strip-in{gap:24px}.ev-strip-item img{height:52px}
+  .ev-exps,.ev-awards,.ev-tix,.ev-loc{grid-template-columns:1fr}
+  .ev-prices{grid-template-columns:1fr 1fr;gap:12px}
+  .ev-price{padding:22px 18px}.ev-price-v{font-size:48px}
+  .ev-chefs{grid-template-columns:1fr 1fr}
+  .ev-sp-row{grid-template-columns:1fr;gap:12px}
+  .ev-sp-logo{min-width:0;height:100px}
+  .ev-sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(14,14,16,.94)}
+  .ev-sticky .btn{width:100%;justify-content:center}
+  body:has(.ev-sticky) .site-footer{padding-bottom:88px}
+}
+@media (max-width:520px){.ev-prices{grid-template-columns:1fr}.ev-when{gap:18px}}
+.bg-ink-dark{background:#0E0E10}
 </style>
 </head>
 <body>
@@ -946,6 +1021,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="foot-bottom"><span>© <span id="year">2026</span> Global Chef League</span><span>A <a href="https://hoptoit.events" target="_blank" rel="noopener">Hop To It</a> Production</span></div>
   </div>
 </footer>
-<script src="../../assets/js/site.js?v=70bbc59a" defer></script>
+<script src="../../assets/js/site.js?v=2fa81e5c" defer></script>
 </body>
 </html>
