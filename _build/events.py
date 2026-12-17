@@ -35,7 +35,7 @@ EVENTS = [
                   ["Admission for eight guests", "All general admission benefits for each guest", "Exclusive use of an assigned table", "Guaranteed seating together and premium placement"],
                   "Perfect for corporate outings, client entertainment, celebrations and groups of food enthusiasts.")],
          child_price=("Children's Admission", "Ages 3–11", "$15", 15),
-         judge_seat=dict(price="$750", value=750, sold_out=False, img="judges.jpg"),
+         judge_seat=dict(price="$750", value=750, show_price=False, sold_out=False, img="judges.jpg"),
          hero_img="competition-floor.jpg",
          hosts=[("Hosted by", "Fox Cities Convention & Visitors Bureau", "fox-cities-cvb.svg", "https://www.foxcities.org/"),
                 ("Venue Sponsor", "Waverly Beach Bar & Grille", "waverly-beach.png", "https://waverlybeach.com/")],
@@ -179,7 +179,7 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
                              + ([{"@type": "Offer", "name": cp[0] + " (" + cp[1] + ")", "price": str(cp[3]), "priceCurrency": "USD", "url": offer_url,
                                   "availability": "https://schema.org/InStock" if on_sale else "https://schema.org/PreOrder"}] if cp else [])
                              + ([{"@type": "Offer", "name": "Exclusive Judge's Seat", "price": str(js["value"]), "priceCurrency": "USD", "url": offer_url, "inventoryLevel": {"@type": "QuantitativeValue", "value": 0 if js["sold_out"] else 1},
-                                  "availability": "https://schema.org/SoldOut" if js["sold_out"] else ("https://schema.org/LimitedAvailability" if on_sale else "https://schema.org/PreOrder")}] if js else [])})
+                                  "availability": "https://schema.org/SoldOut" if js["sold_out"] else ("https://schema.org/LimitedAvailability" if on_sale else "https://schema.org/PreOrder")}] if js and js.get("show_price") else [])})
 
     judge_html = ""
     if js:
@@ -196,7 +196,7 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
     <div class="ev-judge-copy">
       <div class="ev-judge-flag">{"Sold Out" if js["sold_out"] else "Only One Ticket Available"}</div>
       <h2 class="ev-judge-h">Exclusive Judge's Seat</h2>
-      <div class="ev-judge-price">{e(js["price"])}</div>
+      {f'<div class="ev-judge-price">{e(js["price"])}</div>' if js.get("show_price") else ""}
       <p class="ev-judge-lead">Think you have what it takes to be a culinary judge? Go beyond the crowd and take your seat at the official Chef Battle judges' table for the ultimate VIP experience.</p>
       <ul class="ev-judge-list">{"".join(f"<li>{e(x)}</li>" for x in perks)}</ul>
       <p class="ev-judge-tag">One seat. One exclusive opportunity. An unforgettable culinary experience.</p>
