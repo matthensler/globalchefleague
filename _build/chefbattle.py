@@ -103,7 +103,7 @@ def cb_home():
       <p style="font-size:18px">Chef Battle is a live, head-to-head cooking competition where local chefs go against each other in front of a paying audience. Every event features competing chefs, celebrity judges, a live emcee, and audience tasting. Attendees don't just watch. They eat, vote, and interact throughout.</p>
     </div>
     <div class="cb-pillars">{pil}</div>
-    {cb_video()}
+    {cb_video(autoplay=True)}
     <div class="cb-mosaic">
       {pic("competing.jpg", "Chef competing live")}{pic("plating.jpg", "Chef plating a dish")}{pic("crowd.jpg", "Chef Battle event crowd")}{pic("judges.jpg", "Judges tasting panel")}
     </div>
@@ -338,10 +338,13 @@ def cb_nationals():
 # ------------------------------------------------------------------
 # /chef-battle/operators/
 # ------------------------------------------------------------------
-def cb_video():
-    return (f'<div class="cb-video"><iframe src="https://www.youtube-nocookie.com/embed/{CB_VIDEO}?rel=0&amp;modestbranding=1&amp;playsinline=1" '
+AUTOPLAY_JS = ('<script>(function(){var f=document.querySelector("iframe[data-autoplay]");if(!f||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
+               'var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){f.src=f.src+"&autoplay=1&mute=1";o.disconnect();}},{threshold:.6});o.observe(f);})();</script>')
+
+def cb_video(autoplay=False):
+    return (f'<div class="cb-video"><iframe {"data-autoplay " if autoplay else ""}src="https://www.youtube-nocookie.com/embed/{CB_VIDEO}?rel=0&amp;modestbranding=1&amp;playsinline=1" '
             'title="Chef Battle video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
-            'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>')
+            'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' + (AUTOPLAY_JS if autoplay else ""))
 
 def cb_operators():
     how = [("01", "One per market", "One Operator Per City", "We're selecting one approved Chef Battle Local Operator for each market, giving you the exclusive opportunity to lead Chef Battle in your community."),
