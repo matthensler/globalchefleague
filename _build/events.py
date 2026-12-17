@@ -122,7 +122,7 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
         for a, f, u in items)}</div></div>''' for l, items in sponsor_rows)
 
     faqs = [
-            ("Is seating guaranteed?", "General admission is standing room only, and seating is not guaranteed. Our events are meant to be interactive, so we encourage guests to visit the different stations and watch the chefs work. Reserved Seating and Reserved Table guests receive guaranteed seating at an assigned table with premium placement."),
+            ("Is seating guaranteed?", "General admission is based on availability, and seating is not guaranteed. Guests purchasing Reserved Seating or a Reserved Table will receive guaranteed seating at an assigned table with premium placement."),
             ("Can I reserve an entire table for my group?", "Yes! Reserved Tables accommodate eight guests and include exclusive use of an assigned table, premium placement and all general admission benefits for each guest."),
             ("Can I sit with friends if we purchase individual reserved seating tickets?", "We will make every effort to accommodate seating requests, but seating together is only guaranteed when purchasing a full Reserved Table."),
             ("Can I be a judge at Chef Battle?", "Yes! One exclusive Judge's Seat is available for purchase. Join the official judging panel, participate in Global Chef League's proprietary judging format and help determine the Judge's Choice Award winner."),
