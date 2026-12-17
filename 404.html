@@ -970,10 +970,11 @@ h1,h2,h3,p{margin:0}
 .ev-sp-cta .t{font-family:Montserrat,sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;color:var(--ink)}
 .ev-sp-cta p{margin-top:6px;max-width:560px}
 @media (min-width:901px){
-  .ev-hero{background:#0E0E10 var(--hero) no-repeat;background-size:auto 100%;background-position:left 40vw center}
+  .ev-hero{background:#0E0E10}
+  .ev-hero::after{content:"";position:absolute;top:0;bottom:0;right:0;width:60%;background:var(--hero) 28% 30%/cover no-repeat;z-index:0}
+  .ev-hero::before{z-index:1}.ev-hero>*{position:relative;z-index:2}
   .ev-hero::before{background:linear-gradient(90deg,#0E0E10 0%,#0E0E10 40%,rgba(14,14,16,.55) 52%,rgba(14,14,16,.15) 75%,rgba(14,14,16,.1) 100%)}
 }
-@media (min-width:1700px){.ev-hero{background-size:cover;background-position:center}}
 /* Ticket tiers + Judge's Seat */
 #tickets .ev-prices{grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
 .ev-price-blurb{font-size:15px;color:var(--ink)}
@@ -1048,6 +1049,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="foot-bottom"><span>© <span id="year">2026</span> Global Chef League</span><span>A <a href="https://hoptoit.events" target="_blank" rel="noopener">Hop To It</a> Production</span></div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=c3604b4c" defer></script>
+<script src="/assets/js/site.js?v=b21059cb" defer></script>
 </body>
 </html>
