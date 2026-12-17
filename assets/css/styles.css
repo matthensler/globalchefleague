@@ -973,3 +973,4 @@ h1,h2,h3,p{margin:0}
   .ev-judge-pic img{aspect-ratio:16/10}.ev-judge-pic::after{inset:10px -10px -10px 10px}
   .ev-judge-list{grid-template-columns:1fr}.ev-judge-price{font-size:60px}
 }
+.ev-sp-logo{width:240px;min-width:0}.ev-sp-logo img{max-width:170px;max-height:80px}

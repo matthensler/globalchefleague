@@ -39,6 +39,8 @@ EVENTS = [
          hero_img="competition-floor.jpg",
          hosts=[("Hosted by", "Fox Cities Convention & Visitors Bureau", "fox-cities-cvb.svg", "https://www.foxcities.org/"),
                 ("Venue Sponsor", "Waverly Beach Bar & Grille", "waverly-beach.png", "https://waverlybeach.com/")],
+         production=[("Hop To It Events", "hop-to-it-events.png", "https://hoptoit.events/")],
+         charity=[("Chef Relief", "chef-relief.png", "https://www.globalchefleague.com/chef-relief/")],
          pantry=[],      # [("Name", "logo-file.png", "https://...")]
          sponsors=[],    # same shape
          chefs=[],       # [("Chef Name", "Restaurant", "assets/img/...jpg", "https://... or chefs/slug/")]
@@ -124,6 +126,10 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
         sponsor_rows.append(("Official Pantry Sponsor" + ("s" if len(ev["pantry"]) > 1 else ""), ev["pantry"]))
     if ev["sponsors"]:
         sponsor_rows.append(("Additional Sponsors & Partners", ev["sponsors"]))
+    if ev.get("production"):
+        sponsor_rows.append(("Event Production Partner", ev["production"]))
+    if ev.get("charity"):
+        sponsor_rows.append(("Charity Partner", ev["charity"]))
     sp = "".join(f'''<div class="ev-sp-row"><div class="label">{e(l)}</div><div class="ev-sp-logos">{"".join(
         f'<a class="ev-sp-logo" href="{e(u)}" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="{e(a)}"><img src="{{R}}{PARTNER_IMG}{f}" alt="{e(a)} logo" loading="lazy"></a>'
         for a, f, u in items)}</div></div>''' for l, items in sponsor_rows)
