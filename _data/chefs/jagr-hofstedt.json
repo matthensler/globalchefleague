@@ -1,0 +1,56 @@
+{
+  "slug": "jagr-hofstedt",
+  "name": "Jagr Hofstedt",
+  "tagline": "League Chef",
+  "city": "Hawkins, Wisconsin",
+  "region": "Wisconsin",
+  "primary_role": "League Chef",
+  "chapter": "",
+  "achievements": [],
+  "titles": [
+    "N",
+    "a"
+  ],
+  "specialty_stat": true,
+  "specialty": "Modern Northwoods Farm To Table",
+  "rate": "Starting at $75",
+  "stat_rate": "From $75",
+  "area": "Northern Wisconsin",
+  "bio": "I’m Jagr Hofstedt, an Executive Chef and culinary professional with over 13 years of hospitality experience, spanning fine dining, restaurant management, country clubs, hotel banquets, and private culinary experiences.\n\nCurrently leading the culinary program at Canoe Bay, a luxury destination resort in Wisconsin, I specialize in creating refined, seasonally driven dining experiences that celebrate the natural abundance of the Upper Midwest.\n\nMy culinary philosophy is rooted in the land, guided by the seasons, and elevated through contemporary culinary craftsmanship. Drawing inspiration from my Indigenous heritage, Northwoods ingredients, regional agriculture, and traditional foodways, I incorporate modern American and classical French techniques into my cooking.\n\nThrough Wellington & Wild Co., my goal is to create intimate, exclusive dining experiences that tell a story through food. From thoughtfully curated tasting menus and wine pairings to locally sourced and wild ingredients, every dish is designed to create a meaningful connection between the guest, the food, and the land from which it came.",
+  "services": [
+    [
+      "Private dining",
+      "Starting at $75"
+    ],
+    [
+      "Catering and special events",
+      "Contact for Pricing"
+    ],
+    [
+      "Corporate events",
+      "Contact for Pricing"
+    ],
+    [
+      "Culinary experiences",
+      "Contact for Pricing"
+    ]
+  ],
+  "specialties": [
+    "Modern Indigenous-inspired Cuisine",
+    "Contemporary American Cuisine",
+    "Northwoods Farm-to-table",
+    "Seasonal Tasting Menus",
+    "Classical French Techniques"
+  ],
+  "email": "northernwisconsinchef@gmail.com",
+  "phone": "",
+  "phone_display": "",
+  "website": "",
+  "booking": "",
+  "instagram": "https://www.instagram.com/jwhofstedt/",
+  "tiktok": "",
+  "facebook": "",
+  "photo": "assets/img/chefs/jagr-hofstedt.jpg",
+  "photo_pos": "center 25%",
+  "gallery": []
+}
