@@ -179,6 +179,8 @@ def _load_form_chefs():
         if not c.get("slug") or not c.get("name") or c["slug"] in have:
             continue
         c["services"] = [tuple(x) for x in c["services"]]
+        # Drop junk titles like "N/A" that the form splits into "N" and "A"
+        c["titles"] = [t for t in c.get("titles", []) if len(t.strip()) > 2 and t.strip().lower() not in ("n/a", "none", "not yet")]
         c["no"] = f"{len(MEMBERS) + 1:02d}"
         MEMBERS.append(c)
         have.add(c["slug"])
