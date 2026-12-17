@@ -591,5 +591,91 @@ def cb_team():
          "Your team deserves more than a happy hour. Chef Battle brings a live cooking competition to your company: on-site, off-site or private, fully managed.",
          body, active="Team Building", image="assets/img/share/share-chef-battle.jpg", crumbs=[("Home", ""), ("Chef Battle", "chef-battle/"), ("Team Building", "chef-battle/team-building/")])
 
+HOST_COMMUNITY_LINK = None   # a form for host communities, when there is one. None = email us.
+
+def cb_communities():
+    host = HOST_COMMUNITY_LINK or cb_mail("Chef Battle host community")
+    attrs = 'target="_blank" rel="noopener"' if HOST_COMMUNITY_LINK else ""
+    why = [("01", "Small Business", "Support Local Businesses", "Showcase independent restaurants, chefs and small businesses while introducing them to new customers."),
+           ("02", "Economic Impact", "Drive Economic Activity", "Encourage local spending, increase foot traffic and create opportunities for local merchants, vendors and hospitality partners."),
+           ("03", "Destination", "Elevate Your Culinary Identity", "Showcase what makes your community unique and strengthen its reputation as a food and dining destination."),
+           ("04", "Media", "Generate Media Exposure", "Create opportunities for earned media, social media engagement and compelling destination marketing content."),
+           ("05", "Community", "Engage Your Community", "Bring residents, regional visitors and local businesses together through a signature culinary experience."),
+           ("06", "Legacy", "Create Lasting Impact", "Build an annual event that supports your organization's economic development, tourism and community engagement initiatives.")]
+    partners = ["Convention & Visitors Bureaus and DMOs", "Chambers of Commerce", "Downtown and Main Street Associations",
+                "Business Improvement Districts", "Economic Development Organizations", "Municipalities",
+                "Restaurant and Hospitality Associations"]
+    body = f"""
+{cb_hero("Chef Battle · Host Communities",
+         'Bring Chef Battle<br>to Your Community<span class="dot">.</span>',
+         "Celebrate your culinary community, support local businesses and put your city on the culinary map.",
+         btn("Become a Host Community", host, "primary", "lg", attrs=attrs) + btn("Learn More About Chef Battle", "{R}chef-battle/", "inverse", "lg"),
+         "outdoor-crowd.jpg", "Crowd at a Chef Battle community event", "center",
+         extra='<p class="label" style="color:var(--on-navy-muted)">Local Talent · Local Impact · Global Stage</p>')}
+
+<section class="section">
+  <div class="wrap">
+    <div class="roster-head">
+      <div class="stack"><div class="eyebrow">Community Partnerships</div><h2 class="h2">Local Talent. Local Impact. Global Stage<span class="dot">.</span></h2><div class="rule"></div></div>
+      <p style="font-size:18px">Chef Battle partners with convention and visitors bureaus, chambers of commerce, downtown associations, municipalities and other community-focused organizations to bring an exciting live culinary competition to their markets.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-bone" style="padding-top:72px">
+  <div class="wrap">
+    {head_block("See Chef Battle in Action", eyebrow="Watch")}
+    <p class="measure" style="font-size:18px;margin:-32px 0 32px"><strong style="color:var(--ink)">Local chefs. Live competition. Incredible food. Community pride.</strong> Discover how Chef Battle brings communities together through an unforgettable culinary experience.</p>
+    {cb_video()}
+    <div class="cb-mosaic cb-mosaic--3">{pic("crowd-night.jpg", "Chef Battle crowd at night")}{pic("competing.jpg", "Chef competing live")}{pic("judges.jpg", "Judges tasting at Chef Battle")}</div>
+  </div>
+</section>
+
+<section class="section" id="why" style="scroll-margin-top:76px">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">The Benefits</div><h2 class="h2">Why Bring Chef Battle to Your Community<span class="dot">?</span></h2><div class="rule"></div></div>
+    {numbered(why, 3)}
+  </div>
+</section>
+
+<section class="section bg-navy">
+  <div class="wrap cb-two" style="align-items:center">
+    <div class="stack" style="gap:18px">
+      <div class="eyebrow" style="color:var(--gold)">Your Community. Your Champion.</div>
+      <h2 class="h2">Every Community Deserves a Place on the Global Culinary Stage<span class="dot">.</span></h2>
+      <div class="rule"></div>
+      <p style="font-size:18px;color:var(--on-navy)">Your local Chef Battle champion earns the opportunity to represent your community in a global culinary competition, creating ongoing opportunities for media exposure, community pride and destination awareness.</p>
+      <p style="font-size:20px;color:#fff;font-weight:600">Small market or big city, great culinary talent is everywhere.</p>
+      <div class="btn-row">{btn("Explore Chef Battle", "{R}chef-battle/", "inverse", "lg")}</div>
+    </div>
+    <div class="cb-mosaic cb-mosaic--1" style="margin:0">{pic("winners.jpg", "Chef Battle winners celebrating")}</div>
+  </div>
+</section>
+
+<section class="section" id="partner" style="scroll-margin-top:76px">
+  <div class="wrap">
+    {head_block("Let's Bring Chef Battle to Your City", eyebrow="Partner With Us")}
+    <p class="measure" style="font-size:18px;margin:-32px 0 40px"><strong style="color:var(--ink)">We handle the event production. You help us connect with your community.</strong></p>
+    <div class="cb-two">
+      <div class="cb-col"><div class="eyebrow">We Offer Flexible Partnership Opportunities For</div>{ticklist(partners)}</div>
+      <div class="cb-col cb-col--navy"><div class="eyebrow">Partner Your Way</div>
+        <p style="color:#fff;font-size:18px;margin:0">Organizations can partner independently or collaborate with other local stakeholders to bring Chef Battle to their market.</p>
+        <div>{btn("Explore a Community Partnership", host, "primary", "lg", attrs=attrs)}</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section--band bg-bone">
+  <div class="wrap band-grid">
+    <div class="stack" style="gap:12px"><h2 class="h2">Ready to Put Your City on the Culinary Map<span class="dot">?</span></h2>
+      <p style="font-size:18px">Chef Battle is part of Global Chef League and produced by <a href="https://hoptoit.events" target="_blank" rel="noopener">Hop To It Events</a>.</p></div>
+    <div class="btn-row">{btn("Become a Host Community", host, "primary", "lg", attrs=attrs)}{btn("Learn More About Chef Battle", "{R}chef-battle/", "secondary", "lg")}</div>
+  </div>
+</section>"""
+    page("chef-battle/communities/index.html", "Bring Chef Battle to Your Community | Host Communities",
+         "Chef Battle partners with CVBs, chambers of commerce, downtown associations and municipalities to bring a live culinary competition to their communities.",
+         body, active="Chef Battle", image="assets/img/share/share-chef-battle.jpg",
+         crumbs=[("Home", ""), ("Chef Battle", "chef-battle/"), ("Host Communities", "chef-battle/communities/")])
+
 def chef_battle_pages():
-    cb_home(); cb_nationals(); cb_operators(); cb_operators_intl(); cb_team()
+    cb_home(); cb_nationals(); cb_operators(); cb_operators_intl(); cb_team(); cb_communities()

@@ -841,3 +841,5 @@ h1,h2,h3,p{margin:0}
 .foot-social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.28);border-radius:50%;color:#fff;transition:background .2s,border-color .2s}
 .foot-social a:hover{background:var(--red);border-color:var(--red)}
 .foot-social svg{width:18px;height:18px}
+.cb-mosaic--1{grid-template-columns:1fr;grid-template-rows:440px}
+@media (max-width:900px){.cb-mosaic--1{grid-template-columns:1fr;grid-template-rows:280px}}
