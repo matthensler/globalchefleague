@@ -1,8 +1,8 @@
 # Chef Battle EVENT pages (one live event in one city) — loaded by build.py.
 # Page: /chef-battle/<slug>/   Reusable: copy the dict in EVENTS for the next market.
 #
-# Until an event has a confirmed date AND ticket sales (eventbrite_id or ticket_url), the page
-# is built as a DRAFT: live at its URL for review, but hidden from Google, Bing and the sitemap.
+# Until an event has a confirmed date, the page is built as a DRAFT: live at its URL for review,
+# but hidden from Google, Bing and the sitemap.
 #
 # eventbrite_id: the number at the end of the Eventbrite event URL
 #   (eventbrite.com/e/chef-battle-fox-cities-tickets-123456789012 → "123456789012").
@@ -13,11 +13,17 @@ PARTNER_IMG = "assets/img/partners/"
 
 EVENTS = [
     dict(slug="fox-cities", city="Fox Cities", state="WI",
-         date_text="",            # e.g. "Thursday, March 12, 2027 · 6:00–9:00 PM"
-         start_iso="", end_iso="",  # e.g. "2027-03-12T18:00:00-06:00"
+         date_text="Thursday, April 29, 2027 · 6:00 PM",   # e.g. "Thursday, March 12, 2027 · 6:00–9:00 PM"
+         start_iso="2027-04-29T18:00:00-05:00", end_iso="",  # Central time (CDT) in April
+         video="DrYVjEJmXxE",     # YouTube video ID for "See How It Works"; "" hides the section
          schedule="",             # e.g. "Doors 5:30 PM · Competition 6:00 PM · Awards 8:30 PM"
+         area_line="A live cooking competition and food event in Menasha, Wisconsin, at Waverly Beach Bar & Grille on Lake Winnebago, minutes from Appleton and Neenah in the heart of the Fox Cities.",
+         seo_title="Chef Battle Fox Cities | Cooking Competition in Menasha, WI",
+         seo_desc="Thursday, April 29, 2027 at Waverly Beach in Menasha, WI: watch Fox Cities chefs compete live, taste their dishes and vote. Get tickets.",
+         short_date="Thu, Apr 29, 2027",
          venue="Waverly Beach Bar & Grille", address="N8770 Fire Lane 1", locality="Menasha", region="WI", postal="54952",
          eventbrite_id="", ticket_url="",
+         early_bird=True,        # "Early Bird" labels + "prices will increase"; set False when the tier ends
          prices=[("General Admission", "Ages 12+", "$25", 25), ("Children's Admission", "Ages 3–11", "$15", 15)],
          hero_img="competition-floor.jpg",
          hosts=[("Hosted by", "Fox Cities Convention & Visitors Bureau", "fox-cities-cvb.svg", "https://www.foxcities.org/"),
@@ -37,10 +43,19 @@ def event_page(ev):
     city = ev["city"]
     name = f"Chef Battle: {city}"
     on_sale = bool(ev["eventbrite_id"] or ev["ticket_url"])
-    draft = not (ev["date_text"] and on_sale)
+    draft = not ev["date_text"]
     tickets_href = ev["ticket_url"] if (ev["ticket_url"] and not ev["eventbrite_id"]) else "#tickets"
     tattrs = 'target="_blank" rel="noopener" data-track="ticket_click"' if tickets_href.startswith("http") else 'data-track="ticket_click"'
-    get_tix = lambda kind="primary", size="lg": btn("Get Tickets" if on_sale else "Tickets Coming Soon", tickets_href, kind, size, attrs=tattrs)
+    eb = ev.get("early_bird")
+    ga_price = ev["prices"][0][2]
+    def get_tix(kind="primary", size="lg", hero=False):
+        if not on_sale:
+            label = "Early Bird Tickets Coming Soon" if eb else "Tickets Coming Soon"
+        elif eb:
+            label = f"Get Early Bird Tickets — {ga_price} General Admission" if hero else "Get Early Bird Tickets"
+        else:
+            label = "Get Tickets"
+        return btn(label, tickets_href, kind, size, attrs=tattrs)
     full_addr = f'{ev["address"]}, {ev["locality"]}, {ev["region"]}'
     maps_q = quote(f'{ev["venue"]}, {full_addr}')
     when = e(ev["date_text"]) if ev["date_text"] else "Date &amp; time coming soon"
@@ -58,8 +73,9 @@ def event_page(ev):
 <div class="ev-exp-t">{e(t)}<span class="dot">.</span></div><p>{e(d)}</p></div>''' for t, d, img, alt in exp)
     incl = ["Admission to the live Chef Battle competition", "Tasting-sized samples from competing chefs",
             "Crowd's Choice voting ballot", "Live entertainment and awards ceremony"]
-    price_cards = "".join(f'''<div class="ev-price"><div class="label">{e(a)}</div><div class="ev-price-n">{e(n)}</div>
-<div class="ev-price-v">{e(p)}</div>{ticklist(incl)}</div>''' for n, a, p, _ in ev["prices"])
+    price_cards = "".join(f'''<div class="ev-price{" ev-price--eb" if eb and i == 0 else ""}">{'<span class="ev-eb">Early Bird · Prices Will Increase</span>' if eb and i == 0 else ""}<div class="label">{e(a)}</div>
+<div class="ev-price-n">{"Early Bird " if eb and i == 0 else ""}{e(n)}</div>
+<div class="ev-price-v">{e(p)}</div>{ticklist(incl)}</div>''' for i, (n, a, p, _) in enumerate(ev["prices"]))
     if ev["eventbrite_id"]:
         eid = e(ev["eventbrite_id"])
         checkout = f'''<div class="ev-checkout"><div id="eventbrite-widget-container-{eid}"></div></div>
@@ -108,13 +124,25 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
                    **({"endDate": ev["end_iso"]} if ev["end_iso"] else {}),
                    "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
                    "image": [SITE_URL.rstrip("/") + "/" + CB_IMG + ev["hero_img"]],
-                   "description": "Watch local chefs compete in 45 minutes, taste their dishes and vote for your favorite.",
+                   "description": (ev.get("area_line") or "") + " Watch local chefs compete in 45 minutes, taste their dishes and vote for the Crowd's Choice Award.",
+                   "isAccessibleForFree": False,
+                   "performer": {"@type": "PerformingGroup", "name": f"Chef Battle {city} competing chefs"},
                    "location": {"@type": "Place", "name": ev["venue"], "address": {"@type": "PostalAddress", "streetAddress": ev["address"],
                                 "addressLocality": ev["locality"], "addressRegion": ev["region"], "postalCode": ev["postal"], "addressCountry": "US"}},
                    "organizer": {"@type": "Organization", "name": "Global Chef League", "url": SITE_URL},
-                   "offers": [{"@type": "Offer", "name": n, "price": str(v), "priceCurrency": "USD", "url": offer_url,
-                               "availability": "https://schema.org/InStock"} for n, _, _, v in ev["prices"]]})
+                   "offers": [{"@type": "Offer", "name": ("Early Bird " if eb and i == 0 else "") + n, "price": str(v), "priceCurrency": "USD", "url": offer_url,
+                               "availability": "https://schema.org/InStock" if on_sale else "https://schema.org/PreOrder"}
+                              for i, (n, _, _, v) in enumerate(ev["prices"])]})
 
+    video_html = ""
+    if ev.get("video"):
+        video_html = f'''<section class="section" id="how-it-works" style="padding-top:0;scroll-margin-top:76px">
+  <div class="wrap">
+    {head_block("See How It Works", eyebrow="Watch the Action")}
+    <p class="measure" style="font-size:18px;margin:-32px 0 32px">Local chefs, a 45-minute clock, a live crowd and two awards on the line. Here's what a Chef Battle looks like.</p>
+    <div class="cb-video"><iframe src="https://www.youtube-nocookie.com/embed/{e(ev["video"])}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="See how Chef Battle works" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  </div>
+</section>'''
     body = f'''
 <section class="ev-hero" style="--hero:url('{{R}}{CB_IMG}{ev["hero_img"]}')">
   <div class="wrap ev-hero-in">
@@ -122,8 +150,10 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
     <h1 class="ev-h1">Chef Battle<span class="ev-colon">:</span><br>{e(city)}<span class="dot">.</span></h1>
     <div class="ev-wtv">Watch. Taste. Vote.</div>
     <p class="ev-tag">Local Chefs. 45 Minutes. You Help Decide!</p>
+    {f'<p class="ev-area">{e(ev["area_line"])}</p>' if ev.get("area_line") else ""}
     <div class="ev-when"><div><span class="label">When</span><strong>{when}</strong></div><div><span class="label">Where</span><strong>{e(ev["venue"])}, {e(ev["locality"])}, {e(ev["region"])}</strong></div></div>
-    <div class="btn-row">{get_tix()}{btn("How It Works", "#experience", "inverse", "lg")}</div>
+    {f'<p class="ev-eb-note"><strong>Early bird:</strong> {e(ga_price)} general admission. Prices will increase.</p>' if eb else ""}
+    <div class="btn-row">{get_tix(hero=True)}{btn("See How It Works", "#how-it-works" if ev.get("video") else "#experience", "inverse", "lg")}</div>
   </div>
   <div class="ev-strip"><div class="wrap ev-strip-in">{strip}</div></div>
 </section>
@@ -142,6 +172,7 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
   </div>
 </section>
 
+{video_html}
 <section class="section bg-bone" style="padding-top:72px">
   <div class="wrap">
     {head_block("Watch. Taste. Vote", eyebrow="What to Expect")}
@@ -163,6 +194,7 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
 <section class="section" id="tickets" style="scroll-margin-top:76px">
   <div class="wrap">
     {head_block("Get Your Tickets", eyebrow="Tickets")}
+    {f'<p class="measure" style="font-size:18px;margin:-32px 0 32px;color:var(--ink)"><strong>Buy early and save!</strong> General admission prices will increase.</p>' if eb else ""}
     <div class="ev-tix">
       <div class="ev-prices">{price_cards}</div>
       {checkout}
@@ -224,7 +256,16 @@ document.addEventListener("click", function (ev) {{
   gtag("event", a.dataset.track, {{event_category: "{e(name)}", event_label: a.dataset.sponsor || a.textContent.trim(), link_url: a.href}});
 }});
 </script>'''
-    page(f"chef-battle/{ev['slug']}/index.html", f"Chef Battle {city} | Live Cooking Competition",
-         f"Watch local chefs compete in 45 minutes, taste their dishes and vote for your favorite at Chef Battle: {city}. Get tickets for this live culinary showdown.",
+    page(f"chef-battle/{ev['slug']}/index.html", ev.get("seo_title") or f"Chef Battle {city} | Live Cooking Competition",
+         ev.get("seo_desc") or f"Watch local chefs compete in 45 minutes, taste their dishes and vote for your favorite at Chef Battle: {city}. Get tickets for this live culinary showdown.",
          body, active="Chef Battle", noindex=draft, image=ev["share_img"], jsonld=ld,
          crumbs=[("Home", ""), ("Chef Battle", "chef-battle/"), (city, f"chef-battle/{ev['slug']}/")])
+
+def upcoming_events_strip():
+    """A small 'Upcoming Events' row for the Chef Battle page (only events with a confirmed date)."""
+    live = [ev for ev in EVENTS if ev["date_text"]]
+    if not live:
+        return ""
+    items = "".join(f'<a class="ev-up" href="{{R}}chef-battle/{ev["slug"]}/"><span class="label">{e(ev.get("short_date") or ev["date_text"])}</span>'
+                    f'<strong>Chef Battle: {e(ev["city"])}</strong><span class="ev-up-where">{e(ev["venue"])} · {e(ev["locality"])}, {e(ev["region"])}</span><span class="ev-up-go">Tickets &amp; Info →</span></a>' for ev in live)
+    return f'<section class="section--band bg-bone" id="events"><div class="wrap"><div class="eyebrow" style="margin-bottom:16px">Upcoming Chef Battle Events</div><div class="ev-ups">{items}</div></div></section>'

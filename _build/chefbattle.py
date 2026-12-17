@@ -95,7 +95,7 @@ def cb_home():
          "Chef Battle is the live cooking competition tour of Global Chef League. Real chefs, real pressure, real crowds, in 20+ markets nationwide.",
          btn("Compete in Chef Battle", "{R}", "primary", "lg") + btn("See How It Works", "#format", "inverse", "lg"),
          "competition-floor.jpg", "Chefs competing on the Chef Battle floor", "center")}
-
+{upcoming_events_strip()}
 <section class="section" id="about">
   <div class="wrap">
     <div class="roster-head">
