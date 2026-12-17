@@ -150,7 +150,9 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
     <p class="measure" style="font-size:18px;margin:-32px 0 32px">Local chefs, a 45-minute clock, a live crowd and two awards on the line. Here's what a Chef Battle looks like.</p>
     <div class="cb-video"><iframe src="https://www.youtube-nocookie.com/embed/{e(ev["video"])}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="See how Chef Battle works" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
   </div>
-</section>'''
+</section>
+<script>(function(){{var f=document.querySelector("#how-it-works iframe");if(!f||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var o=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{f.src=f.src+"&autoplay=1&mute=1";o.disconnect();}}}},{{threshold:.6}});o.observe(f);}})();</script>'''
     body = f'''
 <section class="ev-hero" style="--hero:url('{{R}}{CB_IMG}{ev["hero_img"]}')">
   <div class="wrap ev-hero-in">

@@ -972,6 +972,11 @@ h1,h2,h3,p{margin:0}
 .ev-sp-cta{margin-top:48px;padding:28px 32px;background:#fff;border-left:6px solid var(--red);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .ev-sp-cta .t{font-family:Montserrat,sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;color:var(--ink)}
 .ev-sp-cta p{margin-top:6px;max-width:560px}
+@media (min-width:901px){
+  .ev-hero{background:#0E0E10 var(--hero) no-repeat;background-size:auto 100%;background-position:left 40vw center}
+  .ev-hero::before{background:linear-gradient(90deg,#0E0E10 0%,#0E0E10 40%,rgba(14,14,16,.55) 52%,rgba(14,14,16,.15) 75%,rgba(14,14,16,.1) 100%)}
+}
+@media (min-width:1700px){.ev-hero{background-size:cover;background-position:center}}
 </style>
 </head>
 <body>
@@ -1027,6 +1032,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="cb-video"><iframe src="https://www.youtube-nocookie.com/embed/DrYVjEJmXxE?rel=0&amp;modestbranding=1&amp;playsinline=1" title="See how Chef Battle works" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
   </div>
 </section>
+<script>(function(){var f=document.querySelector("#how-it-works iframe");if(!f||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){f.src=f.src+"&autoplay=1&mute=1";o.disconnect();}},{threshold:.6});o.observe(f);})();</script>
 <section class="section bg-bone" style="padding-top:72px">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">What to Expect</div><h2 class="h2">Watch. Taste. Vote<span class="dot">.</span></h2><div class="rule"></div></div>
@@ -1135,6 +1142,6 @@ document.addEventListener("click", function (ev) {
     <div class="foot-bottom"><span>© <span id="year">2026</span> Global Chef League</span><span>A <a href="https://hoptoit.events" target="_blank" rel="noopener">Hop To It</a> Production</span></div>
   </div>
 </footer>
-<script src="../../assets/js/site.js?v=8264535b" defer></script>
+<script src="../../assets/js/site.js?v=052145a3" defer></script>
 </body>
 </html>
