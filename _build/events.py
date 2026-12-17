@@ -25,7 +25,7 @@ EVENTS = [
          pantry=[],      # [("Name", "logo-file.png", "https://...")]
          sponsors=[],    # same shape
          chefs=[],       # [("Chef Name", "Restaurant", "assets/img/...jpg", "https://... or chefs/slug/")]
-         share_img="assets/img/share/share-chef-battle.jpg"),
+         share_img="assets/img/share/share-chef-battle-fox-cities.jpg"),
 ]
 
 def event_pages():
