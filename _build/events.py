@@ -38,7 +38,7 @@ EVENTS = [
          judge_seat=dict(price="$750", value=750, sold_out=False, img="judges.jpg"),
          hero_img="competition-floor.jpg",
          hosts=[("Hosted by", "Fox Cities Convention & Visitors Bureau", "fox-cities-cvb.svg", "https://www.foxcities.org/"),
-                ("Official Venue Sponsor", "Waverly Beach Bar & Grille", "waverly-beach.png", "https://waverlybeach.com/")],
+                ("Venue Sponsor", "Waverly Beach Bar & Grille", "waverly-beach.png", "https://waverlybeach.com/")],
          pantry=[],      # [("Name", "logo-file.png", "https://...")]
          sponsors=[],    # same shape
          chefs=[],       # [("Chef Name", "Restaurant", "assets/img/...jpg", "https://... or chefs/slug/")]
