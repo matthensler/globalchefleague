@@ -27,7 +27,7 @@ EVENTS = [
          prices=[("General Admission", "Ages 12+", "$25", 25), ("Children's Admission", "Ages 3–11", "$15", 15)],
          hero_img="competition-floor.jpg",
          hosts=[("Hosted by", "Fox Cities Convention & Visitors Bureau", "fox-cities-cvb.svg", "https://www.foxcities.org/"),
-                ("Official Venue Sponsor", "Waverly Beach Bar & Grille", "waverly-beach.png", "https://www.waverlybeach.com/")],
+                ("Official Venue Sponsor", "Waverly Beach Bar & Grille", "waverly-beach.png", "https://waverlybeach.com/")],
          pantry=[],      # [("Name", "logo-file.png", "https://...")]
          sponsors=[],    # same shape
          chefs=[],       # [("Chef Name", "Restaurant", "assets/img/...jpg", "https://... or chefs/slug/")]
@@ -170,7 +170,7 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
     <div class="roster-head">
       <div class="stack"><div class="eyebrow">The Experience</div><h2 class="h2">Experience Chef Battle Live<span class="dot">.</span></h2><div class="rule"></div></div>
       <div class="stack" style="gap:14px">
-        <p style="font-size:18px;color:var(--ink)">You've watched cooking competitions on television. Now experience one live! Global Chef League's Chef Battle is coming to the Fox Cities, bringing together talented local chefs for an action-packed culinary showdown.</p>
+        <p style="font-size:18px;color:var(--ink)">You've watched cooking competitions on television. Now experience one live! Global Chef League's Chef Battle is coming to the <a href="https://www.foxcities.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Fox Cities CVB">Fox Cities</a>, bringing together talented local chefs for an action-packed culinary showdown at <a href="https://waverlybeach.com/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Waverly Beach">Waverly Beach Bar &amp; Grille</a> on Lake Winnebago.</p>
         <p>Competing chefs have just 45 minutes to showcase their creativity, culinary skills and expertise as they battle for local bragging rights, championship honors and an opportunity to compete at the World Chef Cup.</p>
         <p>But you're not just watching the competition. You're part of it! Sample dishes from competing chefs, discover new flavors and cast your vote to help crown the Crowd's Choice Award winner.</p>
         <p style="font-weight:700;color:var(--ink)">The competition is live. The food is real. And your vote counts.</p>
@@ -225,6 +225,7 @@ onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_categ
       <h2 class="h2">{e(ev["venue"])}<span class="dot">.</span></h2>
       <div class="rule"></div>
       <p style="font-size:18px;color:var(--ink)">{e(full_addr)}</p>
+      <p>On the shore of Lake Winnebago in Menasha. <a href="https://waverlybeach.com/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Waverly Beach">Visit Waverly Beach</a> · Planning a trip? <a href="https://www.foxcities.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Fox Cities CVB">Explore the Fox Cities</a> for places to stay, eat and play.</p>
       <p><strong style="color:var(--ink)">{when}</strong>{f"<br>{e(ev['schedule'])}" if ev["schedule"] else ""}</p>
       <div class="btn-row">{btn("Get Directions", "https://www.google.com/maps/search/?api=1&query=" + maps_q, "secondary", "", attrs='target="_blank" rel="noopener"')}{get_tix("primary", "")}</div>
     </div>
