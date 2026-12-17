@@ -1011,6 +1011,13 @@ h1,h2,h3,p{margin:0}
   .ev-judge-list{grid-template-columns:1fr}.ev-judge-price{font-size:60px}
 }
 .ev-sp-logo{width:240px;min-width:0}.ev-sp-logo img{max-width:170px;max-height:80px}
+/* Partners: one row, label above each logo */
+.ev-sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;border-top:1px solid var(--ink-200);padding-top:28px}
+.ev-sp-row{display:flex;flex-direction:column;gap:12px;border-top:0;padding-top:0;align-items:stretch}
+.ev-sp-logos{flex-direction:column;gap:12px}
+.ev-sp-logo{width:100%;height:110px;padding:14px 20px}
+.ev-sp-logo img{max-width:160px;max-height:72px}
+@media (max-width:900px){.ev-sp-row .label{min-height:2.6em;display:flex;align-items:flex-end}.ev-sp{grid-template-columns:1fr 1fr;gap:16px}.ev-sp-logo{height:90px}.ev-sp-logo img{max-width:120px;max-height:58px}}
 </style>
 </head>
 <body>
@@ -1103,6 +1110,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="foot-bottom"><span>© <span id="year">2026</span> Global Chef League</span><span>A <a href="https://hoptoit.events" target="_blank" rel="noopener">Hop To It</a> Production</span></div>
   </div>
 </footer>
-<script src="../../assets/js/site.js?v=0321439d" defer></script>
+<script src="../../assets/js/site.js?v=272dba02" defer></script>
 </body>
 </html>
