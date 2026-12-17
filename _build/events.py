@@ -22,7 +22,7 @@ EVENTS = [
          seo_desc="Thursday, April 29, 2027, 6–9 PM at Waverly Beach in Menasha, WI: watch Fox Cities chefs compete live, taste their dishes and vote. Get tickets.",
          short_date="Thu, Apr 29, 2027",
          venue="Waverly Beach Bar & Grille", address="N8770 Fire Lane 1", locality="Menasha", region="WI", postal="54952",
-         eventbrite_id="", ticket_url="",
+         eventbrite_id="2007171312427", ticket_url="https://www.eventbrite.com/e/chef-battle-fox-cities-tickets-2007171312427",
          early_bird=True,        # "Early Bird" labels + "prices will increase"; set False when the tier ends
          # Ticket cards: (name, sub-label, price text, price number, blurb, bullets, note)
          prices=[("General Admission", "Ages 12+", "$25", 25, "",
@@ -57,6 +57,8 @@ def event_page(ev):
     draft = not ev["date_text"]
     tickets_href = ev["ticket_url"] if (ev["ticket_url"] and not ev["eventbrite_id"]) else "#tickets"
     tattrs = 'target="_blank" rel="noopener" data-track="ticket_click"' if tickets_href.startswith("http") else 'data-track="ticket_click"'
+    if ev["eventbrite_id"]:
+        tattrs += ' data-eb-modal'   # opens the Eventbrite checkout pop-up; falls back to the on-page checkout
     eb = ev.get("early_bird")
     ga_price = ev["prices"][0][2]
     def get_tix(kind="primary", size="lg", hero=False, label=None):
@@ -95,10 +97,15 @@ def event_page(ev):
     js = ev.get("judge_seat")
     if ev["eventbrite_id"]:
         eid = e(ev["eventbrite_id"])
+        theme = '{brandColor:"#D71719",fontColor:"#0E0E10",background:"#FFFFFF"}'
         checkout = f'''<div class="ev-checkout"><div id="eventbrite-widget-container-{eid}"></div></div>
+<noscript><a href="{e(ev["ticket_url"] or "https://www.eventbrite.com/e/" + ev["eventbrite_id"])}" rel="noopener" target="_blank">Buy Tickets on Eventbrite</a></noscript>
 <script src="https://www.eventbrite.com/static/widgets/eb_widgets.js"></script>
-<script>window.EBWidgets && window.EBWidgets.createWidget({{widgetType:"checkout",eventId:"{eid}",iframeContainerId:"eventbrite-widget-container-{eid}",iframeContainerHeight:520,
-onOrderComplete:function(){{window.gtag && gtag("event","purchase",{{event_category:"tickets",event_label:"{e(name)}"}});}}}});</script>'''
+<script>(function(){{var W=window.EBWidgets;if(!W)return;
+var done=function(){{window.gtag&&gtag("event","purchase",{{event_category:"tickets",event_label:"{e(name)}"}});}};
+W.createWidget({{widgetType:"checkout",eventId:"{eid}",iframeContainerId:"eventbrite-widget-container-{eid}",iframeContainerHeight:620,themeSettings:{theme},onOrderComplete:done}});
+document.addEventListener("DOMContentLoaded",function(){{document.querySelectorAll("[data-eb-modal]").forEach(function(b,i){{b.id=b.id||"eb-modal-"+i;b.addEventListener("click",function(ev){{ev.preventDefault();}});
+W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerElementId:b.id,themeSettings:{theme},onOrderComplete:done}});}});}});}})();</script>'''
     else:
         checkout = f'''<div class="ev-checkout ev-checkout--soon"><div class="label">Ticket Checkout</div>
 <div class="t">{"Get your tickets" if on_sale else "Tickets on sale soon"}<span class="dot">.</span></div>
