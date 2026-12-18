@@ -27,7 +27,7 @@ EVENTS = [
          # Ticket cards: (name, sub-label, price text, price number, blurb, bullets, note)
          prices=[("General Admission", "Ages 12+", "$25", 25, "",
                   ["Admission to the live Chef Battle competition", "Tastings from competing chefs", "Crowd's Choice voting ballot", "Live entertainment and awards ceremony"],
-                  "General admission is standing room only, and seating is not guaranteed."),
+                  "General admission does not guarantee seating. Seating is based on availability and is first come, first served."),
                  ("Reserved Seating", "Per seat", "$40", 40, "Elevate your Chef Battle experience with premium reserved seating.",
                   ["All general admission benefits", "Guaranteed seat at an assigned table with premium placement"],
                   "Reserved seating is limited. Individual ticket holders may share a table with other guests."),
@@ -135,7 +135,7 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
         for a, f, u in items)}</div></div>''' for l, items in sponsor_rows)
 
     faqs = [
-            ("Is seating guaranteed?", "General admission is based on availability, and seating is not guaranteed. Guests purchasing Reserved Seating or a Reserved Table will receive guaranteed seating at an assigned table with premium placement."),
+            ("Is seating guaranteed?", "General admission does not guarantee seating. Seating is based on availability and is first come, first served. Guests purchasing Reserved Seating or a Reserved Table will receive guaranteed seating at an assigned table with premium placement."),
             ("Can I reserve an entire table for my group?", "Yes! Reserved Tables accommodate eight guests and include exclusive use of an assigned table, premium placement and all general admission benefits for each guest."),
             ("Can I sit with friends if we purchase individual reserved seating tickets?", "We will make every effort to accommodate seating requests, but seating together is only guaranteed when purchasing a full Reserved Table."),
             ("Will I be able to watch the competing chefs from my reserved seat?", "Chef Battle is an interactive, walk-around culinary experience. Competing chefs will be stationed throughout the venue, and guests are encouraged to move between cooking stations to watch the competition up close, interact with chefs and sample their culinary creations. Reserved seating provides a dedicated place to gather, enjoy your tastings, relax and socialize throughout the event. It does not guarantee a direct view of the competing chefs."),
@@ -267,7 +267,7 @@ var o=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{f.src=f.s
 <section class="section" id="tickets" style="scroll-margin-top:76px">
   <div class="wrap">
     {head_block("Get Your Tickets", eyebrow="Tickets")}
-    <p class="measure" style="font-size:18px;margin:-32px 0 8px;color:var(--ink)">Choose how you want to experience Chef Battle: {e(city)}, from standing room general admission to premium reserved seating or the ultimate experience at the official judges' table.</p>
+    <p class="measure" style="font-size:18px;margin:-32px 0 8px;color:var(--ink)">Choose how you want to experience Chef Battle: {e(city)}, from general admission to premium reserved seating or the ultimate experience at the official judges' table.</p>
     {'<p class="measure" style="font-size:18px;margin:0 0 32px;color:var(--ink)"><strong>Buy early and save!</strong> Ticket prices will increase.</p>' if eb else '<div style="height:24px"></div>'}
     <div class="ev-prices">{price_cards}</div>
     {f'''<div class="ev-child"><div><div class="label">{e(cp[1])}</div><div class="ev-child-n">{e(cp[0])} <span>{e(cp[2])}</span></div></div>
