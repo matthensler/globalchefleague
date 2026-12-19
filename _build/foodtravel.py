@@ -61,7 +61,9 @@ def _load_articles():
         meta = {}
         for line in m.group(1).splitlines():
             if ":" in line:
-                k, v = line.split(":", 1); meta[k.strip()] = v.strip()
+                k, v = line.split(":", 1); v = v.strip()
+                if len(v) > 1 and v[0] == v[-1] and v[0] in "\"'": v = v[1:-1]
+                meta[k.strip()] = v
         if meta.get("draft", "").lower() == "true":
             continue
         a = dict(meta)

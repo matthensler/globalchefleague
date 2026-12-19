@@ -5,6 +5,38 @@
  "feed_url": "https://www.globalchefleague.com/food-travel/feed.json",
  "items": [
   {
+   "id": "https://www.globalchefleague.com/food-travel/chef-relief-chefs-helping-chefs/",
+   "url": "https://www.globalchefleague.com/food-travel/chef-relief-chefs-helping-chefs/",
+   "title": "Chef Relief: When Chefs Need Help, the Kitchen Shows Up",
+   "summary": "Chefs take care of everyone. Chef Relief, Global Chef League's charitable program, exists to take care of chefs when life hits hard.",
+   "image": "https://www.globalchefleague.com/assets/img/chef-battle/chef-cooking.jpg",
+   "date_published": "2026-12-19",
+   "tags": [
+    "Chef Stories",
+    "Chef Relief",
+    "chefs",
+    "charity",
+    "hospitality",
+    "Global Chef League"
+   ]
+  },
+  {
+   "id": "https://www.globalchefleague.com/food-travel/what-it-takes-to-compete-at-chef-battle/",
+   "url": "https://www.globalchefleague.com/food-travel/what-it-takes-to-compete-at-chef-battle/",
+   "title": "What It Takes to Compete at Chef Battle",
+   "summary": "Forty-five minutes, a crowd at your station and judges watching every move. Here's what chefs walk into, and how to get in.",
+   "image": "https://www.globalchefleague.com/assets/img/chef-battle/competing.jpg",
+   "date_published": "2026-12-19",
+   "tags": [
+    "Chef Stories",
+    "Chef Battle",
+    "cooking competition",
+    "chefs",
+    "Global Chef League",
+    "League Chef"
+   ]
+  },
+  {
    "id": "https://www.globalchefleague.com/food-travel/chef-battle-fox-cities/",
    "url": "https://www.globalchefleague.com/food-travel/chef-battle-fox-cities/",
    "title": "Chef Battle Is Coming to the Fox Cities. Here's What to Know.",
