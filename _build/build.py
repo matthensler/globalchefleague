@@ -283,7 +283,7 @@ def btn(label, href, kind="primary", size="", block=False, attrs=""):
 
 NAV = [("Find a Chef", "chefs/"), ("Competitions", "competitions/"), ("Membership", "membership/"), ("About", "about/")]
 # Navigation while the site is in landing (recruitment) mode
-LANDING_NAV = [("Sample Profile", "#profile"), ("Chef Battle", "chef-battle/"), ("Chef Relief", "chef-relief/")]
+LANDING_NAV = [("Sample Profile", "#profile"), ("Chef Battle", "chef-battle/"), ("Food + Travel", "food-travel/"), ("Chef Relief", "chef-relief/")]
 # Extra pages to publish alongside the landing page. Turn on when ready
 # (e.g. the Find a Chef directory once there are enough member profiles).
 EXTRA_PAGES = {"directory": False, "membership": False, "about": False, "contact": False}
@@ -298,7 +298,8 @@ def social_links():
     return '<div class="foot-social">' + "".join(
         f'<a href="{u}" target="_blank" rel="noopener" aria-label="Global Chef League on {n}">{SOCIAL_ICONS[n]}</a>' for n, u in SOCIAL) + '</div>'
 
-def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld=None, crumbs=None):
+def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld=None, crumbs=None,
+         content_group=None, og_type="website", head_extra=""):
     minimal = LANDING_MODE
     depth = path.count("/")  # "chefs/maria-santos/index.html" -> 2
     r = BASE_PATH if path == "404.html" else "../" * depth
@@ -333,7 +334,7 @@ def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld
     <div class="foot-grid">
       <div><img src="{r}assets/img/gcl-logo-stacked-white.svg" alt="Global Chef League" width="115" height="96"><p class="foot-tag">Compete. Get Discovered. Get Booked.</p>{social_links()}</div>
       <div class="foot-col"><div class="eyebrow">The League</div><a href="{e(STRIPE_LINK)}">Become a League Chef — $25/Year</a><a href="{r}#profile">See a Sample Profile</a><a href="{r}#faq">FAQ</a>{foot_extra}</div>
-      <div class="foot-col"><div class="eyebrow">Programs</div><a href="{r}chef-battle/">Chef Battle</a><a href="{r}chef-battle/nationals/">Chef Battle Nationals</a><a href="{r}chef-relief/">Chef Relief</a></div>
+      <div class="foot-col"><div class="eyebrow">Programs</div><a href="{r}chef-battle/">Chef Battle</a><a href="{r}chef-battle/nationals/">Chef Battle Nationals</a><a href="{r}chef-relief/">Chef Relief</a><a href="{r}food-travel/">Food + Travel</a></div>
       <div class="foot-col"><div class="eyebrow">Questions</div><a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a><a href="{r}terms/">Terms &amp; Conditions</a><a href="{r}privacy/">Privacy Policy</a></div>
     </div>
     <div class="foot-bottom"><span>© <span id="year">{YEAR}</span> Global Chef League</span><span>A <a href="https://hoptoit.events" target="_blank" rel="noopener">Hop To It</a> Production</span></div>
@@ -369,10 +370,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }})(window,document,'script','dataLayer','{GTM_ID}');</script>
 <!-- End Google Tag Manager -->
 """ if GTM_ID else "")
+    # Content group lets GA4 report sections (e.g. Food + Travel) on their own.
+    cg = (", {'content_group':" + json.dumps(content_group) + "}") if content_group else ""
     if GA4_ID:
         gtm_head += f"""<!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA4_ID}');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA4_ID}'{cg});</script>
 """
     gtm_body = (f"""<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}"
@@ -388,7 +391,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <meta name="description" content="{e(desc)}">
 {robots}
 <link rel="canonical" href="{e(canonical)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Global Chef League">
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -401,7 +404,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{e(share)}">
 {ld_html}
-<meta name="theme-color" content="#0F1E3C">
+{head_extra}<meta name="theme-color" content="#0F1E3C">
 <link rel="icon" href="{r}assets/img/gcl-icon.svg" type="image/svg+xml">
 <link rel="preload" href="{r}assets/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{r}assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1194,6 +1197,7 @@ exec(open(Path(__file__).parent / "chefrelief.py", encoding="utf-8").read())
 exec(open(Path(__file__).parent / "sweepstakes.py", encoding="utf-8").read())
 exec(open(Path(__file__).parent / "markets.py", encoding="utf-8").read())
 exec(open(Path(__file__).parent / "events.py", encoding="utf-8").read())
+exec(open(Path(__file__).parent / "foodtravel.py", encoding="utf-8").read())
 
 if __name__ == "__main__":
     if LANDING_MODE:
@@ -1208,6 +1212,7 @@ if __name__ == "__main__":
         sweepstakes_pages()
         market_pages()
         event_pages()
+        food_travel_pages()
     else:
         home(); directory()
         for c in MEMBERS + CHEFS: profile(c)

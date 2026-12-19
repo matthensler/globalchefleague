@@ -1018,6 +1018,86 @@ h1,h2,h3,p{margin:0}
 .ev-sp-logo{width:100%;height:110px;padding:14px 20px}
 .ev-sp-logo img{max-width:160px;max-height:72px}
 @media (max-width:900px){.ev-sp-row .label{min-height:2.6em;display:flex;align-items:flex-end}.ev-sp{grid-template-columns:1fr 1fr;gap:16px}.ev-sp-logo{height:90px}.ev-sp-logo img{max-width:120px;max-height:58px}}
+/* ===== Food + Travel ===== */
+.ft-page,.ft-article{--green:#20543E}
+.ft-mast{background:var(--bone);padding:56px 0 48px;border-bottom:6px solid var(--red)}
+.ft-mast-grid{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
+.ft-logo{width:300px;height:auto}
+.ft-mast-copy{display:flex;flex-direction:column;gap:14px;max-width:600px}
+.ft-tagline{font:700 18px/1 var(--f-label);letter-spacing:.2em;text-transform:uppercase;color:var(--green)}
+.ft-mast-h{font:900 clamp(30px,3.4vw,44px)/1.05 var(--f-display);color:var(--ink);letter-spacing:-.02em;margin:0}
+.ft-mast p{font-size:19px;margin:0}
+.ft-catnav{background:#fff;border-bottom:1px solid var(--ink-200)}
+.ft-catnav .wrap{display:flex;gap:34px;overflow-x:auto;scrollbar-width:none}
+.ft-catnav a{font:700 15px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:20px 0;border-bottom:3px solid transparent;white-space:nowrap}
+.ft-catnav a:hover{border-bottom-color:var(--red)}
+.ft-cat{font:700 13px/1.2 var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--green)}
+.ft-meta{font:600 13px/1.3 var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-500)}
+.ft-lead{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}
+.ft-lead-pic{display:block;aspect-ratio:4/3;overflow:hidden}
+.ft-lead-pic img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.ft-lead-pic:hover img{transform:scale(1.03)}
+.ft-lead-txt{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.ft-lead-t{font:800 clamp(28px,3vw,42px)/1.1 var(--f-display);color:var(--ink);letter-spacing:-.02em;margin:0}
+.ft-lead-t a{color:inherit;text-decoration:none}.ft-lead-t a:hover{color:var(--green)}
+.ft-lead-txt p{font-size:19px;margin:0}
+.ft-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:32px;gap:16px}
+.ft-h2{font:800 32px/1.1 var(--f-display);color:var(--ink);letter-spacing:-.02em;margin:0}
+.ft-more{font:700 14px/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--red);text-decoration:none;white-space:nowrap}
+.ft-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px}
+.ft-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.ft-card-pic{aspect-ratio:3/2;overflow:hidden;margin-bottom:6px}
+.ft-card-pic img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.ft-card:hover img{transform:scale(1.03)}
+.ft-card-t{font:800 21px/1.2 var(--f-display);color:var(--ink);letter-spacing:-.01em;margin:0}
+.ft-card:hover .ft-card-t{color:var(--green)}
+.ft-card p{font-size:16px;margin:0}
+.ft-chefs{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.ft-chef{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center;text-decoration:none;color:inherit}
+.ft-chef img{width:110px;height:138px;object-fit:cover}
+.ft-chef-t{font:800 19px/1.15 var(--f-display);color:var(--ink);margin:8px 0 6px}
+.ft-chef p{margin:0;font-size:15px}
+.ft-taste{background:var(--green);color:#fff}
+.ft-taste-in{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.ft-taste .ft-h2{color:#fff}.ft-taste p{color:#D7E3DC;font-size:18px;margin:0;max-width:560px}
+.ft-taste-letters{display:flex;gap:10px;justify-content:flex-end}
+.ft-taste-letters span{width:72px;height:72px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.5);font:900 40px/1 var(--f-display);color:#fff}
+/* article */
+.ft-art-head{max-width:860px;padding-top:48px;padding-bottom:28px;display:flex;flex-direction:column;gap:14px}
+.ft-kicker img{width:84px;height:auto;display:block;margin-bottom:6px}
+.ft-art-t{font:900 clamp(32px,4.4vw,54px)/1.05 var(--f-display);color:var(--ink);letter-spacing:-.02em;margin:0}
+.ft-dek{font-size:21px;line-height:1.45;color:var(--ink-700);margin:0}
+.ft-byline{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 14px/1.3 var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-500);border-top:1px solid var(--ink-200);padding-top:14px}
+.ft-art-pic{margin-top:0;margin-bottom:0}
+.ft-art-pic img{width:100%;max-height:620px;object-fit:cover;display:block}
+.ft-art-pic figcaption{font-size:14px;color:var(--ink-500);padding-top:10px}
+.ft-art-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding-top:40px;padding-bottom:72px}
+.ft-body{max-width:720px;font-size:19px;line-height:1.7;color:var(--ink-700)}
+.ft-body p{margin:0 0 1.15em}
+.ft-body h2{font:800 28px/1.2 var(--f-display);color:var(--ink);letter-spacing:-.01em;margin:1.6em 0 .6em}
+.ft-body h3{font:800 22px/1.25 var(--f-display);color:var(--ink);margin:1.4em 0 .5em}
+.ft-body ul,.ft-body ol{margin:0 0 1.2em;padding-left:1.2em}.ft-body li{margin-bottom:.5em}
+.ft-body a{color:var(--red);text-underline-offset:3px}
+.ft-body strong{color:var(--ink)}
+.ft-body blockquote{margin:1.4em 0;padding:4px 0 4px 22px;border-left:5px solid var(--red);font:700 24px/1.35 var(--f-display);color:var(--ink)}
+.ft-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-top:1px solid var(--ink-200);padding-top:20px;margin-top:36px}
+.ft-share a,.ft-share button{font:700 14px/1 var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;background:none;border:1.5px solid var(--ink-200);padding:10px 14px;cursor:pointer}
+.ft-share a:hover,.ft-share button:hover{border-color:var(--red);color:var(--red)}
+.ft-side{display:flex;flex-direction:column;gap:24px}
+.ft-evbox{position:sticky;top:96px;background:var(--bone);border-top:6px solid var(--red);padding:24px;display:flex;flex-direction:column;gap:10px}
+.ft-evbox-t{font:900 22px/1.15 var(--f-display);color:var(--ink)}
+.ft-evbox p{margin:0;font-size:16px}
+.ft-side-box{border:1px solid var(--ink-200);padding:22px;display:flex;flex-direction:column;gap:10px}
+.ft-side-box p{margin:0;font-size:15px}
+@media (max-width:900px){
+  .ft-mast-grid,.ft-lead,.ft-taste-in{grid-template-columns:1fr;gap:28px}
+  .ft-logo{width:200px}
+  .ft-cards,.ft-chefs{grid-template-columns:1fr}
+  .ft-taste-letters{justify-content:flex-start}.ft-taste-letters span{width:52px;height:52px;font-size:28px}
+  .ft-art-grid{grid-template-columns:1fr;gap:32px}
+  .ft-evbox{position:static}
+  .ft-body{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -1031,7 +1111,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="brand" href="../" aria-label="Global Chef League home"><img src="../assets/img/gcl-logo-horizontal.svg" alt="Global Chef League" width="285" height="28"></a>
     <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a class="nav-link" href="../#profile">Sample Profile</a><a class="nav-link" href="../chef-battle/">Chef Battle</a><a class="nav-link" href="../chef-relief/">Chef Relief</a>
+      <a class="nav-link" href="../#profile">Sample Profile</a><a class="nav-link" href="../chef-battle/">Chef Battle</a><a class="nav-link" href="../food-travel/">Food + Travel</a><a class="nav-link" href="../chef-relief/">Chef Relief</a>
       <a class="btn btn--primary btn--sm" href="https://buy.stripe.com/aFa4gB5Kd0nX3OP5Y89ws02">Join Now</a>
     </nav>
   </div>
@@ -1046,12 +1126,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="foot-grid">
       <div><img src="../assets/img/gcl-logo-stacked-white.svg" alt="Global Chef League" width="115" height="96"><p class="foot-tag">Compete. Get Discovered. Get Booked.</p><div class="foot-social"><a href="https://www.instagram.com/globalchefleague/" target="_blank" rel="noopener" aria-label="Global Chef League on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a><a href="https://www.facebook.com/globalchefleague" target="_blank" rel="noopener" aria-label="Global Chef League on Facebook"><svg viewBox="4 3.5 16 18" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a></div></div>
       <div class="foot-col"><div class="eyebrow">The League</div><a href="https://buy.stripe.com/aFa4gB5Kd0nX3OP5Y89ws02">Become a League Chef — $25/Year</a><a href="../#profile">See a Sample Profile</a><a href="../#faq">FAQ</a></div>
-      <div class="foot-col"><div class="eyebrow">Programs</div><a href="../chef-battle/">Chef Battle</a><a href="../chef-battle/nationals/">Chef Battle Nationals</a><a href="../chef-relief/">Chef Relief</a></div>
+      <div class="foot-col"><div class="eyebrow">Programs</div><a href="../chef-battle/">Chef Battle</a><a href="../chef-battle/nationals/">Chef Battle Nationals</a><a href="../chef-relief/">Chef Relief</a><a href="../food-travel/">Food + Travel</a></div>
       <div class="foot-col"><div class="eyebrow">Questions</div><a href="mailto:hello@globalchefleague.com">hello@globalchefleague.com</a><a href="../terms/">Terms &amp; Conditions</a><a href="../privacy/">Privacy Policy</a></div>
     </div>
     <div class="foot-bottom"><span>© <span id="year">2026</span> Global Chef League</span><span>A <a href="https://hoptoit.events" target="_blank" rel="noopener">Hop To It</a> Production</span></div>
   </div>
 </footer>
-<script src="../assets/js/site.js?v=272dba02" defer></script>
+<script src="../assets/js/site.js?v=a22d9362" defer></script>
 </body>
 </html>
