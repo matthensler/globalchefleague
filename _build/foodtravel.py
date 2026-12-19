@@ -89,15 +89,27 @@ def _card(a, cls="ft-card"):
     return f'''<a class="{cls}" href="{{R}}{a["url"]}"><div class="ft-card-pic"><img src="{{R}}assets/img/{e(_img(a))}" alt="{e(a.get("image_alt", ""))}" loading="lazy"></div>
 <div class="ft-cat">{e(a["category"])}</div><h3 class="ft-card-t">{e(a["title"])}</h3><p>{e(a["dek"])}</p><div class="ft-meta">{e(_date(a["dt"]))} · {a["read"]} min read</div></a>'''
 
+SPOON = '<svg viewBox="0 0 20 56" aria-hidden="true"><ellipse cx="10" cy="11" rx="8" ry="10.5"/><rect x="7.6" y="19" width="4.8" height="35" rx="2.4"/></svg>'
+
 def _taste_band():
-    return '''<section class="section--md ft-taste">
+    tiers = [("One Golden Spoon", "An exceptional culinary experience worth discovering."),
+             ("Two Golden Spoons", "Outstanding culinary excellence worth going out of your way for."),
+             ("Three Golden Spoons", "Extraordinary, destination-worthy dining at the highest level of culinary excellence.")]
+    rows = "".join(f'''<div class="ft-spoon"><div class="ft-spoon-icons">{SPOON * (n + 1)}</div><div><div class="ft-spoon-t">{e(t)}</div><p>{e(d)}</p></div></div>''' for n, (t, d) in enumerate(tiers))
+    principles = ["Rated by independent, trained culinary evaluators", "Recognition is free and earned on merit. It can't be bought.",
+                  "Restaurants, individual chefs and signature dishes", "Beyond the big cities and traditional fine dining destinations"]
+    pl = "".join(f"<li>{e(x)}</li>" for x in principles)
+    return f'''<section class="section ft-taste" id="taste-guide">
   <div class="wrap ft-taste-in">
-    <div>
+    <div class="ft-taste-copy">
       <div class="ft-cat" style="color:#BFD6C9">Inside Food + Travel</div>
-      <h2 class="ft-h2" style="margin:10px 0 12px">The TASTE Guide<span class="dot">.</span></h2>
-      <p>Chef-led recognition for restaurants, chefs and signature dishes, judged on Taste, Appearance, Skill, Technique and Execution. The first TASTE Guide picks are coming soon.</p>
+      <h2 class="ft-h2" style="margin:10px 0 14px">The TASTE Guide<span class="dot">.</span></h2>
+      <p>Culinary discovery and independent recognition from Global Chef League. Our top honor is the <strong>Golden Spoon</strong>, awarded to the restaurants, chefs and signature dishes worth seeking out, wherever they are.</p>
+      <ul class="ft-taste-list">{pl}</ul>
+      <p class="ft-taste-soon">The first Golden Spoon recipients are coming soon.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:18px">{btn("About the Golden Spoon", "{R}food-travel/introducing-the-golden-spoon/", "primary", "")}{btn("Nominate a Place", "mailto:hello@globalchefleague.com?subject=" + quote("Golden Spoon nomination"), "inverse", "")}</div>
     </div>
-    <div class="ft-taste-letters" aria-hidden="true"><span>T</span><span>A</span><span>S</span><span>T</span><span>E</span></div>
+    <div class="ft-spoons">{rows}</div>
   </div>
 </section>'''
 
