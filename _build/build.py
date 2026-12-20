@@ -522,9 +522,10 @@ def family_top():
     arts = _load_articles()[:3]
     stories = "".join(_card(a) for a in arts)
     stories_html = f'''<section class="section"><div class="wrap"><div class="ft-head"><h2 class="ft-h2">Latest from Food + Travel<span class="dot">.</span></h2><a class="ft-more" href="{{R}}food-travel/">All Stories →</a></div><div class="ft-cards">{stories}</div></div></section>''' if arts else ""
-    chefs = [c for c in MEMBERS if c.get("photo") and not c.get("sample")][:5]
+    HOME_CHEFS = ["hector-moya", "christina-trikoris", "matt-neary"]   # featured on the home page, in this order
+    chefs = [next(c for c in MEMBERS if c["slug"] == sl) for sl in HOME_CHEFS]
     ch = "".join(f'''<a class="ft-chef" href="{{R}}chefs/{e(c["slug"])}/"><img src="{{R}}{e(c["photo"])}" alt="Chef {e(c["name"])}" loading="lazy"><div><div class="ft-cat">{e(c.get("primary_role") or "League Chef")}</div><div class="ft-chef-t">Chef {e(c["name"])}</div><p>{e(c.get("city") or "")}</p></div></a>''' for c in chefs)
-    chefs_html = f'''<section class="section bg-bone"><div class="wrap"><div class="ft-head"><h2 class="ft-h2">Meet the League Chefs<span class="dot">.</span></h2><a class="ft-more" href="#join">Become a League Chef →</a></div><div class="home-chefs">{ch}</div></div></section>''' if ch else ""
+    chefs_html = f'''<section class="section bg-bone"><div class="wrap"><div class="ft-head"><h2 class="ft-h2">Meet the League Chefs<span class="dot">.</span></h2><a class="ft-more" href="#join">Become a League Chef →</a></div><div class="ft-chefs">{ch}</div></div></section>''' if ch else ""
     return f'''
 <section class="gcl-hero">
   <div class="gcl-hero-bg" style="background-image:url({{R}}assets/img/chef-battle/chef-at-station.jpg)"></div>
