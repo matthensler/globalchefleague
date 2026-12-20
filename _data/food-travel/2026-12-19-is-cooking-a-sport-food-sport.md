@@ -54,6 +54,6 @@ It's food sport with a home-team feel, and the crowd is part of the game.
 
 **Come watch.** The next battle is [Chef Battle: Fox Cities](/chef-battle/fox-cities/) on Thursday, April 29, 2027, at Waverly Beach Bar & Grille in Menasha, Wisconsin. Early bird tickets are on sale now. Read [what to know before you go](/food-travel/chef-battle-fox-cities/).
 
-**Compete.** If you're a chef, read [what it takes to compete at Chef Battle](/food-travel/what-it-takes-to-compete-at-chef-battle/), then [become a League Chef](/) to get in the running for your city.
+**Compete.** If you're a chef, read [what it takes to compete at Chef Battle](/food-travel/what-it-takes-to-compete-at-chef-battle/), then [become a League Chef](/join/) to get in the running for your city.
 
 Cooking has always been a sport. Now it has a crowd.

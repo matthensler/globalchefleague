@@ -93,7 +93,7 @@ def cb_home():
 {cb_hero("Chef Battle · Live Cooking Competition",
          'The Heat<br>Is On<span class="dot">.</span>',
          "Chef Battle is the live cooking competition tour of Global Chef League. Real chefs, real pressure, real crowds, in 20+ markets nationwide.",
-         btn("Compete in Chef Battle", "{R}", "primary", "lg") + btn("See How It Works", "#format", "inverse", "lg"),
+         btn("Compete in Chef Battle", "{R}join/", "primary", "lg") + btn("See How It Works", "#format", "inverse", "lg"),
          "competition-floor.jpg", "Chefs competing on the Chef Battle floor", "center")}
 {upcoming_events_strip()}
 <section class="section" id="about">
@@ -122,7 +122,7 @@ def cb_home():
     <div class="section-head"><div class="eyebrow">The Competition Format</div><h2 class="h2">Local Battles. Global Glory<span class="dot">.</span></h2><div class="rule"></div>
       <p class="measure" style="font-size:18px;color:var(--on-navy)">Chefs compete in cities across the globe. The best rise through the ranks, and one chef earns the World Battle title.</p></div>
     <div class="cb-stages cb-stages--2">{stages}</div>
-    <p class="legal" style="margin-top:28px">Competing in Chef Battle requires an active League Chef membership. <a href="{{R}}" style="color:#fff">Become a League Chef</a>.</p>
+    <p class="legal" style="margin-top:28px">Competing in Chef Battle requires an active League Chef membership. <a href="{{R}}join/" style="color:#fff">Become a League Chef</a>.</p>
   </div>
 </section>
 
@@ -328,7 +328,7 @@ def cb_nationals():
   <div class="wrap band-grid">
     <div class="stack" style="gap:14px"><h2 class="h2">Ready to Host the Next One?</h2>
       <p style="font-size:18px">Chef Battle Nationals is coming back. If you're interested in sponsoring, hosting, or bringing Chef Battle to your city, let's talk. Chefs: become a League Chef to start your road to the next national stage.</p></div>
-    <div class="btn-row">{btn("Get in Touch", cb_mail("Chef Battle Nationals"), "primary", "lg")}{btn("Become a League Chef", "{R}", "secondary", "lg")}</div>
+    <div class="btn-row">{btn("Get in Touch", cb_mail("Chef Battle Nationals"), "primary", "lg")}{btn("Become a League Chef", "{R}join/", "secondary", "lg")}</div>
   </div>
 </section>'''
     page("chef-battle/nationals/index.html", "Chef Battle Nationals: Las Vegas Recap",

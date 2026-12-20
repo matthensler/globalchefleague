@@ -50,4 +50,4 @@ Beyond the trophies, competing puts your name in front of a room full of food lo
 
 Competing at Chef Battle requires an active **League Chef** membership with Global Chef League. Membership is **$25 a year**, and Chef Battle entry fees are free for active members. Members also get a chef profile on the Global Chef League site that customers can find and book from.
 
-Ready to step out of the kitchen? [Become a League Chef](/), then email [hello@globalchefleague.com](mailto:hello@globalchefleague.com) to tell us which city you want to compete in. Upcoming battles, like [Chef Battle: Fox Cities](/chef-battle/fox-cities/) on April 29, 2027, are listed on the [Chef Battle page](/chef-battle/).
+Ready to step out of the kitchen? [Become a League Chef](/join/), then email [hello@globalchefleague.com](mailto:hello@globalchefleague.com) to tell us which city you want to compete in. Upcoming battles, like [Chef Battle: Fox Cities](/chef-battle/fox-cities/) on April 29, 2027, are listed on the [Chef Battle page](/chef-battle/).

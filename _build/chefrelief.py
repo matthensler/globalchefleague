@@ -103,7 +103,7 @@ def chef_relief_page():
       <img src="{{R}}{CR_IMG}chef-relief-logo.png" alt="Chef Relief" width="160" height="117" style="width:160px;height:auto">
       <p style="font-size:18px">Chef Relief is part of the Global Chef League family, alongside Chef Battle and the World Chef Cup.</p>
     </div>
-    <div class="btn-row">{btn("Become a League Chef", "{R}", "primary", "lg")}{btn("Explore Chef Battle", "{R}chef-battle/", "secondary", "lg")}</div>
+    <div class="btn-row">{btn("Become a League Chef", "{R}join/", "primary", "lg")}{btn("Explore Chef Battle", "{R}chef-battle/", "secondary", "lg")}</div>
   </div>
 </section>
 </div>'''

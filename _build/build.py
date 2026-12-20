@@ -283,7 +283,7 @@ def btn(label, href, kind="primary", size="", block=False, attrs=""):
 
 NAV = [("Find a Chef", "chefs/"), ("Competitions", "competitions/"), ("Membership", "membership/"), ("About", "about/")]
 # Navigation while the site is in landing (recruitment) mode
-LANDING_NAV = [("Chef Battle", "chef-battle/"), ("Food + Travel", "food-travel/"), ("Chef Relief", "chef-relief/"), ("For Chefs", "#join")]
+LANDING_NAV = [("Chef Battle", "chef-battle/"), ("Food + Travel", "food-travel/"), ("Chef Relief", "chef-relief/"), ("For Chefs", "join/")]
 # Extra pages to publish alongside the landing page. Turn on when ready
 # (e.g. the Find a Chef directory once there are enough member profiles).
 EXTRA_PAGES = {"directory": False, "membership": False, "about": False, "contact": False}
@@ -333,7 +333,7 @@ def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld
   <div class="wrap">
     <div class="foot-grid">
       <div><img src="{r}assets/img/gcl-logo-stacked-white.svg" alt="Global Chef League" width="115" height="96"><p class="foot-tag">Compete. Get Discovered. Get Booked.</p>{social_links()}</div>
-      <div class="foot-col"><div class="eyebrow">The League</div><a href="{e(STRIPE_LINK)}">Become a League Chef — $25/Year</a><a href="{r}#profile">See a Sample Profile</a><a href="{r}#faq">FAQ</a>{foot_extra}</div>
+      <div class="foot-col"><div class="eyebrow">The League</div><a href="{e(STRIPE_LINK)}">Become a League Chef — $25/Year</a><a href="{r}join/#profile">See a Sample Profile</a><a href="{r}join/#faq">FAQ</a>{foot_extra}</div>
       <div class="foot-col"><div class="eyebrow">Programs</div><a href="{r}chef-battle/">Chef Battle</a><a href="{r}chef-battle/nationals/">Chef Battle Nationals</a><a href="{r}chef-relief/">Chef Relief</a><a href="{r}food-travel/">Food + Travel</a></div>
       <div class="foot-col"><div class="eyebrow">Questions</div><a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a><a href="{r}terms/">Terms &amp; Conditions</a><a href="{r}privacy/">Privacy Policy</a></div>
     </div>
@@ -525,7 +525,7 @@ def family_top():
     HOME_CHEFS = ["hector-moya", "christina-trikoris", "matt-neary"]   # featured on the home page, in this order
     chefs = [next(c for c in MEMBERS if c["slug"] == sl) for sl in HOME_CHEFS]
     ch = "".join(f'''<a class="ft-chef" href="{{R}}chefs/{e(c["slug"])}/"><img src="{{R}}{e(c["photo"])}" alt="Chef {e(c["name"])}" loading="lazy"><div><div class="ft-cat">{e(c.get("primary_role") or "League Chef")}</div><div class="ft-chef-t">Chef {e(c["name"])}</div><p>{e(c.get("city") or "")}</p></div></a>''' for c in chefs)
-    chefs_html = f'''<section class="section bg-bone"><div class="wrap"><div class="ft-head"><h2 class="ft-h2">Meet the League Chefs<span class="dot">.</span></h2><a class="ft-more" href="#join">Become a League Chef →</a></div><div class="ft-chefs">{ch}</div></div></section>''' if ch else ""
+    chefs_html = f'''<section class="section bg-bone"><div class="wrap"><div class="ft-head"><h2 class="ft-h2">Meet the League Chefs<span class="dot">.</span></h2><a class="ft-more" href="{{R}}join/">Become a League Chef →</a></div><div class="ft-chefs">{ch}</div></div></section>''' if ch else ""
     return f'''
 <section class="gcl-hero">
   <div class="gcl-hero-bg" style="background-image:url({{R}}assets/img/chef-battle/chef-at-station.jpg)"></div>
@@ -533,7 +533,7 @@ def family_top():
     <div class="eyebrow" style="color:#fff">Global Chef League</div>
     <h1 class="h-hero">Where Chefs Compete, Get Discovered &amp; Get Celebrated<span class="dot">.</span></h1>
     <p>Live cooking competitions, a food and travel publication, culinary recognition and a fund that looks after chefs, all built around the people who cook.</p>
-    <div class="btn-row">{btn("Chef Battle Tickets", "{R}chef-battle/fox-cities/", "primary", "lg", attrs='data-track="home_tickets"')}{btn("Become a League Chef", "#join", "inverse", "lg")}</div>
+    <div class="btn-row">{btn("Chef Battle Tickets", "{R}chef-battle/fox-cities/", "primary", "lg", attrs='data-track="home_tickets"')}{btn("Become a League Chef", "{R}join/", "inverse", "lg")}</div>
   </div>
 </section>
 {upcoming_events_strip()}
@@ -579,12 +579,12 @@ def landing():
              ("03", "Get Listed & Get Booked", "We verify your membership and publish your profile in the League Chef directory.")]
     how = "".join(f'<div class="pillar"><div class="num">{n}</div><h3 class="h3">{e(t)}</h3><p>{e(b)}</p></div>' for n, t, b in steps)
     path = "".join(f'<div class="path-step"><div class="num {g}">{n}</div><div class="t">{e(t)}</div><div class="s">{e(x)}</div></div>' for n, t, x, g in PATH)
-    body = family_top() + f'''
-<section class="bg-navy hero" id="join" style="scroll-margin-top:76px">
+    body = f'''
+<section class="bg-navy hero" id="join">
   <div class="wrap hero-grid">
     <div class="stack-lg">
       <span class="badge badge--brand badge--capsule">For Chefs · Now Accepting League Chef Profiles</span>
-      <h2 class="h-hero">Get Discovered.<br>Get Booked<span class="dot">.</span></h2>
+      <h1 class="h-hero">Get Discovered.<br>Get Booked<span class="dot">.</span></h1>
       <p>Promote yourself and your culinary services with a League Chef profile in the Global Chef League directory. Showcase your experience, list your services and rates, and let customers contact you directly, with no booking commissions.</p>
       <div class="btn-row">{btn("Join Now — $25/Year", STRIPE_LINK, "primary", "lg")}{btn("See a Sample Profile", "#profile", "inverse", "lg")}</div>
       <p class="legal">Secure checkout through Stripe. Renews yearly; cancel anytime. All sales final. See our <a href="{{R}}terms/" style="color:inherit">Terms &amp; Conditions</a>.</p>
@@ -723,9 +723,20 @@ def landing():
                                {"@type": "Organization", "name": "Chef Relief", "url": SITE_URL.rstrip("/") + "/chef-relief/"}],
            "sameAs": [u for _, u in SOCIAL]}
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Global Chef League", "url": SITE_URL.rstrip("/") + "/"}
+    for_chefs = f'''<section class="section--band bg-navy">
+  <div class="wrap band-grid">
+    <div class="stack" style="gap:14px"><div class="eyebrow">For Chefs</div>
+      <h2 class="h2">Get Discovered. Get Booked<span class="dot">.</span></h2>
+      <p style="font-size:18px">Become a League Chef for $25/year: your own chef profile, your services and rates, direct bookings with no commissions, and Chef Battle with no entry fees.</p></div>
+    <div class="btn-row">{btn("Become a League Chef", "{R}join/", "primary", "lg")}{btn("See a Sample Profile", "{R}join/#profile", "inverse", "lg")}</div>
+  </div>
+</section>'''
     page("index.html", "Global Chef League | Chef Battle, Food + Travel & League Chefs",
          "Global Chef League is home to Chef Battle live cooking competitions, Food + Travel, the Golden Spoon and Chef Relief. Chefs: join for $25/year and get booked.",
-         body, jsonld=[org, site])
+         family_top() + for_chefs, jsonld=[org, site])
+    page("join/index.html", "Become a League Chef | Global Chef League",
+         "Join Global Chef League for $25/year. Get your own chef profile, list your services and rates, get booked directly with no commissions, and compete in Chef Battle.",
+         body, active="For Chefs", crumbs=[("Home", ""), ("Become a League Chef", "join/")])
 
 def directory():
     rows = ""
