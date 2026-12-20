@@ -283,7 +283,7 @@ def btn(label, href, kind="primary", size="", block=False, attrs=""):
 
 NAV = [("Find a Chef", "chefs/"), ("Competitions", "competitions/"), ("Membership", "membership/"), ("About", "about/")]
 # Navigation while the site is in landing (recruitment) mode
-LANDING_NAV = [("Sample Profile", "#profile"), ("Chef Battle", "chef-battle/"), ("Food + Travel", "food-travel/"), ("Chef Relief", "chef-relief/")]
+LANDING_NAV = [("Chef Battle", "chef-battle/"), ("Food + Travel", "food-travel/"), ("Chef Relief", "chef-relief/"), ("For Chefs", "#join")]
 # Extra pages to publish alongside the landing page. Turn on when ready
 # (e.g. the Find a Chef directory once there are enough member profiles).
 EXTRA_PAGES = {"directory": False, "membership": False, "about": False, "contact": False}
@@ -511,6 +511,41 @@ def home():
     page("index.html", "Global Chef League — Compete. Get Discovered. Get Booked.",
          "Join Global Chef League as a League Chef for $25 a year. Showcase your talent, promote your culinary services, and compete in Chef Battle events.", body, active=None)
 
+def family_top():
+    """Top of the home page: the whole Global Chef League family, then the League Chef sign-up below."""
+    fam = [("chef-battle/crowd-night.jpg", "center", "Live Competition", "Chef Battle", "Local chefs, a 45-minute clock and a crowd that tastes and votes. Win your city and chase the World Chef Cup.", "chef-battle/", "Explore Chef Battle"),
+           ("chef-battle/dishes.jpg", "center", "The Publication", "Food + Travel", "Restaurants, destinations, food events and chef stories, with the chefs of the league as your guides.", "food-travel/", "Read Food + Travel"),
+           ("food-travel/golden-spoon.jpg", "center", "Recognition", "TASTE Guide · Golden Spoon", "Independent recognition for the restaurants, chefs and signature dishes worth seeking out. Earned, never bought.", "food-travel/introducing-the-golden-spoon/", "Meet the Golden Spoon"),
+           ("chef-battle/fish.jpg", "center", "Giving Back", "Chef Relief", "Emergency financial help for chefs facing unexpected hardship. Chefs take care of everyone; we take care of chefs.", "chef-relief/", "Support Chef Relief")]
+    cards = "".join(f'''<a class="fam-card" href="{{R}}{u}"><div class="fam-pic"><img src="{{R}}assets/img/{img}" alt="" loading="lazy" style="object-position:{pos}"></div>
+<div class="fam-txt"><div class="eyebrow">{e(k)}</div><h3 class="fam-t">{e(t)}</h3><p>{e(d)}</p><span class="fam-go">{e(cta)} →</span></div></a>''' for img, pos, k, t, d, u, cta in fam)
+    arts = _load_articles()[:3]
+    stories = "".join(_card(a) for a in arts)
+    stories_html = f'''<section class="section"><div class="wrap"><div class="ft-head"><h2 class="ft-h2">Latest from Food + Travel<span class="dot">.</span></h2><a class="ft-more" href="{{R}}food-travel/">All Stories →</a></div><div class="ft-cards">{stories}</div></div></section>''' if arts else ""
+    chefs = [c for c in MEMBERS if c.get("photo") and not c.get("sample")][:4]
+    ch = "".join(f'''<a class="ft-chef" href="{{R}}chefs/{e(c["slug"])}/"><img src="{{R}}{e(c["photo"])}" alt="Chef {e(c["name"])}" loading="lazy"><div><div class="ft-cat">{e(c.get("primary_role") or "League Chef")}</div><div class="ft-chef-t">Chef {e(c["name"])}</div><p>{e(c.get("city") or "")}</p></div></a>''' for c in chefs)
+    chefs_html = f'''<section class="section bg-bone"><div class="wrap"><div class="ft-head"><h2 class="ft-h2">Meet the League Chefs<span class="dot">.</span></h2><a class="ft-more" href="#join">Become a League Chef →</a></div><div class="ft-chefs ft-chefs--4">{ch}</div></div></section>''' if ch else ""
+    return f'''
+<section class="gcl-hero">
+  <div class="gcl-hero-bg" style="background-image:url({{R}}assets/img/chef-battle/chef-at-station.jpg)"></div>
+  <div class="wrap gcl-hero-in">
+    <div class="eyebrow" style="color:#fff">Global Chef League</div>
+    <h1 class="h-hero">Where Chefs Compete, Get Discovered &amp; Get Celebrated<span class="dot">.</span></h1>
+    <p>Live cooking competitions, a food and travel publication, culinary recognition and a fund that looks after chefs, all built around the people who cook.</p>
+    <div class="btn-row">{btn("Chef Battle Tickets", "{R}chef-battle/fox-cities/", "primary", "lg", attrs='data-track="home_tickets"')}{btn("Become a League Chef", "#join", "inverse", "lg")}</div>
+  </div>
+</section>
+{upcoming_events_strip()}
+<section class="section">
+  <div class="wrap">
+    {head_block("The Global Chef League Family", eyebrow="One League. Four Ways In")}
+    <div class="fam-grid">{cards}</div>
+  </div>
+</section>
+{stories_html}
+{chefs_html}
+'''
+
 def landing():
     c = dict(chef_by("james-rivera"))
     # Landing version: no Chapter President references
@@ -543,12 +578,12 @@ def landing():
              ("03", "Get Listed & Get Booked", "We verify your membership and publish your profile in the League Chef directory.")]
     how = "".join(f'<div class="pillar"><div class="num">{n}</div><h3 class="h3">{e(t)}</h3><p>{e(b)}</p></div>' for n, t, b in steps)
     path = "".join(f'<div class="path-step"><div class="num {g}">{n}</div><div class="t">{e(t)}</div><div class="s">{e(x)}</div></div>' for n, t, x, g in PATH)
-    body = f'''
-<section class="bg-navy hero">
+    body = family_top() + f'''
+<section class="bg-navy hero" id="join" style="scroll-margin-top:76px">
   <div class="wrap hero-grid">
     <div class="stack-lg">
-      <span class="badge badge--brand badge--capsule">Now Accepting League Chef Profiles</span>
-      <h1 class="h-hero">Get Discovered.<br>Get Booked<span class="dot">.</span></h1>
+      <span class="badge badge--brand badge--capsule">For Chefs · Now Accepting League Chef Profiles</span>
+      <h2 class="h-hero">Get Discovered.<br>Get Booked<span class="dot">.</span></h2>
       <p>Promote yourself and your culinary services with a League Chef profile in the Global Chef League directory. Showcase your experience, list your services and rates, and let customers contact you directly, with no booking commissions.</p>
       <div class="btn-row">{btn("Join Now — $25/Year", STRIPE_LINK, "primary", "lg")}{btn("See a Sample Profile", "#profile", "inverse", "lg")}</div>
       <p class="legal">Secure checkout through Stripe. Renews yearly; cancel anytime. All sales final. See our <a href="{{R}}terms/" style="color:inherit">Terms &amp; Conditions</a>.</p>
@@ -680,13 +715,15 @@ def landing():
     org = {"@context": "https://schema.org", "@type": ["Organization", "SportsOrganization"], "name": "Global Chef League",
            "url": SITE_URL.rstrip("/") + "/", "logo": SITE_URL.rstrip("/") + "/assets/img/share/share-gcl.jpg", "email": CONTACT_EMAIL,
            "sport": "Food sport (competitive cooking)",
-           "description": "Global Chef League gives chefs more ways to compete, get discovered and get booked, through Chef Battle live cooking competitions and League Chef profiles.",
+           "description": "Global Chef League is home to Chef Battle live cooking competitions, Food + Travel, the TASTE Guide's Golden Spoon, Chef Relief and League Chef profiles.",
            "subOrganization": [{"@type": "Organization", "name": "Chef Battle", "url": SITE_URL.rstrip("/") + "/chef-battle/"},
+                               {"@type": "Organization", "name": "Food + Travel", "url": SITE_URL.rstrip("/") + "/food-travel/"},
+                               {"@type": "Organization", "name": "TASTE Guide", "url": SITE_URL.rstrip("/") + "/food-travel/introducing-the-golden-spoon/"},
                                {"@type": "Organization", "name": "Chef Relief", "url": SITE_URL.rstrip("/") + "/chef-relief/"}],
            "sameAs": [u for _, u in SOCIAL]}
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Global Chef League", "url": SITE_URL.rstrip("/") + "/"}
-    page("index.html", "Global Chef League | Compete. Get Discovered. Get Booked.",
-         "Join Global Chef League for $25/year. Compete in Chef Battle, get your own chef profile, and get booked directly with no booking commissions.",
+    page("index.html", "Global Chef League | Chef Battle, Food + Travel & League Chefs",
+         "Global Chef League is home to Chef Battle live cooking competitions, Food + Travel, the Golden Spoon and Chef Relief. Chefs: join for $25/year and get booked.",
          body, jsonld=[org, site])
 
 def directory():

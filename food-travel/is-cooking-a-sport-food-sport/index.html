@@ -1116,6 +1116,26 @@ h1,h2,h3,p{margin:0}
 .ft-spoon-t{font:800 20px/1.2 var(--f-display);color:#fff;margin-bottom:4px}
 .ft-spoon p{margin:0;font-size:16px;color:#D7E3DC}
 @media (max-width:900px){.ft-spoons{padding:4px 18px}.ft-spoon{grid-template-columns:70px 1fr;gap:14px}}
+/* ===== Home: Global Chef League family ===== */
+.gcl-hero{position:relative;background:var(--navy);overflow:hidden;padding:120px 0 112px;color:#fff}
+.gcl-hero-bg{position:absolute;inset:0;background-size:cover;background-position:62% 35%;filter:contrast(1.1) saturate(1.15)}
+.gcl-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,30,60,.96) 0%,rgba(15,30,60,.88) 42%,rgba(15,30,60,.35) 75%,rgba(15,30,60,.15) 100%)}
+.gcl-hero-in{position:relative;z-index:2;display:flex;flex-direction:column;gap:22px;max-width:1200px}
+.gcl-hero-in .h-hero{max-width:760px;color:#fff}
+.gcl-hero-in p{max-width:600px;font-size:20px;color:#DDE3EE;margin:0}
+.fam-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.fam-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--ink-200);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.fam-card:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--red)}
+.fam-pic{aspect-ratio:4/3;overflow:hidden;background:var(--navy)}
+.fam-pic img{width:100%;height:100%;object-fit:cover}
+.fam-txt{padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.fam-t{font:800 22px/1.15 var(--f-display);color:var(--ink);margin:0}
+.fam-txt p{font-size:16px;margin:0;flex:1}
+.fam-go{font:700 14px/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-top:6px}
+.ft-chefs--4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.fam-grid{grid-template-columns:1fr 1fr}.ft-chefs--4{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.gcl-hero{padding:72px 0 64px}.gcl-hero::before{background:linear-gradient(180deg,rgba(15,30,60,.9),rgba(15,30,60,.82))}.gcl-hero-in p{font-size:18px}}
+@media (max-width:600px){.fam-grid,.ft-chefs--4{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1129,7 +1149,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="brand" href="../../" aria-label="Global Chef League home"><img src="../../assets/img/gcl-logo-horizontal.svg" alt="Global Chef League" width="285" height="28"></a>
     <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a class="nav-link" href="../../#profile">Sample Profile</a><a class="nav-link" href="../../chef-battle/">Chef Battle</a><a class="nav-link" href="../../food-travel/" aria-current="page">Food + Travel</a><a class="nav-link" href="../../chef-relief/">Chef Relief</a>
+      <a class="nav-link" href="../../chef-battle/">Chef Battle</a><a class="nav-link" href="../../food-travel/" aria-current="page">Food + Travel</a><a class="nav-link" href="../../chef-relief/">Chef Relief</a><a class="nav-link" href="../../#join">For Chefs</a>
       <a class="btn btn--primary btn--sm" href="https://buy.stripe.com/aFa4gB5Kd0nX3OP5Y89ws02">Join Now</a>
     </nav>
   </div>
@@ -1194,6 +1214,6 @@ document.querySelectorAll("[data-share]").forEach(function(a){a.addEventListener
     <div class="foot-bottom"><span>© <span id="year">2026</span> Global Chef League</span><span>A <a href="https://hoptoit.events" target="_blank" rel="noopener">Hop To It</a> Production</span></div>
   </div>
 </footer>
-<script src="../../assets/js/site.js?v=fbee7ad0" defer></script>
+<script src="../../assets/js/site.js?v=92cd67ac" defer></script>
 </body>
 </html>
