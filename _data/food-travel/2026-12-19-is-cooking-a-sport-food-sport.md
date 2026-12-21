@@ -9,6 +9,10 @@ caption: At Chef Battle, the crowd doesn't just watch. It tastes and votes.
 tags: food sport, cooking competition, Chef Battle, competitive cooking, Global Chef League
 seo_title: "Is Cooking a Sport? Food Sport and Chef Battle | Food + Travel"
 seo_desc: What food sport is, what makes competitive cooking a real sport, and how Chef Battle brings it live with professional chefs, a clock, judges and a crowd that votes.
+summary: Food sport is cooking as competition: cooks compete under rules, against a clock, and their dishes are judged and ranked.
+summary: Competitive cooking has the parts of any sport: a clock, rules, judging, pressure, fans and a path to bigger titles.
+summary: Chef Battle is Global Chef League's live food sport competition for professional chefs, with a crowd that tastes and votes.
+summary: Local Chef Battle wins lead to regional competition and the World Chef Cup.
 ---
 Ask anyone who's worked a Saturday night on the line and they'll tell you cooking is already a sport. There's the clock, the pressure, the teamwork, the split-second decisions and the moment you either deliver or you don't.
 
@@ -57,3 +61,17 @@ It's food sport with a home-team feel, and the crowd is part of the game.
 **Compete.** If you're a chef, read [what it takes to compete at Chef Battle](/food-travel/what-it-takes-to-compete-at-chef-battle/), then [become a League Chef](/join/) to get in the running for your city.
 
 Cooking has always been a sport. Now it has a crowd.
+
+## Frequently Asked Questions
+
+### What is food sport?
+
+Food sport is competitive cooking. Cooks compete under a set of rules and against a clock, and their dishes are judged and ranked, with winners, titles and a path to bigger stages.
+
+### Is cooking a sport?
+
+Competitive cooking has the elements of a sport: a clock, rules, consistent judging, pressure, fans and a season with stakes. Live competitions like Chef Battle treat cooking as a sport.
+
+### How is Chef Battle different from TV cooking competitions?
+
+Chef Battle is live. Guests walk the floor, watch chefs cook up close, taste one bite from each chef and vote for the Crowd's Choice, while judges score dishes for the Judge's Choice.

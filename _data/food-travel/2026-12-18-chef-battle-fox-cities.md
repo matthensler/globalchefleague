@@ -12,6 +12,10 @@ event: fox-cities
 seo_title: Chef Battle Fox Cities 2027: What to Know | Food + Travel
 seo_desc: Chef Battle comes to Waverly Beach in Menasha, WI on April 29, 2027. How it works, tickets, seating and what to expect.
 share_image: assets/img/share/share-chef-battle-fox-cities.jpg
+summary: Chef Battle: Fox Cities is Thursday, April 29, 2027, 6–9 PM, at Waverly Beach Bar & Grille in Menasha, Wisconsin.
+summary: Local chefs cook live for 45 minutes; guests watch, taste one bite from each chef and vote for the Crowd's Choice.
+summary: Early bird general admission is $25 (ages 12+). Reserved seats, tables of 8 and one Judge's Seat are also available.
+summary: General admission seating is first come, first served. Doors open at 6 PM.
 ---
 Most of the time, the people cooking your dinner are behind a kitchen door. At Chef Battle, they're right in front of you, on a clock, with a room full of people deciding who cooked it best.
 
@@ -52,3 +56,21 @@ The Fox Cities sit along the Fox River at the north end of Lake Winnebago, with 
 Want to see what you're in for? [Watch how Chef Battle works](/chef-battle/fox-cities/#how-it-works), then grab your tickets before prices go up.
 
 *Chef Battle: Fox Cities is hosted by Fox Cities Convention & Visitors Bureau, with Waverly Beach Bar & Grille as venue sponsor. Chefs interested in competing can email [hello@globalchefleague.com](mailto:hello@globalchefleague.com).*
+
+## Frequently Asked Questions
+
+### When and where is Chef Battle: Fox Cities?
+
+Thursday, April 29, 2027, from 6 to 9 PM at Waverly Beach Bar & Grille, N8770 Fire Lane 1, Menasha, Wisconsin, on Lake Winnebago.
+
+### How much are tickets?
+
+Early bird general admission is $25 for ages 12 and up, and prices will increase. Children's admission (ages 3 to 11) is $15, and children 2 and under are free. Reserved seating and reserved tables for eight are also available.
+
+### Is seating guaranteed?
+
+General admission does not guarantee seating. Seating is based on availability and is first come, first served. Reserved Seating and Reserved Table guests get guaranteed seating at an assigned table.
+
+### Is Chef Battle a full meal?
+
+No. Each chef serves one bite per guest, so it's a live tasting event rather than a full dinner. A cash bar is available.

@@ -9,6 +9,10 @@ caption: At Chef Battle, the kitchen door is gone. Guests watch every move up cl
 tags: Chef Battle, cooking competition, chefs, Global Chef League, League Chef
 seo_title: What It Takes to Compete at Chef Battle | Food + Travel
 seo_desc: The clock, the pantry, the crowd and the judges: what chefs face at a live Chef Battle cooking competition, and how to enter as a League Chef.
+summary: Chef Battle competitors get 45 minutes to create, cook and plate, starting from a mystery basket or a pantry run.
+summary: Chefs cook tasting portions for the guests as well as the judges, and guests vote for the Crowd's Choice.
+summary: Judges score dishes on the T.A.S.T.E. framework: Taste, Appearance, Skill, Technique and Execution.
+summary: Competing requires a $25/year League Chef membership; Chef Battle entry fees are free for active members.
 ---
 Most chefs spend their careers out of sight. The plates go out, the compliments come back through a server, and the people eating rarely see who cooked. Chef Battle flips that around. The kitchen comes out onto the floor, the guests crowd around your station, and you cook with everyone watching.
 
@@ -51,3 +55,17 @@ Beyond the trophies, competing puts your name in front of a room full of food lo
 Competing at Chef Battle requires an active **League Chef** membership with Global Chef League. Membership is **$25 a year**, and Chef Battle entry fees are free for active members. Members also get a chef profile on the Global Chef League site that customers can find and book from.
 
 Ready to step out of the kitchen? [Become a League Chef](/join/), then email [hello@globalchefleague.com](mailto:hello@globalchefleague.com) to tell us which city you want to compete in. Upcoming battles, like [Chef Battle: Fox Cities](/chef-battle/fox-cities/) on April 29, 2027, are listed on the [Chef Battle page](/chef-battle/).
+
+## Frequently Asked Questions
+
+### How long do chefs have to cook at Chef Battle?
+
+45 minutes to create, cook and plate their dish.
+
+### How are Chef Battle dishes judged?
+
+A judging panel scores each dish on the T.A.S.T.E. framework: Taste, Appearance, Skill, Technique and Execution. Judges decide the Judge's Choice, and guests vote for the Crowd's Choice.
+
+### How can a chef compete in Chef Battle?
+
+Become a League Chef with Global Chef League for $25 a year, then email hello@globalchefleague.com with the city you want to compete in. Entry fees are free for active members.

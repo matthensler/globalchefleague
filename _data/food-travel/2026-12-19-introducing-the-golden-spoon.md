@@ -9,6 +9,10 @@ share_image: assets/img/share/share-golden-spoon.jpg
 tags: Golden Spoon, TASTE Guide, restaurant awards, best restaurants, chefs, Global Chef League
 seo_title: "Golden Spoon Awards: What They Are and How to Nominate | TASTE Guide"
 seo_desc: The Golden Spoon is the TASTE Guide's recognition for outstanding restaurants, chefs and signature dishes. What One, Two and Three Golden Spoons mean, and how to nominate a place.
+summary: The Golden Spoon is the TASTE Guide's recognition for outstanding restaurants, chefs and signature dishes.
+summary: There are three levels: One, Two and Three Golden Spoons.
+summary: Recognition is free and earned on merit. Restaurants can't pay for a Golden Spoon or a higher rating.
+summary: Owners, chefs and diners can nominate a place by emailing hello@globalchefleague.com.
 ---
 Some of the best meals you'll ever eat aren't in the places food guides usually look. They're in a neighborhood spot with a chef who's been perfecting one dish for a decade, in a small city most travelers drive past, or on a menu nobody outside town has heard of yet.
 
@@ -55,3 +59,21 @@ Nominations help us know where to look. They don't guarantee a visit or a Golden
 ## What's next
 
 The first Golden Spoon recipients are coming soon. Follow [Food + Travel](/food-travel/) to see who earns them, and how many spoons.
+
+## Frequently Asked Questions
+
+### What is the Golden Spoon?
+
+The Golden Spoon is the TASTE Guide's mark of culinary excellence from Global Chef League. It recognizes restaurants, individual chefs and signature dishes on merit alone.
+
+### What do One, Two and Three Golden Spoons mean?
+
+One Golden Spoon is an exceptional culinary experience worth discovering. Two Golden Spoons is outstanding culinary excellence worth going out of your way for. Three Golden Spoons is extraordinary, destination-worthy dining at the highest level of culinary excellence.
+
+### Can a restaurant pay for a Golden Spoon?
+
+No. Recognition is free and earned on merit, and places are evaluated by independent, trained culinary evaluators.
+
+### How do I nominate a restaurant for a Golden Spoon?
+
+Email hello@globalchefleague.com with the restaurant's name and city, the chef or dish you're nominating, and a few lines on why it deserves recognition. Nominations don't guarantee a visit or a Golden Spoon.

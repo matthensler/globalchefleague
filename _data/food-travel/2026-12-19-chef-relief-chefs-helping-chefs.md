@@ -9,6 +9,10 @@ tags: Chef Relief, chefs, charity, hospitality, Global Chef League
 seo_title: "Chef Relief: Emergency Help for Chefs | Food + Travel"
 seo_desc: Chef Relief provides emergency financial help to chefs facing illness, injury, lost work or family emergencies. How it works, how to ask for help and how to give.
 share_image: assets/img/share/share-chef-relief.jpg
+summary: Chef Relief is Global Chef League's program providing emergency financial help to chefs facing unexpected hardship.
+summary: It helps chefs dealing with illness or injury, a sudden loss of work, or a family emergency.
+summary: Chefs can ask for help through the Chef Relief page; assistance is based on review and available funds.
+summary: Anyone can donate, and brands can partner with Chef Relief on fundraising.
 ---
 Chefs feed everybody. They cook through holidays, birthdays and the busiest nights of the year so the rest of us can celebrate. But when something goes wrong in a chef's own life, there often isn't much of a safety net.
 
@@ -51,3 +55,17 @@ Chef Relief runs on the generosity of people who love food and the people who ma
 Chef Relief is also the charity partner of [Chef Battle: Fox Cities](/chef-battle/fox-cities/) on April 29, 2027, part of a growing effort to make sure the culinary community looks after its own.
 
 *Chef Relief is part of the Global Chef League family, alongside Chef Battle and the World Chef Cup.*
+
+## Frequently Asked Questions
+
+### What is Chef Relief?
+
+Chef Relief is Global Chef League's charitable program that provides emergency financial assistance to chefs facing unexpected hardship.
+
+### Who can get help from Chef Relief?
+
+Chefs dealing with hardship they didn't see coming, such as an illness or injury that keeps them out of the kitchen, a sudden loss of work, or a family emergency. Assistance is subject to review and available funds.
+
+### How can I support Chef Relief?
+
+Donate on the Chef Relief page at globalchefleague.com/chef-relief, partner with Chef Relief on a campaign by emailing hello@globalchefleague.com, or share the page with a chef who needs help.

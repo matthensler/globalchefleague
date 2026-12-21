@@ -49,6 +49,19 @@ def md(text):
     flush()
     return "\n".join(out)
 
+def _faqs(text):
+    """Q&A pairs from a '## FAQ' / '## Frequently Asked Questions' section: each ### heading is a question,
+    the paragraphs under it are the answer. Used for FAQPage structured data (answer engines read this)."""
+    m = re.search(r"^##\s+(?:FAQ|FAQs|Frequently Asked Questions)\s*$(.*?)(?=^##\s|\Z)", text, re.M | re.S | re.I)
+    if not m:
+        return []
+    out = []
+    for q, ans in re.findall(r"^###\s+(.+?)\s*$(.*?)(?=^###\s|\Z)", m.group(1), re.M | re.S):
+        plain = re.sub(r"\[(.+?)\]\(.+?\)", r"\1", " ".join(ans.split())).replace("**", "").replace("*", "")
+        if plain:
+            out.append((q.strip(), plain))
+    return out
+
 def _load_articles():
     arts = []
     if not FT_DIR.exists():
@@ -63,7 +76,11 @@ def _load_articles():
             if ":" in line:
                 k, v = line.split(":", 1); v = v.strip()
                 if len(v) > 1 and v[0] == v[-1] and v[0] in "\"'": v = v[1:-1]
-                meta[k.strip()] = v
+                k = k.strip()
+                if k in ("summary", "place"):
+                    meta.setdefault(k, []).append(v)
+                else:
+                    meta[k] = v
         if meta.get("draft", "").lower() == "true":
             continue
         a = dict(meta)
@@ -75,6 +92,11 @@ def _load_articles():
         a["dt"] = datetime.date.fromisoformat(meta["date"])
         a["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
         a["url"] = f"food-travel/{a['slug']}/"
+        a["summary"] = meta.get("summary", [])
+        # place: Name | street address | city | country | website (only Name required)
+        a["places"] = [dict(zip(["name", "street", "city", "country", "url"], [x.strip() for x in pl.split("|")])) for pl in meta.get("place", [])]
+        a["faqs"] = _faqs(m.group(2))
+        a["h2s"] = [(re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-"), h) for h in re.findall(r"^##\s+(.+)$", m.group(2), re.M)]
         arts.append(a)
     arts.sort(key=lambda a: a["dt"], reverse=True)
     return arts
@@ -150,17 +172,22 @@ def food_travel_pages():
         rel = "".join(_card(x) for x in related)
         rel_html = f'''<section class="section--md bg-bone"><div class="wrap"><div class="ft-head"><h2 class="ft-h2">More from Food + Travel<span class="dot">.</span></h2><a class="ft-more" href="{{R}}food-travel/">All Stories →</a></div><div class="ft-cards">{rel}</div></div></section>''' if related else ""
         caption = f'<figcaption>{e(a["caption"])}</figcaption>' if a.get("caption") else ""
+        takeaways = (f'<aside class="ft-key"><div class="ft-cat">Key Takeaways</div><ul>' +
+                     "".join(f"<li>{_md_inline(x)}</li>" for x in a["summary"]) + "</ul></aside>") if a["summary"] else ""
+        toc = (f'<nav class="ft-toc" aria-label="In this story"><div class="ft-cat">In This Story</div><ol>' +
+               "".join(f'<li><a href="#{hid}">{_md_inline(h)}</a></li>' for hid, h in a["h2s"]) + "</ol></nav>") if len(a["h2s"]) >= 4 else ""
         body = f'''<article class="ft-article">
 <header class="wrap ft-art-head">
   <a class="ft-kicker" href="{{R}}food-travel/"><img src="{{R}}assets/img/brands/food-travel.png" alt="Food + Travel" width="90" height="72"></a>
   <div class="ft-cat">{e(a["category"])}{(" · " + e(a["city"])) if a.get("city") else ""}</div>
   <h1 class="ft-art-t">{e(a["title"])}</h1>
   <p class="ft-dek">{e(a["dek"])}</p>
-  <div class="ft-byline"><span>By {e(FT_AUTHOR)}</span><span>{e(_date(a["dt"]))}</span><span>{a["read"]} min read</span></div>
+  <div class="ft-byline"><span>By {e(FT_AUTHOR)}</span><span>{e(_date(a["dt"]))}</span>{f'<span>Updated {e(_date(datetime.date.fromisoformat(a["updated"])))}</span>' if a.get("updated") else ""}<span>{a["read"]} min read</span></div>
+  {takeaways}
 </header>
 <figure class="ft-art-pic wrap"><img src="{{R}}assets/img/{e(_img(a))}" alt="{e(a.get("image_alt", ""))}">{caption}</figure>
 <div class="wrap ft-art-grid">
-  <div class="ft-body">{a["body"]}{share}</div>
+  <div class="ft-body">{toc}{a["body"]}{share}</div>
   <div class="ft-side">{evbox}<div class="ft-side-box"><div class="ft-cat">Food + Travel</div><p>Restaurants, destinations, drinks and chef stories from Global Chef League.</p><a class="ft-more" href="{{R}}food-travel/">More Stories →</a></div></div>
 </div>
 </article>
@@ -174,7 +201,20 @@ document.querySelectorAll("[data-share]").forEach(function(a){{a.addEventListene
                "author": {"@type": "Organization", "name": FT_AUTHOR, "url": SITE_URL + "/food-travel/"},
                "publisher": _publisher_ld(), "articleSection": a["category"], "keywords": ", ".join(a["tags"]),
                "isPartOf": {"@type": "Periodical", "name": "Food + Travel", "url": SITE_URL + "/food-travel/", "publisher": _publisher_ld()},
-               "mainEntityOfPage": share_url}]
+               "mainEntityOfPage": share_url, "inLanguage": "en-US", "wordCount": len(re.findall(r"\w+", a["body_md"]))}]
+        if a["summary"]:
+            ld[0]["abstract"] = " ".join(re.sub(r"\*|\[|\]\(.*?\)", "", x) for x in a["summary"])
+        if a["places"]:
+            ld[0]["mentions"] = [{"@type": "Restaurant", "name": pl["name"]} for pl in a["places"]]
+            ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": a["title"], "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                       "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {k: v for k, v in {
+                           "@type": "Restaurant", "name": pl["name"], "url": pl.get("url") or None,
+                           "address": {k2: v2 for k2, v2 in {"@type": "PostalAddress", "streetAddress": pl.get("street") or None,
+                                       "addressLocality": pl.get("city") or None, "addressCountry": pl.get("country") or None}.items() if v2} if (pl.get("street") or pl.get("city")) else None}.items() if v}}
+                                           for i, pl in enumerate(a["places"])]})
+        if a["faqs"]:
+            ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in a["faqs"]]})
         page(a["url"] + "index.html", a.get("seo_title") or a["title"], a.get("seo_desc") or a["dek"], body,
              active="Food + Travel", image=a.get("share_image") or FT_SHARE, jsonld=ld, og_type="article",
              crumbs=[("Home", ""), ("Food + Travel", "food-travel/"), (a["title"], a["url"])],
@@ -229,6 +269,19 @@ document.querySelectorAll("[data-share]").forEach(function(a){{a.addEventListene
          "Food + Travel is the Global Chef League publication for restaurants, destinations, drinks, food events and chef stories.",
          body, active="Food + Travel", image=FT_SHARE, jsonld=ld, content_group=FT_GROUP, head_extra=feed_link,
          crumbs=[("Home", ""), ("Food + Travel", "food-travel/")])
+
+    # ---- llms.txt: a plain-language map of the site for AI assistants and answer engines (GEO)
+    lines = ["# Global Chef League", "",
+             "> Global Chef League is home to Chef Battle live cooking competitions, Food + Travel (its food and travel publication), the TASTE Guide and Golden Spoon recognition, Chef Relief, and League Chef profiles for professional chefs.", "",
+             "## Key pages", f"- [Chef Battle]({SITE_URL}/chef-battle/): live cooking competitions where local chefs cook for 45 minutes while guests taste and vote.",
+             f"- [Food + Travel]({SITE_URL}/food-travel/): restaurants, destinations, food events and chef stories.",
+             f"- [Golden Spoon]({SITE_URL}/food-travel/introducing-the-golden-spoon/): the TASTE Guide's recognition for restaurants, chefs and signature dishes. Recognition can't be bought.",
+             f"- [Chef Relief]({SITE_URL}/chef-relief/): emergency financial help for chefs facing unexpected hardship.",
+             f"- [Become a League Chef]({SITE_URL}/join/): $25/year chef profile and directory listing with no booking commissions.", ""]
+    lines += ["## Upcoming events"] + [f"- [Chef Battle: {x['city']}]({SITE_URL}/chef-battle/{x['slug']}/): {x['date_text']}, {x['venue']}, {x['locality']}, {x['region']}." for x in EVENTS if x["date_text"]] + [""]
+    lines += ["## Food + Travel stories"] + [f"- [{a['title']}]({SITE_URL}/{a['url']}): {a['dek']}" for a in arts] + [""]
+    lines += ["## Contact", "- hello@globalchefleague.com", ""]
+    (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
 
     # ---- feeds (RSS for readers/media; JSON for the Hop To It teaser block)
     def rfc(d): return datetime.datetime.combine(d, datetime.time(12)).strftime("%a, %d %b %Y %H:%M:%S +0000")
