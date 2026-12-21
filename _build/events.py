@@ -12,6 +12,37 @@
 PARTNER_IMG = "assets/img/partners/"
 
 EVENTS = [
+    dict(slug="tucson", city="Tucson", state="AZ",
+         date_text="Thursday, April 22, 2027 · 6:00–9:00 PM",
+         start_iso="2027-04-22T18:00:00-07:00", end_iso="2027-04-22T21:00:00-07:00",  # Arizona (MST, no DST)
+         video="DrYVjEJmXxE", schedule="",
+         area_line="A live cooking competition and food event in downtown Tucson, Arizona, at Corbett's on North 6th Avenue, hosted by Historic Fourth Avenue.",
+         seo_title="Chef Battle Tucson | Live Cooking Competition Downtown",
+         seo_desc="Thursday, April 22, 2027, 6–9 PM at Corbett's in downtown Tucson: watch local chefs compete live, taste their dishes and vote. $25 early bird.",
+         short_date="Thu, Apr 22, 2027",
+         venue="Corbett's", address="340 N 6th Ave", locality="Tucson", region="AZ", postal="85705",
+         eventbrite_id="", ticket_url="",
+         early_bird=True,
+         prices=[("General Admission", "Per guest", "$25", 25, "Includes one drink ticket.",
+                  ["Admission to the live Chef Battle competition", "Tastings from competing chefs", "One drink ticket", "Crowd's Choice voting ballot", "Live entertainment and awards ceremony"],
+                  "Seating is limited and first come, first served.")],
+         child_price=("Children's Admission", "Ages 3–11", "$15", 15),
+         eb_extra=", includes 1 drink ticket",
+         judge_seat=dict(price="", value=0, show_price=False, sold_out=False, img="judges.jpg"),
+         hero_img="competition-floor.jpg",
+         hosts=[("Hosted by", "Historic Fourth Avenue", "fourth-avenue.png", "https://fourthavenue.org/"),
+                ("Venue Sponsor", "Corbett's", "corbetts.png", "https://corbettstucson.com/")],
+         production=[("Hop To It Events", "hop-to-it-events.png", "https://hoptoit.events/")],
+         charity=[("Chef Relief", "chef-relief.png", "https://www.globalchefleague.com/chef-relief/")],
+         pantry=[], sponsors=[], chefs=[],
+         share_img="assets/img/share/share-chef-battle-tucson.jpg",
+         reserved=False,
+         intro_html='''You've watched cooking competitions on television. Now experience one live! Global Chef League's Chef Battle is coming to downtown Tucson, bringing together talented local chefs for an action-packed culinary showdown at <a href="https://corbettstucson.com/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Corbett's">Corbett's</a>, hosted by <a href="https://fourthavenue.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Historic Fourth Avenue">Historic Fourth Avenue</a>.''',
+         loc_html='''In downtown Tucson on North 6th Avenue. <a href="https://corbettstucson.com/" target="_blank" rel="noopener" data-track="venue_click" data-sponsor="Corbett's">Visit Corbett's</a> · Make a night of it on <a href="https://fourthavenue.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Historic Fourth Avenue">Historic Fourth Avenue</a>.''',
+         tix_intro="Early bird general admission is $25 and includes one drink ticket. Children's admission is $15. Want the best seat in the house? One guest can take the official Judge's Seat.",
+         bev_note="Each general admission ticket includes one drink ticket. Additional beverages are available for purchase.",
+         bev_faq="Yes. Each general admission ticket includes one drink ticket, and additional beverages are available for purchase. Guests must be 21 or older with a valid government-issued photo ID to purchase alcoholic beverages.",
+         kids_faq="Yes, but no strollers are allowed. Children's admission (ages 3–11) is $15, and children 2 and under are free."),
     dict(slug="fox-cities", city="Fox Cities", state="WI",
          date_text="Thursday, April 29, 2027 · 6:00–9:00 PM",   # e.g. "Thursday, March 12, 2027 · 6:00–9:00 PM"
          start_iso="2027-04-29T18:00:00-05:00", end_iso="2027-04-29T21:00:00-05:00",  # Central time (CDT) in April
@@ -43,7 +74,14 @@ EVENTS = [
          pantry=[],      # [("Name", "logo-file.png", "https://...")]
          sponsors=[],    # same shape
          chefs=[],       # [("Chef Name", "Restaurant", "assets/img/...jpg", "https://... or chefs/slug/")]
-         share_img="assets/img/share/share-chef-battle-fox-cities.jpg"),
+         share_img="assets/img/share/share-chef-battle-fox-cities.jpg",
+         reserved=True,
+         intro_html='''You've watched cooking competitions on television. Now experience one live! Global Chef League's Chef Battle is coming to the <a href="https://www.foxcities.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Fox Cities CVB">Fox Cities</a>, bringing together talented local chefs for an action-packed culinary showdown at <a href="https://waverlybeach.com/" target="_blank" rel="noopener" data-track="venue_click" data-sponsor="Waverly Beach">Waverly Beach Bar &amp; Grille</a> on Lake Winnebago.''',
+         loc_html='''On the shore of Lake Winnebago in Menasha. <a href="https://waverlybeach.com/" target="_blank" rel="noopener" data-track="venue_click" data-sponsor="Waverly Beach">Visit Waverly Beach</a> · Planning a trip? <a href="https://www.foxcities.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Fox Cities CVB">Explore the Fox Cities</a> for places to stay, eat and play.''',
+         tix_intro='''Choose how you want to experience Chef Battle: Fox Cities, from general admission to premium reserved seating or the ultimate experience at the official judges' table.''',
+         bev_note="Beverages are available for purchase separately at the cash bar.",
+         bev_faq="Yes. A cash bar will be available; beverages are sold separately. Guests must be 21 or older with a valid government-issued photo ID to purchase alcoholic beverages.",
+         kids_faq="Yes, but no strollers are allowed. Children 2 and under are free."),
 ]
 
 def event_pages():
@@ -151,12 +189,17 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
             ("How big is my sample?", "Chefs are only giving you a taste, so one bite."),
             ("Will I receive samples from all the chefs?", "Most of the time, yes. Since it is a timed event, some chefs may crack under pressure and can't deliver, which is why we have plenty of chefs. If they can't make the samples in time, they won't get your vote, so they try their best!"),
             ("What types of food are served?", "Due to the nature of the event, the chefs decide what dish to make. We advise that you ask the chef about the dish before sampling if you have any dietary or allergy restrictions."),
-            ("Are children allowed?", "Yes, but no strollers are allowed. Children 2 and under are free."),
+            ("Are children allowed?", ev["kids_faq"]),
             ("How do the chefs know what's going on and how they are being judged?", "The chefs receive a competitor's kit that includes the rules and judging criteria before the event. In addition, we have a conference call to review the event details, including the timing and quantity of samples to be made. The chefs agree to competitor terms when they register."),
-            ("Will beverages be available?", "Yes. A cash bar will be available; beverages are sold separately. Guests must be 21 or older with a valid government-issued photo ID to purchase alcoholic beverages."),
+            ("Will beverages be available?", ev["bev_faq"]),
             ("What's the refund policy?", "All sales are final. Promotions and discounts don't apply to previously purchased tickets. Event details, including vendors, location, time and date, are subject to change with or without notice."),
             ("How can I sponsor Chef Battle: " + city + "?", "We'd love to have you. Email hello@globalchefleague.com for sponsorship opportunities."),
             ("How can I contact the organizer with further questions?", "Email hello@globalchefleague.com.")]
+    if not ev.get("reserved"):
+        drop = ("Can I reserve an entire table", "Can I sit with friends", "Will I be able to watch the competing chefs from my reserved seat")
+        faqs = [f for f in faqs if not f[0].startswith(drop)]
+        faqs = [("Is seating guaranteed?", "No. Seating is limited, based on availability and first come, first served. Chef Battle is a walk-around event, so guests are encouraged to move between cooking stations.") if q == "Is seating guaranteed?"
+                else ("Will food be served to me if I have a seat?", "No. All guests are expected to get their bites from the chefs' stations.") if q.startswith("Will food be served") else (q, a) for q, a in faqs]
     MAIL = "hello@globalchefleague.com"
     fq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a).replace(MAIL, f"<a href=\"mailto:{MAIL}\">{MAIL}</a>")}</p></details>' for q, a in faqs)
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
@@ -224,7 +267,7 @@ var o=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{f.src=f.s
     <p class="ev-tag">Local Chefs. 45 Minutes. You Help Decide!</p>
     {f'<p class="ev-area">{e(ev["area_line"])}</p>' if ev.get("area_line") else ""}
     <div class="ev-when"><div><span class="label">When</span><strong>{when}</strong></div><div><span class="label">Where</span><strong>{e(ev["venue"])}, {e(ev["locality"])}, {e(ev["region"])}</strong></div></div>
-    {f'<p class="ev-eb-note"><strong>Early bird:</strong> {e(ga_price)} general admission. Prices will increase.</p>' if eb else ""}
+    {f'<p class="ev-eb-note"><strong>Early bird:</strong> {e(ga_price)} general admission{e(ev.get("eb_extra", ""))}. Prices will increase.</p>' if eb else ""}
     <div class="btn-row">{get_tix(hero=True)}{btn("See How It Works", "#how-it-works" if ev.get("video") else "#experience", "inverse", "lg")}</div>
   </div>
   <div class="ev-strip"><div class="wrap ev-strip-in">{strip}</div></div>
@@ -235,7 +278,7 @@ var o=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{f.src=f.s
     <div class="roster-head">
       <div class="stack"><div class="eyebrow">The Experience</div><h2 class="h2">Experience Chef Battle Live<span class="dot">.</span></h2><div class="rule"></div></div>
       <div class="stack" style="gap:14px">
-        <p style="font-size:18px;color:var(--ink)">You've watched cooking competitions on television. Now experience one live! Global Chef League's Chef Battle is coming to the <a href="https://www.foxcities.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Fox Cities CVB">Fox Cities</a>, bringing together talented local chefs for an action-packed culinary showdown at <a href="https://waverlybeach.com/" target="_blank" rel="noopener" data-track="venue_click" data-sponsor="Waverly Beach">Waverly Beach Bar &amp; Grille</a> on Lake Winnebago.</p>
+        <p style="font-size:18px;color:var(--ink)">{ev["intro_html"]}</p>
         <p>Competing chefs have just 45 minutes to showcase their creativity, culinary skills and expertise as they battle for local bragging rights, championship honors and an opportunity to compete at the World Chef Cup.</p>
         <p>But you're not just watching the competition. You're part of it! Sample dishes from competing chefs, discover new flavors and cast your vote to help crown the Crowd's Choice Award winner.</p>
         <p style="font-weight:700;color:var(--ink)">The competition is live. The food is real. And your vote counts.</p>
@@ -266,12 +309,12 @@ var o=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{f.src=f.s
 <section class="section" id="tickets" style="scroll-margin-top:76px">
   <div class="wrap">
     {head_block("Get Your Tickets", eyebrow="Tickets")}
-    <p class="measure" style="font-size:18px;margin:-32px 0 8px;color:var(--ink)">Choose how you want to experience Chef Battle: {e(city)}, from general admission to premium reserved seating or the ultimate experience at the official judges' table.</p>
+    <p class="measure" style="font-size:18px;margin:-32px 0 8px;color:var(--ink)">{ev["tix_intro"]}</p>
     {'<p class="measure" style="font-size:18px;margin:0 0 32px;color:var(--ink)"><strong>Buy early and save!</strong> Ticket prices will increase.</p>' if eb else '<div style="height:24px"></div>'}
     <div class="ev-prices">{price_cards}</div>
     {f'''<div class="ev-child"><div><div class="label">{e(cp[1])}</div><div class="ev-child-n">{e(cp[0])} <span>{e(cp[2])}</span></div></div>
     <p>Includes admission to the live competition, chef tastings, Crowd's Choice voting, live entertainment and awards ceremony. Children must be accompanied by a ticketed adult. Children ages 2 and under are admitted free but do not receive a separate tasting allocation or voting ballot. Children requiring guaranteed seating must have a reserved seating ticket.</p></div>''' if cp else ""}
-    <p class="legal" style="margin:16px 0 40px">Beverages are available for purchase separately at the cash bar. All sales are final.</p>
+    <p class="legal" style="margin:16px 0 40px">{e(ev["bev_note"])} All sales are final.</p>
     {checkout}
   </div>
 </section>
@@ -292,7 +335,7 @@ var o=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{f.src=f.s
       <h2 class="h2">{e(ev["venue"])}<span class="dot">.</span></h2>
       <div class="rule"></div>
       <p style="font-size:18px;color:var(--ink)">{e(full_addr)}</p>
-      <p>On the shore of Lake Winnebago in Menasha. <a href="https://waverlybeach.com/" target="_blank" rel="noopener" data-track="venue_click" data-sponsor="Waverly Beach">Visit Waverly Beach</a> · Planning a trip? <a href="https://www.foxcities.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Fox Cities CVB">Explore the Fox Cities</a> for places to stay, eat and play.</p>
+      <p>{ev["loc_html"]}</p>
       <p><strong style="color:var(--ink)">{when}</strong>{f"<br>{e(ev['schedule'])}" if ev["schedule"] else ""}</p>
       <div class="btn-row">{btn("Get Directions", "https://www.google.com/maps/search/?api=1&query=" + maps_q, "secondary", "", attrs='target="_blank" rel="noopener"')}{get_tix("primary", "")}</div>
     </div>
