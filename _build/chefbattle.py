@@ -66,14 +66,14 @@ NATIONALS_PARTNERS = [("hofbrauhaus.png", "Hofbräuhaus Las Vegas"), ("breakthru
                       ("boxed-water.png", "Boxed Water"), ("red-bull.png", "Red Bull"), ("food-beverage-magazine.png", "Food & Beverage Magazine")]
 
 STAGES = [("01", "Local Battle", "Chefs compete in cities across the globe. A mystery ingredient basket or a pantry run, often featuring a sponsor's hero product, kicks off each event. 45 minutes. Full kitchen. Live audience.", ""),
-          ("02", "World Battle", "City champions advance to the World Battle. One chef. One title. The World Battle champion is crowned on stage in front of thousands, with your brand written into every moment of the journey.", "gold")]
+          ("02", "World Chef Cup", "City champions advance to the World Chef Cup. One chef. One title. The World Chef Cup champion is crowned on stage in front of thousands, with your brand written into every moment of the journey.", "gold")]
 
 # ------------------------------------------------------------------
 # /chef-battle/
 # ------------------------------------------------------------------
 def cb_home():
     pillars = [("Live Competition", "Real chefs, real pressure, real results in front of a live crowd."),
-               ("Global Tour", "City champions advance to the World Battle."),
+               ("Global Tour", "City champions advance to the World Chef Cup."),
                ("Audience Tasting", "Every attendee samples the dishes and takes part in the verdict."),
                ("Brand Integration", "Sponsored ingredients and activations built into every battle.")]
     pil = "".join(f'<div class="cb-pillar"><div class="t">{e(t)}</div><p>{e(b)}</p></div>' for t, b in pillars)
@@ -120,7 +120,7 @@ def cb_home():
 <section class="section bg-navy" id="format" style="scroll-margin-top:76px">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">The Competition Format</div><h2 class="h2">Local Battles. Global Glory<span class="dot">.</span></h2><div class="rule"></div>
-      <p class="measure" style="font-size:18px;color:var(--on-navy)">Chefs compete in cities across the globe. The best rise through the ranks, and one chef earns the World Battle title.</p></div>
+      <p class="measure" style="font-size:18px;color:var(--on-navy)">Chefs compete in cities across the globe. The best rise through the ranks, and one chef earns the World Chef Cup title.</p></div>
     <div class="cb-stages cb-stages--2">{stages}</div>
     <p class="legal" style="margin-top:28px">Competing in Chef Battle requires an active League Chef membership. <a href="{{R}}join/" style="color:#fff">Become a League Chef</a>.</p>
   </div>
@@ -185,8 +185,17 @@ def cb_home():
   </div>
 </section>'''
     page("chef-battle/index.html", "Chef Battle: Live Cooking Competition",
-         "Chef Battle is a live, head-to-head cooking competition where local chefs battle in front of a crowd. Win your city and earn your shot at the World Battle.",
-         body, active="Chef Battle", image="assets/img/share/share-chef-battle.jpg", crumbs=[("Home", ""), ("Chef Battle", "chef-battle/")])
+         "Chef Battle is a live, head-to-head cooking competition where local chefs battle in front of a crowd. Win your city and earn your shot at the World Chef Cup.",
+         body, active="Chef Battle", image="assets/img/share/share-chef-battle.jpg", crumbs=[("Home", ""), ("Chef Battle", "chef-battle/")],
+         jsonld=[{"@context": "https://schema.org", "@type": "Organization", "name": "Chef Battle", "url": SITE_URL.rstrip("/") + "/chef-battle/",
+                  "description": "Chef Battle is Global Chef League's live cooking competition: local chefs cook for 45 minutes while guests watch, taste and vote.",
+                  "parentOrganization": {"@type": "Organization", "name": "Global Chef League", "url": SITE_URL.rstrip("/") + "/"}}],
+         faqs=[("What is Chef Battle?", "Chef Battle is a live cooking competition from Global Chef League. Local chefs cook head-to-head for 45 minutes while guests watch up close, taste one bite from each chef and vote."),
+               ("How does Chef Battle work?", "Chefs start with a mystery basket or a pantry run, then have 45 minutes to create, cook and plate. A judging panel scores each dish for the Judge's Choice, and guests vote for the Crowd's Choice."),
+               ("Where is the next Chef Battle?", "The next Chef Battle is Chef Battle: Fox Cities on Thursday, April 29, 2027, 6 to 9 PM, at Waverly Beach Bar & Grille in Menasha, Wisconsin."),
+               ("How can a chef compete in Chef Battle?", "Competing requires an active League Chef membership with Global Chef League, which is $25 a year. Chef Battle entry fees are free for active members."),
+               ("What happens if a chef wins Chef Battle?", "City champions can advance through regional competition toward the World Chef Cup, Global Chef League's world stage."),
+               ("Can Chef Battle come to my city?", "Yes. Chef Battle partners with convention and visitors bureaus, chambers of commerce, downtown associations and municipalities. See the Host Communities page or email hello@globalchefleague.com.")])
 
 # ------------------------------------------------------------------
 # /chef-battle/nationals/  (merges the old nationals + case-study pages)
@@ -678,7 +687,15 @@ def cb_communities():
     page("chef-battle/communities/index.html", "Bring Chef Battle to Your Community | Host Communities",
          "Chef Battle partners with CVBs, chambers of commerce, downtown associations and municipalities to bring a live culinary competition to their communities.",
          body, active="Chef Battle", image="assets/img/share/share-chef-battle-communities.jpg",
-         crumbs=[("Home", ""), ("Chef Battle", "chef-battle/"), ("Host Communities", "chef-battle/communities/")])
+         crumbs=[("Home", ""), ("Chef Battle", "chef-battle/"), ("Host Communities", "chef-battle/communities/")],
+         jsonld=[{"@context": "https://schema.org", "@type": "Service", "name": "Chef Battle host community events", "serviceType": "Live culinary competition event",
+                  "provider": {"@type": "Organization", "name": "Global Chef League", "url": SITE_URL.rstrip("/") + "/"}, "areaServed": "United States",
+                  "audience": {"@type": "Audience", "audienceType": "Convention and visitors bureaus, chambers of commerce, downtown associations and municipalities"},
+                  "url": SITE_URL.rstrip("/") + "/chef-battle/communities/"}],
+         faqs=[("Who can host a Chef Battle?", "Chef Battle partners with convention and visitors bureaus, chambers of commerce, downtown associations, municipalities and venues that want a live culinary event for their community."),
+               ("What does a Chef Battle event look like?", "Local chefs compete live for 45 minutes while guests watch, taste one bite from each chef and vote for the Crowd's Choice, alongside a judging panel and a host."),
+               ("Who produces Chef Battle?", "Chef Battle is part of Global Chef League and produced by Hop To It Events."),
+               ("How do we bring Chef Battle to our community?", "Email hello@globalchefleague.com to start the conversation about dates, venue and partnership.")])
 
 def chef_battle_pages():
     cb_home(); cb_nationals(); cb_operators(); cb_operators_intl(); cb_team(); cb_communities()

@@ -109,4 +109,12 @@ def chef_relief_page():
 </div>'''
     page("chef-relief/index.html", "Chef Relief: Emergency Help for Chefs",
          "Chef Relief provides emergency financial assistance to chefs facing unexpected hardship, helping cover essential expenses so they can keep cooking.",
-         body, active="Chef Relief", image="assets/img/share/share-chef-relief.jpg", crumbs=[("Home", ""), ("Chef Relief", "chef-relief/")])
+         body, active="Chef Relief", image="assets/img/share/share-chef-relief.jpg", crumbs=[("Home", ""), ("Chef Relief", "chef-relief/")],
+         jsonld=[{"@context": "https://schema.org", "@type": "Organization", "name": "Chef Relief", "url": SITE_URL.rstrip("/") + "/chef-relief/",
+                  "description": "Chef Relief provides emergency financial assistance to chefs facing unexpected hardship.",
+                  "parentOrganization": {"@type": "Organization", "name": "Global Chef League", "url": SITE_URL.rstrip("/") + "/"},
+                  "potentialAction": {"@type": "DonateAction", "target": SITE_URL.rstrip("/") + "/chef-relief/"}}],
+         faqs=[("What is Chef Relief?", "Chef Relief is Global Chef League's charitable program that provides emergency financial assistance to chefs facing unexpected hardship."),
+               ("Who can get help from Chef Relief?", "Chefs facing hardship they didn't see coming, such as an illness or injury, a sudden loss of work, or a family emergency."),
+               ("How do chefs ask for help?", "Reach out through this page. The Chef Relief team follows up to learn more, then reviews the request. Assistance is based on review and available funds and isn't guaranteed."),
+               ("How can I donate or partner?", "Donate on this page, or email hello@globalchefleague.com to partner with Chef Relief on fundraising or a campaign.")])

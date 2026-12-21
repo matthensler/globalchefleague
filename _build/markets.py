@@ -9,7 +9,7 @@
 MARKETS = [
     dict(slug="pittsburgh", city="Pittsburgh", state="Pennsylvania", st="PA", nickname="the Steel City",
          hero_img="crowd-night.jpg", hero_pos="center",
-         intro="From the Strip District to Lawrenceville, Pittsburgh's chefs cook with grit, pride and serious talent. Chef Battle gives them a stage: a live, head-to-head cooking competition in front of a hungry Pittsburgh crowd. Win the city and earn your shot at the World Battle.",
+         intro="From the Strip District to Lawrenceville, Pittsburgh's chefs cook with grit, pride and serious talent. Chef Battle gives them a stage: a live, head-to-head cooking competition in front of a hungry Pittsburgh crowd. Win the city and earn your shot at the World Chef Cup.",
          events=[], chefs=[], email=None),
 ]
 
@@ -65,7 +65,7 @@ def market_page(m):
     faqs = [(f"When is the next Chef Battle {city}?", f"Dates for Chef Battle {city} are being announced soon. Email {inbox} to get notified when tickets go on sale and chef applications open." if not m["events"] else f"See the upcoming Chef Battle {city} dates on this page, along with ticket links."),
             (f"How do I compete in Chef Battle {city}?", "Become a League Chef with Global Chef League ($25/year), then apply to compete. Active members pay no additional Chef Battle entry fees. Competition spots are limited and selection is not guaranteed."),
             ("Do I have to be a professional chef?", "No. Global Chef League membership is open to professional chefs, private chefs, caterers, culinary students and aspiring chefs. Individual competitions may have additional eligibility requirements."),
-            (f"What happens if I win in {city}?", f"City champions earn their shot at the World Battle, where one chef takes the title."),
+            (f"What happens if I win in {city}?", f"City champions earn their shot at the World Chef Cup, where one chef takes the title."),
             (f"Can my business sponsor or host Chef Battle {city}?", f"Yes. We work with local restaurants, venues and brands on sponsorships, product integrations and host venues. Email {inbox} to start the conversation.")]
     fq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
@@ -136,6 +136,6 @@ def market_page(m):
   </div>
 </section>'''
     page(f"chef-battle/{m['slug']}/index.html", f"Chef Battle {city}: Live Cooking Competition",
-         f"Chef Battle is coming to {city}. Watch {city} chefs compete head-to-head in a live cooking competition, taste the dishes, and vote. Chefs: compete and earn your shot at the World Battle.",
+         f"Chef Battle is coming to {city}. Watch {city} chefs compete head-to-head in a live cooking competition, taste the dishes, and vote. Chefs: compete and earn your shot at the World Chef Cup.",
          body, active="Chef Battle", image="assets/img/share/share-chef-battle.jpg", jsonld=ld,
          crumbs=[("Home", ""), ("Chef Battle", "chef-battle/"), (city, f"chef-battle/{m['slug']}/")])

@@ -26,3 +26,5 @@ Automatic site-wide (no action needed): NewsArticle + BreadcrumbList schema, RSS
 - Commit as Matt Hensler <matthensler@users.noreply.github.com>; push with `git -c push.negotiate=true push origin main`.
 - Fox Cities / partner logos: never stretch or recolor. Don't publish proprietary scoring criteria.
 - Golden Spoon: recognition can't be bought. Keep comped visits out of Golden Spoon evaluations; comped Food + Travel features need a disclosure line.
+- Every main page (not just articles) should have: a unique title (page() adds "| Global Chef League" when short), a ~150-char description, one H1, a share image, Organization/Event/Service schema as fits, and a visible FAQ via `page(..., faqs=[(q, a), ...])` (adds FAQPage schema).
+- The world championship is the **World Chef Cup** (never "World Battle").

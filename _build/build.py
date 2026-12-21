@@ -203,13 +203,13 @@ PILLARS = [
     ("02", "Get Discovered", "Create your own League Chef profile to showcase your experience, specialties, and culinary services."),
     ("03", "Get Booked", "Promote your rates and contact information so customers can reach you directly. No booking commissions or middlemen."),
 ]
-PATH = [("01", "Compete locally", "Chef Battle city events", ""), ("02", "Qualify for the World Battle", "World Chef Cup", "gold")]
+PATH = [("01", "Compete locally", "Chef Battle city events", ""), ("02", "Qualify for the World Chef Cup", "World Chef Cup", "gold")]
 INCLUDES = [
     ("01", "Compete in Chef Battle", "Apply to compete in official Chef Battle events around the world without additional competition entry fees. Competition spots are limited and selection is not guaranteed."),
     ("02", "Get Your Own League Chef Profile", "Showcase your experience, photos, specialties, and culinary services on your own public profile."),
     ("03", "Promote Your Services", "List your rates and contact information for private dining, catering, cooking classes, and more."),
     ("04", "Keep What You Earn", "Customers contact and book you directly. Global Chef League doesn't take a commission."),
-    ("05", "Work Toward the World Chef Cup", "Compete for recognition and the opportunity to qualify for the World Battle."),
+    ("05", "Work Toward the World Chef Cup", "Compete for recognition and the opportunity to qualify for the World Chef Cup."),
     ("06", "Stay Connected", "Get updates about upcoming competitions, league news, and opportunities for League Chefs."),
 ]
 GLANCE = [("Annual membership", "$25/year", True), ("Membership title", "League Chef", False), ("Chef Battle entry fees", "Free for active members", True),
@@ -299,7 +299,7 @@ def social_links():
         f'<a href="{u}" target="_blank" rel="noopener" aria-label="Global Chef League on {n}">{SOCIAL_ICONS[n]}</a>' for n, u in SOCIAL) + '</div>'
 
 def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld=None, crumbs=None,
-         content_group=None, og_type="website", head_extra=""):
+         content_group=None, og_type="website", head_extra="", faqs=None):
     minimal = LANDING_MODE
     depth = path.count("/")  # "chefs/maria-santos/index.html" -> 2
     r = BASE_PATH if path == "404.html" else "../" * depth
@@ -313,6 +313,14 @@ def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld
     if crumbs:
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE_URL.rstrip("/") + "/" + u} for i, (n, u) in enumerate(crumbs)]})
+    if faqs:
+        # Visible FAQ + FAQPage schema (AEO): short answers people (and answer engines) can quote.
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
+        fq_html = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)
+        body += f'''<section class="section" id="faq" style="scroll-margin-top:76px"><div class="wrap side-grid">
+<div class="stack"><h2 class="h2 h2--sm">Frequently Asked Questions<span class="dot">.</span></h2><div class="rule"></div><p>More questions? Email <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>.</p></div>
+<div class="faq">{fq_html}</div></div></section>'''
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     body = body.replace("{R}", r)
     if minimal:
@@ -681,7 +689,7 @@ def landing():
     <div class="stack" style="gap:20px">
       <div class="eyebrow">Plus: Chef Battle</div>
       <h2 class="h2">Put Your Skills to the Test<span class="dot">.</span></h2>
-      <p style="font-size:18px">Your membership also makes you eligible for Chef Battle, our live cooking competitions, with no additional entry fees. Compete locally and qualify for the World Battle.</p>
+      <p style="font-size:18px">Your membership also makes you eligible for Chef Battle, our live cooking competitions, with no additional entry fees. Compete locally and qualify for the World Chef Cup.</p>
       {btn("Explore Chef Battle", "{R}chef-battle/", "inverse")}
     </div>
     <div class="path-grid">{path}</div>
@@ -721,6 +729,7 @@ def landing():
                                {"@type": "Organization", "name": "Food + Travel", "url": SITE_URL.rstrip("/") + "/food-travel/"},
                                {"@type": "Organization", "name": "TASTE Guide", "url": SITE_URL.rstrip("/") + "/food-travel/introducing-the-golden-spoon/"},
                                {"@type": "Organization", "name": "Chef Relief", "url": SITE_URL.rstrip("/") + "/chef-relief/"}],
+           "parentOrganization": {"@type": "Organization", "name": "Hop To It Events", "url": "https://hoptoit.events/"},
            "sameAs": [u for _, u in SOCIAL]}
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Global Chef League", "url": SITE_URL.rstrip("/") + "/"}
     for_chefs = f'''<section class="section--band bg-navy">
@@ -734,8 +743,8 @@ def landing():
     page("index.html", "Global Chef League | Chef Battle, Food + Travel & League Chefs",
          "Global Chef League is home to Chef Battle live cooking competitions, Food + Travel, the Golden Spoon and Chef Relief. Chefs: join for $25/year and get booked.",
          family_top() + for_chefs, jsonld=[org, site])
-    page("join/index.html", "Become a League Chef | Global Chef League",
-         "Join Global Chef League for $25/year. Get your own chef profile, list your services and rates, get booked directly with no commissions, and compete in Chef Battle.",
+    page("join/index.html", "Become a League Chef: $25/Year Chef Profile",
+         "Become a League Chef for $25/year: your own chef profile and directory listing, direct bookings with 0% commissions, and free Chef Battle entry.",
          body, active="For Chefs", crumbs=[("Home", ""), ("Become a League Chef", "join/")])
 
 def directory():
