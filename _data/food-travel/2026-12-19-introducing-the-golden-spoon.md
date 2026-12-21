@@ -3,11 +3,12 @@ title: "Introducing the Golden Spoon: A New Mark of Culinary Excellence"
 dek: The TASTE Guide's Golden Spoon recognizes the restaurants, chefs and signature dishes worth seeking out, wherever they are. Here's what it means, and how to nominate a place.
 category: TASTE Guide
 date: 2026-12-19
+updated: 2026-12-20
 image: food-travel/golden-spoon.jpg
 image_alt: Three gold spoons above the words Golden Spoon, a Global Chef League recognition
 share_image: assets/img/share/share-golden-spoon.jpg
 tags: Golden Spoon, TASTE Guide, restaurant awards, best restaurants, chefs, Global Chef League
-seo_title: "Golden Spoon Awards: What They Are and How to Nominate | TASTE Guide"
+seo_title: "Golden Spoon Awards: What They Are and How to Nominate | Food + Travel"
 seo_desc: The Golden Spoon is the TASTE Guide's recognition for outstanding restaurants, chefs and signature dishes. What One, Two and Three Golden Spoons mean, and how to nominate a place.
 summary: The Golden Spoon is the TASTE Guide's recognition for outstanding restaurants, chefs and signature dishes.
 summary: There are three levels: One, Two and Three Golden Spoons.

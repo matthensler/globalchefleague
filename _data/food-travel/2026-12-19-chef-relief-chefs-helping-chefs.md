@@ -3,6 +3,7 @@ title: "Chef Relief: When Chefs Need Help, the Kitchen Shows Up"
 dek: Chefs take care of everyone. Chef Relief, Global Chef League's charitable program, exists to take care of chefs when life hits hard.
 category: Chef Stories
 date: 2026-12-19
+updated: 2026-12-20
 image: chef-battle/chef-cooking.jpg
 image_alt: A chef cooking on the line
 tags: Chef Relief, chefs, charity, hospitality, Global Chef League

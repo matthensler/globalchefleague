@@ -3,6 +3,7 @@ title: What It Takes to Compete at Chef Battle
 dek: Forty-five minutes, a crowd at your station and judges watching every move. Here's what chefs walk into, and how to get in.
 category: Chef Stories
 date: 2026-12-19
+updated: 2026-12-20
 image: chef-battle/competing.jpg
 image_alt: Chefs cook at their stations during a live Chef Battle competition
 caption: At Chef Battle, the kitchen door is gone. Guests watch every move up close.

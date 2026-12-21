@@ -4,6 +4,7 @@ dek: Local chefs, a 45-minute clock and a crowd that votes. Chef Battle lands at
 category: Experience
 city: Fox Cities, WI
 date: 2026-12-18
+updated: 2026-12-20
 image: chef-battle/chef-at-station.jpg
 image_alt: A Chef Battle competitor lifts fresh pasta from a steaming pot during a live competition
 caption: Competitors cook live at their stations while guests watch, taste and vote.

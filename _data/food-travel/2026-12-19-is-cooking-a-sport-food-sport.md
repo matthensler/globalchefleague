@@ -3,6 +3,7 @@ title: Is Cooking a Sport? Inside the Rise of Food Sport
 dek: A clock, a rulebook, judges, a scoreboard and a crowd. Competitive cooking has all the makings of a sport, and Chef Battle is where chefs play it live.
 category: Experience
 date: 2026-12-19
+updated: 2026-12-20
 image: chef-battle/crowd-night.jpg
 image_alt: A crowd gathers around chefs competing at a nighttime Chef Battle event
 caption: At Chef Battle, the crowd doesn't just watch. It tastes and votes.
