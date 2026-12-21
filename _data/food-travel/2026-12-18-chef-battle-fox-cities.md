@@ -4,7 +4,7 @@ dek: Local chefs, a 45-minute clock and a crowd that votes. Chef Battle lands at
 category: Experience
 city: Fox Cities, WI
 date: 2026-12-18
-updated: 2026-12-20
+updated: 2026-12-21
 image: chef-battle/chef-at-station.jpg
 image_alt: A Chef Battle competitor lifts fresh pasta from a steaming pot during a live competition
 caption: Competitors cook live at their stations while guests watch, taste and vote.
@@ -56,7 +56,7 @@ The Fox Cities sit along the Fox River at the north end of Lake Winnebago, with 
 
 Want to see what you're in for? [Watch how Chef Battle works](/chef-battle/fox-cities/#how-it-works), then grab your tickets before prices go up.
 
-*Chef Battle: Fox Cities is hosted by Fox Cities Convention & Visitors Bureau, with Waverly Beach Bar & Grille as venue sponsor. Chefs interested in competing can email [hello@globalchefleague.com](mailto:hello@globalchefleague.com).*
+*Chef Battle: Fox Cities is hosted by Fox Cities Convention & Visitors Bureau at Waverly Beach Bar & Grille. Chefs interested in competing can email [hello@globalchefleague.com](mailto:hello@globalchefleague.com).*
 
 ## Frequently Asked Questions
 
