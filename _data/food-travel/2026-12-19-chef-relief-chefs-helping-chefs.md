@@ -4,8 +4,8 @@ dek: Chefs take care of everyone. Chef Relief, Global Chef League's charitable p
 category: Chef Stories
 date: 2026-12-19
 updated: 2026-12-20
-image: chef-battle/chef-cooking.jpg
-image_alt: A chef cooking on the line
+image: chef-battle/competition-floor.jpg
+image_alt: Two chefs cooking at their stations during a Global Chef League Chef Battle
 tags: Chef Relief, chefs, charity, hospitality, Global Chef League
 seo_title: "Chef Relief: Emergency Help for Chefs | Food + Travel"
 seo_desc: Chef Relief provides emergency financial help to chefs facing illness, injury, lost work or family emergencies. How it works, how to ask for help and how to give.
