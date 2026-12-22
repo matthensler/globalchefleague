@@ -177,7 +177,7 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
             ("Can I sit with friends if we purchase individual reserved seating tickets?", "We will make every effort to accommodate seating requests, but seating together is only guaranteed when purchasing a full Reserved Table."),
             ("Will I be able to watch the competing chefs from my reserved seat?", "Chef Battle is an interactive, walk-around culinary experience. Competing chefs will be stationed throughout the venue, and guests are encouraged to move between cooking stations to watch the competition up close, interact with chefs and sample their culinary creations. Reserved seating provides a dedicated place to gather, enjoy your tastings, relax and socialize throughout the event. It does not guarantee a direct view of the competing chefs."),
             ("Can I be a judge at Chef Battle?", "Yes! One exclusive Judge's Seat is available for purchase. Join the official judging panel, participate in Global Chef League's proprietary judging format and help determine the Judge's Choice Award winner."),
-            ("Will ticket prices increase?", "Yes. Early bird admission is available at introductory pricing. Purchase early for the best available price and selection."),
+            ("Will ticket prices increase?", "Yes. Early bird tickets are limited and available only while they last. Once they sell out, ticket prices increase. Checkout on Eventbrite always shows current pricing and availability, so buy early for the best price and selection."),
             ("Will I have to wait in line?", "Yes. The chefs are preparing tastes for you to have the best experience, so expect to wait. Most chefs are stuck in the kitchen and we rarely get to see them, so take this opportunity to watch their skills and ask questions about what they are doing!"),
             ("How should I get in line?", "Each station will have a line, so grab a bite from one station, then go to the next station line of your choice. Think of going to a fair where you'd visit each stand individually."),
             ("What time should I arrive?", "Please arrive at the start time. We won't open doors before that."),
@@ -267,7 +267,7 @@ var o=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{f.src=f.s
     <p class="ev-tag">Local Chefs. 45 Minutes. You Help Decide!</p>
     {f'<p class="ev-area">{e(ev["area_line"])}</p>' if ev.get("area_line") else ""}
     <div class="ev-when"><div><span class="label">When</span><strong>{when}</strong></div><div><span class="label">Where</span><strong>{e(ev["venue"])}, {e(ev["locality"])}, {e(ev["region"])}</strong></div></div>
-    {f'<p class="ev-eb-note"><strong>Early bird:</strong> {e(ga_price)} general admission{e(ev.get("eb_extra", ""))}. Prices will increase.</p>' if eb else ""}
+    {f'<p class="ev-eb-note"><strong>Early bird:</strong> {e(ga_price)} general admission{e(ev.get("eb_extra", ""))}, while early bird tickets last.</p>' if eb else ""}
     <div class="btn-row">{get_tix(hero=True)}{btn("See How It Works", "#how-it-works" if ev.get("video") else "#experience", "inverse", "lg")}</div>
   </div>
   <div class="ev-strip"><div class="wrap ev-strip-in">{strip}</div></div>
@@ -310,7 +310,7 @@ var o=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{f.src=f.s
   <div class="wrap">
     {head_block("Get Your Tickets", eyebrow="Tickets")}
     <p class="measure" style="font-size:18px;margin:-32px 0 8px;color:var(--ink)">{ev["tix_intro"]}</p>
-    {'<p class="measure" style="font-size:18px;margin:0 0 32px;color:var(--ink)"><strong>Buy early and save!</strong> Ticket prices will increase.</p>' if eb else '<div style="height:24px"></div>'}
+    {'<p class="measure" style="font-size:18px;margin:0 0 32px;color:var(--ink)"><strong>Buy early and save!</strong> Early bird tickets are limited and available only while they last. Once they sell out, prices increase. Checkout always shows current pricing and availability.</p>' if eb else '<div style="height:24px"></div>'}
     <div class="ev-prices">{price_cards}</div>
     {f'''<div class="ev-child"><div><div class="label">{e(cp[1])}</div><div class="ev-child-n">{e(cp[0])} <span>{e(cp[2])}</span></div></div>
     <p>Includes admission to the live competition, chef tastings, Crowd's Choice voting, live entertainment and awards ceremony. Children must be accompanied by a ticketed adult. Children ages 2 and under are admitted free but do not receive a separate tasting allocation or voting ballot. Children requiring guaranteed seating must have a reserved seating ticket.</p></div>''' if cp else ""}
