@@ -1,0 +1,57 @@
+{
+  "slug": "aaron-hickerson",
+  "name": "Aaron Hickerson",
+  "tagline": "Italian Chef",
+  "city": "Godfrey, Illinois",
+  "region": "Illinois",
+  "primary_role": "League Chef",
+  "chapter": "",
+  "achievements": [],
+  "titles": [
+    "St. Louis BBQ Society Awards"
+  ],
+  "specialty_stat": true,
+  "specialty": "Italian",
+  "rate": "From $50",
+  "stat_rate": "From $50",
+  "area": "St. Louis Metro Region",
+  "bio": "I am a Military Trained Pofessional Chef with 29 years of Culinary Experience with 8 years in the US Navy food service department. I got to attend (5) separate Culinary Art Programs including the CIA in Hyde Park, NY and became a Certified Chef De Cuisine in the ACF. I have worked in Banquets, Healthcare, Casinos, etc.",
+  "services": [
+    [
+      "Private dining",
+      "200-250 per person"
+    ],
+    [
+      "Catering and special events",
+      "Depends on the menu"
+    ],
+    [
+      "Corporate events",
+      "Depends on the menu"
+    ],
+    [
+      "Culinary experiences",
+      "From $40-60 dollars"
+    ]
+  ],
+  "specialties": [
+    "Award Winning BBQ",
+    "Italian",
+    "Mexican",
+    "Chinese",
+    "Korean"
+  ],
+  "email": "bluecitysmoke@yahoo.com",
+  "phone": "+16189460822",
+  "phone_display": "(618) 946-0822",
+  "website": "",
+  "booking": "",
+  "instagram": "https://www.instagram.com/Exzecutivechef32/",
+  "tiktok": "",
+  "facebook": "",
+  "photo": "assets/img/chefs/aaron-hickerson.jpg",
+  "photo_pos": "center 25%",
+  "gallery": [
+    "assets/img/chefs/aaron-hickerson-1.jpg"
+  ]
+}
