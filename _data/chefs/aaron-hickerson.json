@@ -12,14 +12,14 @@
   ],
   "specialty_stat": true,
   "specialty": "Italian",
-  "rate": "From $50",
-  "stat_rate": "From $50",
+  "rate": "From $40",
+  "stat_rate": "From $40",
   "area": "St. Louis Metro Region",
-  "bio": "I am a Military Trained Pofessional Chef with 29 years of Culinary Experience with 8 years in the US Navy food service department. I got to attend (5) separate Culinary Art Programs including the CIA in Hyde Park, NY and became a Certified Chef De Cuisine in the ACF. I have worked in Banquets, Healthcare, Casinos, etc.",
+  "bio": "I am a Military Trained Professional Chef with 29 years of Culinary Experience with 8 years in the US Navy food service department. I got to attend (5) separate Culinary Art Programs including the CIA in Hyde Park, NY and became a Certified Chef De Cuisine in the ACF. I have worked in Banquets, Healthcare, Casinos, etc.",
   "services": [
     [
       "Private dining",
-      "200-250 per person"
+      "$200–250 per person"
     ],
     [
       "Catering and special events",
@@ -31,7 +31,7 @@
     ],
     [
       "Culinary experiences",
-      "From $40-60 dollars"
+      "$40–60 per person"
     ]
   ],
   "specialties": [
