@@ -36,6 +36,10 @@ def md(text):
         if m:
             flush(); lvl = len(m.group(1)); hid = re.sub(r"[^a-z0-9]+", "-", m.group(2).lower()).strip("-")
             out.append(f'<h{lvl} id="{hid}">{_md_inline(m.group(2))}</h{lvl}>'); continue
+        m = re.match(r'^!\[(.*?)\]\((\S+?)(?:\s+"(.*?)")?\)$', s)
+        if m:
+            flush(); cap = f"<figcaption>{_md_inline(m.group(3))}</figcaption>" if m.group(3) else ""
+            out.append(f'<figure class="ft-fig"><img src="{{R}}assets/img/{e(m.group(2))}" alt="{e(m.group(1))}" loading="lazy">{cap}</figure>'); continue
         if s.startswith("> "):
             flush(); out.append(f"<blockquote>{_md_inline(s[2:])}</blockquote>"); continue
         m = re.match(r"^(-|\d+\.)\s+(.*)", s)
@@ -77,7 +81,7 @@ def _load_articles():
                 k, v = line.split(":", 1); v = v.strip()
                 if len(v) > 1 and v[0] == v[-1] and v[0] in "\"'": v = v[1:-1]
                 k = k.strip()
-                if k in ("summary", "place"):
+                if k in ("summary", "place", "award"):
                     meta.setdefault(k, []).append(v)
                 else:
                     meta[k] = v
@@ -95,6 +99,9 @@ def _load_articles():
         a["summary"] = meta.get("summary", [])
         # place: Name | street address | city | country | website (only Name required)
         a["places"] = [dict(zip(["name", "street", "city", "country", "url"], [x.strip() for x in pl.split("|")])) for pl in meta.get("place", [])]
+        # award: Name | what it is (Restaurant / Signature Dish / Chef) | spoons (1-3)
+        a["awards"] = [dict(zip(["name", "kind", "n"], [x.strip() for x in aw.split("|")])) for aw in meta.get("award", [])]
+        for aw in a["awards"]: aw["n"] = max(1, min(3, int(aw.get("n") or 1)))
         a["faqs"] = _faqs(m.group(2))
         a["h2s"] = [(re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-"), h) for h in re.findall(r"^##\s+(.+)$", m.group(2), re.M)]
         arts.append(a)
@@ -174,6 +181,10 @@ def food_travel_pages():
         caption = f'<figcaption>{e(a["caption"])}</figcaption>' if a.get("caption") else ""
         takeaways = (f'<aside class="ft-key"><div class="ft-cat">Key Takeaways</div><ul>' +
                      "".join(f"<li>{_md_inline(x)}</li>" for x in a["summary"]) + "</ul></aside>") if a["summary"] else ""
+        SPN = ["One", "Two", "Three"]
+        award_box = (f'<aside class="ft-award"><div class="ft-award-h"><span class="ft-cat">TASTE Guide</span><span class="ft-award-k">Golden Spoon Award</span></div>' +
+                     "".join(f'<div class="ft-award-row"><div class="ft-spoon-icons" aria-label="{SPN[aw["n"]-1]} Golden Spoon{"s" if aw["n"] > 1 else ""}">{SPOON * aw["n"]}</div><div><div class="ft-award-kind">{e(aw["kind"])}</div><div class="ft-award-name">{e(aw["name"])}</div><div class="ft-award-n">{SPN[aw["n"]-1]} Golden Spoon{"s" if aw["n"] > 1 else ""}</div></div></div>' for aw in a["awards"]) +
+                     f'<a class="ft-award-more" href="{{R}}food-travel/introducing-the-golden-spoon/">What the Golden Spoon means →</a></aside>') if a.get("awards") else ""
         toc = (f'<nav class="ft-toc" aria-label="In this story"><div class="ft-cat">In This Story</div><ol>' +
                "".join(f'<li><a href="#{hid}">{_md_inline(h)}</a></li>' for hid, h in a["h2s"]) + "</ol></nav>") if len(a["h2s"]) >= 4 else ""
         body = f'''<article class="ft-article">
@@ -183,7 +194,7 @@ def food_travel_pages():
   <h1 class="ft-art-t">{e(a["title"])}</h1>
   <p class="ft-dek">{e(a["dek"])}</p>
   <div class="ft-byline"><span>By {e(FT_AUTHOR)}</span><span>{e(_date(a["dt"]))}</span>{f'<span>Updated {e(_date(datetime.date.fromisoformat(a["updated"])))}</span>' if a.get("updated") else ""}<span>{a["read"]} min read</span></div>
-  {takeaways}
+  {award_box}{takeaways}
 </header>
 <figure class="ft-art-pic wrap"><img src="{{R}}assets/img/{e(_img(a))}" alt="{e(a.get("image_alt", ""))}">{caption}</figure>
 <div class="wrap ft-art-grid">
@@ -212,6 +223,17 @@ document.querySelectorAll("[data-share]").forEach(function(a){{a.addEventListene
                            "address": {k2: v2 for k2, v2 in {"@type": "PostalAddress", "streetAddress": pl.get("street") or None,
                                        "addressLocality": pl.get("city") or None, "addressCountry": pl.get("country") or None}.items() if v2} if (pl.get("street") or pl.get("city")) else None}.items() if v}}
                                            for i, pl in enumerate(a["places"])]})
+        if a.get("awards") and a["places"]:
+            pl = a["places"][0]
+            rest = {k: v for k, v in {"@type": "Restaurant", "name": pl["name"], "url": pl.get("url") or None,
+                    "address": {k2: v2 for k2, v2 in {"@type": "PostalAddress", "streetAddress": pl.get("street") or None,
+                                "addressLocality": pl.get("city") or None, "addressCountry": pl.get("country") or None}.items() if v2},
+                    "award": [f'{SPN[aw["n"]-1]} Golden Spoon{"s" if aw["n"] > 1 else ""}, TASTE Guide by Global Chef League ({aw["name"]})' for aw in a["awards"]]}.items() if v}
+            r_aw = next((aw for aw in a["awards"] if aw["kind"].lower() == "restaurant"), a["awards"][0])
+            ld.append({"@context": "https://schema.org", "@type": "Review", "name": a["title"], "url": share_url, "datePublished": a["dt"].isoformat(),
+                       "itemReviewed": rest, "author": {"@type": "Organization", "name": FT_AUTHOR, "url": SITE_URL + "/food-travel/"},
+                       "publisher": _publisher_ld(), "reviewBody": a["dek"],
+                       "reviewRating": {"@type": "Rating", "ratingValue": r_aw["n"], "bestRating": 3, "worstRating": 1, "name": "Golden Spoon"}})
         if a["faqs"]:
             ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in a["faqs"]]})

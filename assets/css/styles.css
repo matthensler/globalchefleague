@@ -1108,3 +1108,14 @@ h1,h2,h3,p{margin:0}
 .ft-body h2,.ft-body h3{scroll-margin-top:90px}
 #tickets .ev-prices:has(> .ev-price:only-child){grid-template-columns:minmax(0,520px)}
 .ev-strip-item img{width:auto;max-width:200px;max-height:84px;object-fit:contain}
+.ft-fig{margin:28px 0}.ft-fig img{display:block;max-width:100%;width:auto;height:auto;max-height:720px;margin:0 auto}
+.ft-fig figcaption{font-size:14px;color:var(--ink-500);padding-top:8px}
+.ft-award{background:#12301F;border-top:4px solid #E8B33C;color:#fff;padding:20px 26px 18px;margin:18px 0 14px}
+.ft-award-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
+.ft-award-h .ft-cat{color:#E8B33C}.ft-award-k{font:800 15px/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.06em}
+.ft-award-row{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.ft-award .ft-spoon-icons{justify-content:flex-start}.ft-award .ft-spoon-icons svg{width:20px;height:56px;fill:#E8B33C}
+.ft-award-kind{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B9CCC1}
+.ft-award-name{font:800 22px/1.2 var(--f-display);margin:2px 0}.ft-award-n{color:#E8B33C;font-weight:700;font-size:15px}
+.ft-award-more{display:inline-block;margin-top:12px;color:#fff;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.ft-award-row{grid-template-columns:72px 1fr;gap:14px}.ft-award .ft-spoon-icons svg{width:16px;height:46px}.ft-award-name{font-size:19px}}

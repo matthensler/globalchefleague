@@ -3,7 +3,7 @@ title: "Introducing the Golden Spoon: A New Mark of Culinary Excellence"
 dek: The TASTE Guide's Golden Spoon recognizes the restaurants, chefs and signature dishes worth seeking out, wherever they are. Here's what it means, and how to nominate a place.
 category: TASTE Guide
 date: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-22
 image: food-travel/golden-spoon.jpg
 image_alt: Three gold spoons above the words Golden Spoon, a Global Chef League recognition
 share_image: assets/img/share/share-golden-spoon.jpg
@@ -59,7 +59,7 @@ Nominations help us know where to look. They don't guarantee a visit or a Golden
 
 ## What's next
 
-The first Golden Spoon recipients are coming soon. Follow [Food + Travel](/food-travel/) to see who earns them, and how many spoons.
+The first Golden Spoon has been awarded: [5th Street in Christchurch earns Two Golden Spoons, and its karaage fried chicken earns Three](/food-travel/5th-street-christchurch-golden-spoon/). Follow [Food + Travel](/food-travel/) to see who earns the next ones.
 
 ## Frequently Asked Questions
 
