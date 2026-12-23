@@ -1,3 +1,5 @@
+*Updated December 23, 2026: the Sweepstakes Period has been extended to January 15, 2027.*
+
 **NO PURCHASE, PAYMENT, MEMBERSHIP OR DONATION NECESSARY TO ENTER OR WIN. A PURCHASE, PAYMENT OR DONATION WILL NOT INCREASE YOUR CHANCES OF WINNING. VOID WHERE PROHIBITED BY LAW.**
 
 ## 1. ELIGIBILITY
@@ -16,7 +18,7 @@ All questions, comments, inquiries or complaints regarding the Sweepstakes shoul
 
 ## 3. SWEEPSTAKES PERIOD
 
-The Sweepstakes begins on November 28, 2026, at 12:00:01 a.m. Pacific Time (“PT”) and ends on December 15, 2026, at 11:59:59 p.m. PT (“Sweepstakes Period”).
+The Sweepstakes begins on November 28, 2026, at 12:00:01 a.m. Pacific Time (“PT”) and ends on January 15, 2027, at 11:59:59 p.m. PT (“Sweepstakes Period”).
 
 All eligible entries must be received during the Sweepstakes Period. Sponsor’s designated computer system shall serve as the official timekeeping device for the Sweepstakes.
 
@@ -48,7 +50,7 @@ Sponsor reserves the right to verify all entries and disqualify any entrant susp
 
 ## 6. WINNER SELECTION AND ODDS OF WINNING
 
-On or about December 16, 2026, Sponsor will conduct a random drawing from all eligible entries received during the Sweepstakes Period.
+On or about January 16, 2027, Sponsor will conduct a random drawing from all eligible entries received during the Sweepstakes Period.
 
 A total of eighty-six (86) potential winners will be selected, consisting of ten (10) lifetime membership winners and seventy-six (76) one-year membership winners.
 
