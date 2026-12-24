@@ -1,0 +1,43 @@
+{
+  "slug": "brandon-stark",
+  "name": "Brandon",
+  "tagline": "Healthy Chef",
+  "city": "Wilmington, North Carolina",
+  "region": "North Carolina",
+  "primary_role": "League Chef",
+  "chapter": "",
+  "achievements": [],
+  "titles": [],
+  "specialty_stat": true,
+  "specialty": "Healthy",
+  "rate": "",
+  "stat_rate": "",
+  "area": "carolinas",
+  "bio": "Johnson & Wales University. I have been. a private chef for over 2 decades. I really like to think outside of the box, I am good with game food. and allergies.",
+  "services": [
+    [
+      "Private dining",
+      "Contact for Pricing"
+    ],
+    [
+      "Catering and special events",
+      "Contact for Pricing"
+    ]
+  ],
+  "specialties": [
+    "Game",
+    "Healthy",
+    "Clean"
+  ],
+  "email": "bms035@gmail.com",
+  "phone": "",
+  "phone_display": "",
+  "website": "",
+  "booking": "",
+  "instagram": "",
+  "tiktok": "",
+  "facebook": "",
+  "photo": "assets/img/chefs/brandon-stark.jpg",
+  "photo_pos": "center 25%",
+  "gallery": []
+}
