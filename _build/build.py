@@ -166,6 +166,13 @@ FORM_DEFAULTS = dict(sample=False, tagline="", city="", region="", primary_role=
                      phone_display="", website="", instagram="", facebook="", tiktok="",
                      booking="", photo="", photo_pos="center 25%", gallery=[], specialty_stat=True)
 
+
+def nice_area(a):
+    """Capitalize lowercase words in free-text service areas (e.g. 'carolinas' -> 'Carolinas'); keep small words and existing caps."""
+    small = {"and", "or", "of", "the", "in", "to", "&"}
+    ws = (a or "").split()
+    return " ".join(w if (w != w.lower() or (i and w in small)) else w[:1].upper() + w[1:] for i, w in enumerate(ws))
+
 def _load_form_chefs():
     folder = Path(__file__).resolve().parent.parent / "_data" / "chefs"
     have = {m["slug"] for m in MEMBERS}
@@ -631,7 +638,7 @@ def landing():
           <div class="badges">{badge("League Chef", True)}</div>
           <div class="mock-h1">Chef {e(first)}<br>{e(rest)}<span class="dot">.</span></div>
           <div class="profile-loc">{e(c["city"])}</div>
-          <div class="stats"><div class="stat"><span class="label">Starting at</span><span class="v">{e(c["stat_rate"])}</span></div><div class="stat"><span class="label">Service area</span><span class="v">{e(c["area"])}</span></div><div class="stat"><span class="label">Specialty</span><span class="v">{e(c["specialty"])}</span></div></div>
+          <div class="stats"><div class="stat"><span class="label">Starting at</span><span class="v">{e(c["stat_rate"])}</span></div><div class="stat"><span class="label">Service area</span><span class="v">{e(nice_area(c["area"]))}</span></div><div class="stat"><span class="label">Specialty</span><span class="v">{e(c["specialty"])}</span></div></div>
         </div>
       </div>
       <div class="mock-body">
@@ -802,7 +809,7 @@ def profile(c):
     is_cp = c["primary_role"] == "Chapter President" and c["chapter"] and (not LANDING_MODE or not c["sample"])
     stats = [("Starting at", c["stat_rate"], "")] if c["stat_rate"] else []
     if is_cp: stats.append(("Chapter", c["chapter"], ""))
-    if c["area"] and not (is_cp and c["area"] == c["chapter"]): stats.append(("Service area", c["area"], ""))
+    if c["area"] and not (is_cp and c["area"] == c["chapter"]): stats.append(("Service area", nice_area(c["area"]), ""))
     if c["titles"] and not c.get("specialty_stat"):
         stats.append(("Title", c["titles"][0], "gold sm"))
     else:
