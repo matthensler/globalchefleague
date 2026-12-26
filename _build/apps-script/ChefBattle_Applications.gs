@@ -18,7 +18,7 @@ var FIELDS = [
   ['name', 'Name'], ['email', 'Email'], ['phone', 'Phone'], ['city', 'City / State'],
   ['business', 'Restaurant / Business'], ['title', 'Title'], ['experience', 'Years Cooking'],
   ['specialty', 'Cuisine / Specialty'], ['competition_experience', 'Competition Experience'],
-  ['competition_details', 'Competition Details'], ['why', 'Why Compete'], ['signature_dish', 'Signature Dish'],
+  ['competition_details', 'Competition Details'], ['why', 'Why Compete'],
   ['instagram', 'Instagram'], ['website', 'Website'], ['photo_link', 'Photo Link'],
   ['membership', 'GCL Membership'], ['available', 'Available'], ['agree', 'Agreed to Terms']
 ];

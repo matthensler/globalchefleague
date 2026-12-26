@@ -452,7 +452,6 @@ def compete_page(ev):
     {f("a-ig","Instagram","instagram",ph_="@yourhandle")}
     {ta("a-compd","Tell us about any competitions you've done","competition_details",hint="Event names, years and results. Leave blank if this is your first.",rows=3)}
     {ta("a-why","Why do you want to compete at Chef Battle?","why",req=True,hint="And what makes your cooking stand out?",rows=5)}
-    {ta("a-dish","Your signature dish","signature_dish",hint="The dish you'd want judges to remember you by.",rows=3)}
     {f("a-web","Website","website","url",ph_="https://",span2=True)}
     {f("a-photo","Link to a photo of you or your food","photo_link","url",ph_="Instagram post, Google Drive or Dropbox link",span2=True)}
   </div>
