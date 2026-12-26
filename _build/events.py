@@ -424,7 +424,7 @@ def compete_page(ev):
     venue = ev["venue"]; date_short = ev["date_text"].split(" · ")[0]
     faqs = [
         ("Who can apply to compete at Chef Battle: " + city + "?", f"Professional and private chefs, cooks and culinary talent in and around the {city} area. All competing chefs must be Global Chef League members. You don't need to be a member to apply, but you'll need to join before you compete."),
-        ("How much does it cost to compete?", "There's no entry fee. Competing chefs need an active Global Chef League membership, which is $25 per year and includes a League Chef profile on globalchefleague.com."),
+        ("How much does it cost to compete?", "There's no entry fee. Competing chefs need an active Global Chef League membership, which includes a League Chef profile on globalchefleague.com."),
         ("How many chefs will be selected?", f"We're selecting {cp['spots']} chefs for Chef Battle: {city}. Our team reviews every application and builds a lineup with a mix of styles and backgrounds."),
         ("When is the application deadline?", f"Applications close {cp['deadline']}. We'll contact selected chefs by email after the deadline."),
         ("What is the competition format?", "Chefs have 45 minutes per round to cook. Rounds may start with a mystery ingredient basket or a pantry run. Judges score each dish, and guests taste and vote for the Crowd's Choice Award."),
@@ -460,7 +460,7 @@ def compete_page(ev):
     {sel("a-mem","Global Chef League membership","membership",["Yes, I'm a League Chef","Not yet, I'll join if selected"],span2=True)}
   </div>
   <label class="check"><input type="checkbox" name="available" value="Yes" required> <span>I'm available to compete on {e(date_short)}, at {e(venue)} in {e(ev["locality"])}, {e(ev["region"])}. <span class="req">*</span></span></label>
-  <label class="check"><input type="checkbox" name="agree" value="Yes" required> <span>I understand all competing chefs must be Global Chef League members ($25/year), and I agree that photos and video of me from the event may be used to promote Chef Battle and Global Chef League. <span class="req">*</span></span></label>
+  <label class="check"><input type="checkbox" name="agree" value="Yes" required> <span>I understand all competing chefs must be Global Chef League members, and I agree that photos and video of me from the event may be used to promote Chef Battle and Global Chef League. <span class="req">*</span></span></label>
   <div class="form-msg" aria-live="polite"></div>
   <div><button class="btn btn--primary btn--lg" type="submit">Submit Application</button></div>
 </form>'''
@@ -472,7 +472,7 @@ def compete_page(ev):
     <div class="stack" style="gap:14px">
       <p>We're selecting <strong>{cp["spots"]} chefs</strong> to compete live at {e(venue)} in {e(ev["locality"])}, {e(ev["region"])}, on {e(date_short)}. Applications close <strong>{e(cp["deadline"])}</strong>.</p>
       <p>45 minutes on the clock. A room full of hungry voters. Local bragging rights and a shot at the World Chef Cup.</p>
-      <p>No entry fee. Competing chefs must be <a href="{{R}}join/" style="color:#fff">Global Chef League members</a> ($25/year).</p>
+      <p>No entry fee. Competing chefs must be <a href="{{R}}join/" style="color:#fff">Global Chef League members</a>.</p>
     </div>
   </div>
 </section>
