@@ -167,6 +167,18 @@ FORM_DEFAULTS = dict(sample=False, tagline="", city="", region="", primary_role=
                      booking="", photo="", photo_pos="center 25%", gallery=[], specialty_stat=True)
 
 
+
+FAQ_LINKS = [("Host Communities page", "chef-battle/communities/"), ("Chef Battle Nationals page", "chef-battle/nationals/"),
+             ("Chef Relief page", "chef-relief/"), ("Golden Spoon page", "food-travel/introducing-the-golden-spoon/")]
+def faq_a(a):
+    """Escape an FAQ answer for HTML and turn page names, site URLs and emails into links (FAQ schema keeps plain text)."""
+    h = e(a)
+    for label, path in FAQ_LINKS:
+        h = h.replace(label, f'<a href="{{R}}{path}">{label}</a>')
+    h = re.sub(r'(?<![\w@/])(?:www\.)?globalchefleague\.com/([\w\-/]*)', lambda m: f'<a href="{{R}}{m.group(1)}">{m.group(0)}</a>', h)
+    h = re.sub(r'([\w.+-]+@globalchefleague\.com)', r'<a href="mailto:\1">\1</a>', h)
+    return h
+
 def nice_area(a):
     """Capitalize lowercase words in free-text service areas (e.g. 'carolinas' -> 'Carolinas'); keep small words and existing caps."""
     small = {"and", "or", "of", "the", "in", "to", "&"}
@@ -324,7 +336,7 @@ def page(path, title, desc, body, active=None, noindex=False, image=None, jsonld
         # Visible FAQ + FAQPage schema (AEO): short answers people (and answer engines) can quote.
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
-        fq_html = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)
+        fq_html = "".join(f'<details><summary>{e(q)}</summary><p>{faq_a(a)}</p></details>' for q, a in faqs)
         body += f'''<section class="section" id="faq" style="scroll-margin-top:76px"><div class="wrap side-grid">
 <div class="stack"><h2 class="h2 h2--sm">Frequently Asked Questions<span class="dot">.</span></h2><div class="rule"></div><p>More questions? Email <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>.</p></div>
 <div class="faq">{fq_html}</div></div></section>'''
@@ -584,7 +596,7 @@ def landing():
     faqs = [FAQS[3], FAQS[4], FAQS[5], FAQS[0],
             ("What goes on my profile?", "Your photo, a short bio, the services you offer with starting rates, your culinary specialties, a photo gallery, and how customers can reach you: email, phone, website, booking link and social media."),
             FAQS[11], FAQS[1], FAQS[2], FAQS[8], FAQS[9], FAQS[10]]
-    fq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)
+    fq = "".join(f'<details><summary>{e(q)}</summary><p>{faq_a(a)}</p></details>' for q, a in faqs)
     faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
     svcs = "".join(f'<div class="svc"><span class="n">{e(n)}</span><span class="r">{e(r)}</span></div>' for n, r in c["services"])
     specs = "".join(f'<span class="badge badge--wash">{e(x)}</span>' for x in c["specialties"])
@@ -957,7 +969,7 @@ def membership():
     inc = "".join(f'<div class="inc"><div class="num">{n}</div><div class="t">{e(t)}</div><p>{e(b)}</p></div>' for n, t, b in INCLUDES)
     gl = "".join(f'<div class="glance-row"><span class="b">{e(b)}</span><span class="d{" hi" if hi else ""}">{e(d)}</span></div>' for b, d, hi in GLANCE if "Chapter" not in b)
     faqs = [f for f in FAQS if "Chapter President" not in f[0]]
-    fq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)
+    fq = "".join(f'<details><summary>{e(q)}</summary><p>{faq_a(a)}</p></details>' for q, a in faqs)
     faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
     body = f'''
 <section class="bg-bone page-hero">

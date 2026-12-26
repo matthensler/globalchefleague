@@ -67,7 +67,7 @@ def market_page(m):
             ("Do I have to be a professional chef?", "No. Global Chef League membership is open to professional chefs, private chefs, caterers, culinary students and aspiring chefs. Individual competitions may have additional eligibility requirements."),
             (f"What happens if I win in {city}?", f"City champions earn their shot at the World Chef Cup, where one chef takes the title."),
             (f"Can my business sponsor or host Chef Battle {city}?", f"Yes. We work with local restaurants, venues and brands on sponsorships, product integrations and host venues. Email {inbox} to start the conversation.")]
-    fq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)
+    fq = "".join(f'<details><summary>{e(q)}</summary><p>{faq_a(a)}</p></details>' for q, a in faqs)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
     ld = [faq_ld]

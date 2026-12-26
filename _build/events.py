@@ -217,7 +217,7 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
         faqs = [("Is seating guaranteed?", "No. Seating is limited, based on availability and first come, first served. Chef Battle is a walk-around event, so guests are encouraged to move between cooking stations.") if q == "Is seating guaranteed?"
                 else ("Will food be served to me if I have a seat?", "No. All guests are expected to get their bites from the chefs' stations.") if q.startswith("Will food be served") else (q, a) for q, a in faqs]
     MAIL = "hello@globalchefleague.com"
-    fq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a).replace(MAIL, f"<a href=\"mailto:{MAIL}\">{MAIL}</a>")}</p></details>' for q, a in faqs)
+    fq = "".join(f'<details><summary>{e(q)}</summary><p>{faq_a(a)}</p></details>' for q, a in faqs)
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}]
     if ev["start_iso"]:
