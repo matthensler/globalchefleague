@@ -75,6 +75,8 @@ EVENTS = [
          sponsors=[],    # same shape
          chefs=[],       # [("Chef Name", "Restaurant", "assets/img/...jpg", "https://... or chefs/slug/")]
          share_img="assets/img/share/share-chef-battle-fox-cities.jpg",
+         compete=dict(spots=6, deadline="February 28, 2027", deadline_iso="2027-02-28",
+                      endpoint="REPLACE_CHEF_APPLY_URL"),  # Apps Script web app URL (see _build/apps-script/ChefBattle_Applications.gs)
          reserved=True,
          intro_html='''You've watched cooking competitions on television. Now experience one live! Global Chef League's Chef Battle is coming to the <a href="https://www.foxcities.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Fox Cities CVB">Fox Cities</a>, bringing together talented local chefs for an action-packed culinary showdown at <a href="https://waverlybeach.com/" target="_blank" rel="noopener" data-track="venue_click" data-sponsor="Waverly Beach">Waverly Beach Bar &amp; Grille</a> on Lake Winnebago.''',
          loc_html='''On the shore of Lake Winnebago in Menasha. <a href="https://waverlybeach.com/" target="_blank" rel="noopener" data-track="venue_click" data-sponsor="Waverly Beach">Visit Waverly Beach</a> · Planning a trip? <a href="https://www.foxcities.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Fox Cities CVB">Explore the Fox Cities</a> for places to stay, eat and play.''',
@@ -87,9 +89,21 @@ EVENTS = [
 def event_pages():
     for ev in EVENTS:
         event_page(ev)
+        if ev.get("compete"):
+            compete_page(ev)
 
 def event_page(ev):
     from urllib.parse import quote
+    cp = ev.get("compete")
+    compete_band = (f'''
+<section class="section--md bg-navy ev-apply">
+  <div class="wrap ev-apply-in">
+    <div class="stack" style="gap:10px"><div class="eyebrow" style="color:#fff">For Chefs</div>
+      <h2 class="h2" style="color:#fff">Think You Can Win Chef Battle: {e(ev["city"])}<span class="dot">?</span></h2>
+      <p style="color:rgba(255,255,255,.85);font-size:18px">We're selecting {cp["spots"]} chefs to compete. Applications close {e(cp["deadline"])}.</p></div>
+    <div>{btn("Apply to Compete", "{R}" + f"chef-battle/{ev['slug']}/compete/", "primary", "lg", attrs='data-track="apply_click"')}</div>
+  </div>
+</section>''') if cp else ""
     city = ev["city"]
     name = f"Chef Battle: {city}"
     on_sale = bool(ev["eventbrite_id"] or ev["ticket_url"])
@@ -185,7 +199,9 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
             ("How will I know what's going on?", "We have a host who makes announcements throughout the event to guide your experience. Please pay attention: the host may be announcing that you won a prize, which you certainly don't want to miss, or giving safety instructions."),
             ("Will food be served to me if I have a seat?", "No. All guests, including reserved seating guests, are expected to get their bites from the chefs' stations."),
             ("What chefs are participating?", "We'll add participants to this page and/or social media as we receive them. Take a look at our past participants and types of food to get a sense of the event. Chefs are subject to change without notice."),
-            ("I'm a chef interested in competing. How can I participate?", "All competing chefs must be members of Global Chef League. If you're interested in competing at Chef Battle: " + city + " or learning more about membership and competition opportunities, please contact us at hello@globalchefleague.com for more information."),
+            ("I'm a chef interested in competing. How can I participate?",
+             (f"Apply to compete at globalchefleague.com/chef-battle/{ev['slug']}/compete/. We're selecting {ev['compete']['spots']} chefs, and applications close {ev['compete']['deadline']}. All competing chefs must be members of Global Chef League. Questions? Email hello@globalchefleague.com."
+              if ev.get("compete") else "All competing chefs must be members of Global Chef League. If you're interested in competing at Chef Battle: " + city + " or learning more about membership and competition opportunities, please contact us at hello@globalchefleague.com for more information.")),
             ("How big is my sample?", "Chefs are only giving you a taste, so one bite."),
             ("Will I receive samples from all the chefs?", "Most of the time, yes. Since it is a timed event, some chefs may crack under pressure and can't deliver, which is why we have plenty of chefs. If they can't make the samples in time, they won't get your vote, so they try their best!"),
             ("What types of food are served?", "Due to the nature of the event, the chefs decide what dish to make. We advise that you ask the chef about the dish before sampling if you have any dietary or allergy restrictions."),
@@ -287,7 +303,7 @@ var o=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{f.src=f.s
   </div>
 </section>
 
-{video_html}
+{video_html}{compete_band}
 <section class="section bg-bone" style="padding-top:72px">
   <div class="wrap">
     {head_block("Watch. Taste. Vote", eyebrow="What to Expect")}
@@ -389,3 +405,99 @@ def upcoming_events_strip():
     items = "".join(f'<a class="ev-up" href="{{R}}chef-battle/{ev["slug"]}/"><span class="label">{e(ev.get("short_date") or ev["date_text"])}</span>'
                     f'<strong>Chef Battle: {e(ev["city"])}</strong><span class="ev-up-where">{e(ev["venue"])} · {e(ev["locality"])}, {e(ev["region"])}</span><span class="ev-up-go">Tickets &amp; Info →</span></a>' for ev in live)
     return f'<section class="section--band bg-bone" id="events"><div class="wrap"><div class="eyebrow" style="margin-bottom:16px">Upcoming Chef Battle Events</div><div class="ev-ups">{items}</div></div></section>'
+
+
+def compete_page(ev):
+    """Chef application page: /chef-battle/<slug>/compete/ (submissions -> Google Sheet via Apps Script)."""
+    cp = ev["compete"]; city = ev["city"]; slug = ev["slug"]
+    def f(id_, label, name, type_="text", req=False, ph_="", extra="", span2=False):
+        r = ' <span class="req">*</span>' if req else ""
+        return (f'<div class="field{" span2" if span2 else ""}"><label for="{id_}">{e(label)}{r}</label>'
+                f'<input class="input" id="{id_}" name="{name}" type="{type_}"{" required" if req else ""}'
+                f'{f" placeholder=\"{e(ph_)}\"" if ph_ else ""} {extra}></div>')
+    def sel(id_, label, name, opts, req=True, span2=False):
+        o = '<option value="">Choose one</option>' + "".join(f'<option>{e(x)}</option>' for x in opts)
+        return f'<div class="field{" span2" if span2 else ""}"><label for="{id_}">{e(label)}{" <span class=\"req\">*</span>" if req else ""}</label><select class="select" id="{id_}" name="{name}"{" required" if req else ""}>{o}</select></div>'
+    def ta(id_, label, name, req=False, hint="", rows=4):
+        h = f'<span class="hint">{e(hint)}</span>' if hint else ""
+        return f'<div class="field span2"><label for="{id_}">{e(label)}{" <span class=\"req\">*</span>" if req else ""}</label>{h}<textarea class="textarea" id="{id_}" name="{name}" rows="{rows}"{" required" if req else ""}></textarea></div>'
+    venue = ev["venue"]; date_short = ev["date_text"].split(" · ")[0]
+    faqs = [
+        ("Who can apply to compete at Chef Battle: " + city + "?", f"Professional and private chefs, cooks and culinary talent in and around the {city} area. All competing chefs must be Global Chef League members. You don't need to be a member to apply, but you'll need to join before you compete."),
+        ("How much does it cost to compete?", "There's no entry fee. Competing chefs need an active Global Chef League membership, which is $25 per year and includes a League Chef profile on globalchefleague.com."),
+        ("How many chefs will be selected?", f"We're selecting {cp['spots']} chefs for Chef Battle: {city}. Our team reviews every application and builds a lineup with a mix of styles and backgrounds."),
+        ("When is the application deadline?", f"Applications close {cp['deadline']}. We'll contact selected chefs by email after the deadline."),
+        ("What is the competition format?", "Chefs have 45 minutes per round to cook. Rounds may start with a mystery ingredient basket or a pantry run. Judges score each dish, and guests taste and vote for the Crowd's Choice Award."),
+        ("What does the winner get?", f"Local bragging rights, the Chef Battle: {city} title and the opportunity to compete at the World Chef Cup."),
+    ]
+    form = f'''
+<form action="{e(cp["endpoint"])}" method="POST" data-ajax data-mailto="hello@globalchefleague.com" data-mailto-all data-mail-subject="Chef Battle: {e(city)} application" data-success="Application received! Thanks for applying to Chef Battle: {e(city)}. We'll be in touch by email after applications close {e(cp["deadline"])}." class="stack-lg" style="align-items:stretch">
+  <input type="hidden" name="event" value="Chef Battle: {e(city)}">
+  <input type="hidden" name="_subject" value="Chef Battle: {e(city)}: new chef application">
+  <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <h3 class="h3 ap-h">01 · About You</h3>
+  <div class="form-grid">
+    {f("a-name","Full name","name",req=True,extra='autocomplete="name"')}
+    {f("a-email","Email","email","email",req=True,extra='autocomplete="email"')}
+    {f("a-phone","Mobile phone","phone","tel",req=True,extra='autocomplete="tel"')}
+    {f("a-city","City and state","city",req=True,ph_="e.g. Appleton, WI")}
+    {f("a-biz","Restaurant or business","business",ph_="Where you cook now")}
+    {f("a-title","Your title","title",ph_="e.g. Executive Chef, Private Chef")}
+  </div>
+  <h3 class="h3 ap-h">02 · Your Cooking</h3>
+  <div class="form-grid">
+    {sel("a-years","Years cooking professionally","experience",["Less than 2","2–5","5–10","10–20","20+"])}
+    {f("a-style","Cuisine or specialty","specialty",req=True,ph_="e.g. Modern Midwest, BBQ, Italian")}
+    {sel("a-comp","Competition experience","competition_experience",["This would be my first","1–2 competitions","3 or more competitions"])}
+    {f("a-ig","Instagram","instagram",ph_="@yourhandle")}
+    {ta("a-compd","Tell us about any competitions you've done","competition_details",hint="Event names, years and results. Leave blank if this is your first.",rows=3)}
+    {ta("a-why","Why do you want to compete at Chef Battle?","why",req=True,hint="And what makes your cooking stand out?",rows=5)}
+    {ta("a-dish","Your signature dish","signature_dish",hint="The dish you'd want judges to remember you by.",rows=3)}
+    {f("a-web","Website","website","url",ph_="https://",span2=True)}
+    {f("a-photo","Link to a photo of you or your food","photo_link","url",ph_="Instagram post, Google Drive or Dropbox link",span2=True)}
+  </div>
+  <h3 class="h3 ap-h">03 · Membership &amp; Availability</h3>
+  <div class="form-grid">
+    {sel("a-mem","Global Chef League membership","membership",["Yes, I'm a League Chef","Not yet, I'll join if selected"],span2=True)}
+  </div>
+  <label class="check"><input type="checkbox" name="available" value="Yes" required> <span>I'm available to compete on {e(date_short)}, at {e(venue)} in {e(ev["locality"])}, {e(ev["region"])}. <span class="req">*</span></span></label>
+  <label class="check"><input type="checkbox" name="agree" value="Yes" required> <span>I understand all competing chefs must be Global Chef League members ($25/year), and I agree that photos and video of me from the event may be used to promote Chef Battle and Global Chef League. <span class="req">*</span></span></label>
+  <div class="form-msg" aria-live="polite"></div>
+  <div><button class="btn btn--primary btn--lg" type="submit">Submit Application</button></div>
+</form>'''
+    body = f'''
+<section class="bg-navy page-hero">
+  <div class="wrap submit-head">
+    <div class="stack" style="gap:10px"><div class="eyebrow" style="color:#fff">Chef Battle: {e(city)} · {e(ev["short_date"])}</div>
+    <h1 class="h1 h1--sm">Apply to Compete at Chef Battle: {e(city)}<span class="dot">.</span></h1></div>
+    <div class="stack" style="gap:14px">
+      <p>We're selecting <strong>{cp["spots"]} chefs</strong> to compete live at {e(venue)} in {e(ev["locality"])}, {e(ev["region"])}, on {e(date_short)}. Applications close <strong>{e(cp["deadline"])}</strong>.</p>
+      <p>45 minutes on the clock. A room full of hungry voters. Local bragging rights and a shot at the World Chef Cup.</p>
+      <p>No entry fee. Competing chefs must be <a href="{{R}}join/" style="color:#fff">Global Chef League members</a> ($25/year).</p>
+    </div>
+  </div>
+</section>
+<section class="section--md">
+  <div class="wrap ap-cols">
+    <aside class="ap-side">
+      <div class="ap-card"><div class="eyebrow">At a Glance</div>
+        <ul class="ap-list">
+          <li><b>Event</b>{e(ev["date_text"])}</li>
+          <li><b>Venue</b>{e(venue)}, {e(ev["address"])}, {e(ev["locality"])}, {e(ev["region"])}</li>
+          <li><b>Spots</b>{cp["spots"]} chefs</li>
+          <li><b>Apply by</b>{e(cp["deadline"])}</li>
+          <li><b>Cost</b>No entry fee · League Chef membership required</li>
+        </ul>
+        <a class="ap-link" href="{{R}}chef-battle/{slug}/">Event details →</a>
+      </div>
+    </aside>
+    <div>{form}</div>
+  </div>
+</section>'''
+    ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": f"Apply to Compete at Chef Battle: {city}",
+           "about": {"@type": "Event", "name": f"Chef Battle: {city}", "startDate": ev["start_iso"], "url": f"{SITE_URL}/chef-battle/{slug}/"},
+           "publisher": {"@type": "Organization", "name": "Global Chef League", "url": SITE_URL + "/"}}]
+    page(f"chef-battle/{slug}/compete/index.html", f"Apply to Compete: Chef Battle {city} | Chefs Wanted",
+         f"Chefs: apply to compete at Chef Battle: {city}, {date_short}, at {venue}. {cp['spots']} spots, no entry fee. Applications close {cp['deadline']}.",
+         body, active="Chef Battle", image=ev["share_img"], jsonld=ld, faqs=faqs,
+         crumbs=[("Home", ""), ("Chef Battle", "chef-battle/"), (city, f"chef-battle/{slug}/"), ("Apply to Compete", f"chef-battle/{slug}/compete/")])

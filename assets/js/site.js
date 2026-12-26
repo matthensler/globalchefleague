@@ -93,6 +93,18 @@
       if (form.action.indexOf('REPLACE_') > -1) {
         e.preventDefault();
         // No form service connected yet: hand the message to the visitor's email app instead.
+        if (form.dataset.mailto && form.hasAttribute('data-mailto-all')) {
+          var lines = [];
+          Array.prototype.forEach.call(form.elements, function (el) {
+            if (!el.name || el.name.charAt(0) === '_' || el.type === 'submit' || ((el.type === 'checkbox' || el.type === 'radio') && !el.checked)) return;
+            var lab = form.querySelector('label[for="' + el.id + '"]');
+            var key = lab ? lab.textContent.replace('*', '').trim() : el.name;
+            if (el.value.trim()) lines.push(key + ': ' + el.value.trim());
+          });
+          window.location.href = 'mailto:' + form.dataset.mailto + '?subject=' + encodeURIComponent((form.dataset.mailSubject || 'Website form') + ' (' + (form.querySelector('[name="name"]') || {}).value + ')') + '&body=' + encodeURIComponent(lines.join('\n'));
+          show(msg, 'ok', 'Your email app should open with your application ready to send. If it doesn’t, email us at ' + form.dataset.mailto + '.');
+          return;
+        }
         if (form.dataset.mailto) {
           var get = function (n) { var f = form.querySelector('[name="' + n + '"]'); return f ? f.value.trim() : ''; };
           var topic = get('topic');
@@ -108,7 +120,8 @@
       e.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      var gas = form.action.indexOf('script.google.com') > -1;  // Google Apps Script web app: send as a simple form post
+      fetch(form.action, gas ? { method: 'POST', body: new URLSearchParams(new FormData(form)) } : { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (res) {
           if (res.ok) {
             form.reset();
