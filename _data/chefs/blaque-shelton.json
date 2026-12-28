@@ -1,0 +1,56 @@
+{
+  "slug": "blaque-shelton",
+  "name": "Blāque Shelton",
+  "tagline": "Pastry Arts Chef",
+  "city": "Gary, Indiana",
+  "region": "Indiana",
+  "primary_role": "League Chef",
+  "chapter": "",
+  "achievements": [],
+  "titles": [
+    "Netflix Sugar Rush champion",
+    "2026 World of Chocolate People’s Choice Award (Chef Blāque & Steel City Bakery, Roots & Threads)."
+  ],
+  "specialty_stat": true,
+  "specialty": "Pastry Arts",
+  "rate": "",
+  "stat_rate": "",
+  "area": "Northwest Indiana and Greater Chicago; travel for select engagements by arrangement",
+  "bio": "Maurice “Chef Blāque” Shelton is an award-winning pastry chef, sugar artist, culinary educator and entrepreneur from Chicago’s South Side, now based in Gary, Indiana. His journey began with studies in baking and pâtisserie at Le Cordon Bleu Chicago and the launch of Black Rose Pastries in 2007. Today, through Steel City Bakery, he blends classic pastry craftsmanship with sculptural sugar art, bold flavors, cultural storytelling and contemporary dessert design. A Netflix Sugar Rush champion, Chef Blāque has appeared on Food Network’s Beat Bobby Flay and Cake Alikes and Disney+’s Foodtastic. His Roots & Threads creation with Steel City Bakery won the People’s Choice Award at Chicago’s 2026 World of Chocolate. In 2026, he co-hosted the 92nd Chicago Thanksgiving Parade broadcast on CBS Chicago. Chef Blāque brings his creative approach to custom cakes and cookies, corporate and special events, culinary demonstrations, hands-on classes and community food education. His philosophy: Where there’s a whisk, there’s a way!",
+  "services": [
+    [
+      "Catering and special events",
+      "Contact for Pricing"
+    ],
+    [
+      "Cooking classes",
+      "Contact for Pricing"
+    ],
+    [
+      "Corporate events",
+      "Contact for Pricing"
+    ],
+    [
+      "Culinary experiences",
+      "Contact for Pricing"
+    ]
+  ],
+  "specialties": [
+    "Baking & Pastry",
+    "Sculptural Sugar Art",
+    "Custom Celebration Cakes",
+    "Decorated Cookies",
+    "Chocolate & Plated Desserts"
+  ],
+  "email": "info@blackrosepastries.com",
+  "phone": "+12607580487",
+  "phone_display": "(260) 758-0487",
+  "website": "",
+  "booking": "https://linktr.ee/chefblaque",
+  "instagram": "https://www.instagram.com/chefblaque/",
+  "tiktok": "",
+  "facebook": "",
+  "photo": "assets/img/chefs/blaque-shelton.jpg",
+  "photo_pos": "center 25%",
+  "gallery": []
+}
