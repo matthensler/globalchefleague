@@ -76,7 +76,7 @@ EVENTS = [
          chefs=[],       # [("Chef Name", "Restaurant", "assets/img/...jpg", "https://... or chefs/slug/")]
          share_img="assets/img/share/share-chef-battle-fox-cities.jpg",
          compete=dict(spots=6, deadline="February 28, 2027", deadline_iso="2027-02-28",
-                      endpoint="https://script.google.com/macros/s/AKfycbx5mzToAM-Cb_I6fLnDzo5kZu82cEcdj0gz2VKd-dBXAEiOXt5JmniBa9r0FQFsz7xfVA/exec"),  # Apps Script web app URL (see _build/apps-script/ChefBattle_Applications.gs)
+                      endpoint="https://script.google.com/macros/s/AKfycbx7jkM1eTds7VEJ7fFDt9Zbv9UCBV-jsTFDChNRb2Zn8qyJF0O3bnemMje7RhSOfeZVgA/exec"),  # Apps Script web app URL (see _build/apps-script/ChefBattle_Applications.gs)
          reserved=True,
          intro_html='''You've watched cooking competitions on television. Now experience one live! Global Chef League's Chef Battle is coming to the <a href="https://www.foxcities.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Fox Cities CVB">Fox Cities</a>, bringing together talented local chefs for an action-packed culinary showdown at <a href="https://waverlybeach.com/" target="_blank" rel="noopener" data-track="venue_click" data-sponsor="Waverly Beach">Waverly Beach Bar &amp; Grille</a> on Lake Winnebago.''',
          loc_html='''On the shore of Lake Winnebago in Menasha. <a href="https://waverlybeach.com/" target="_blank" rel="noopener" data-track="venue_click" data-sponsor="Waverly Beach">Visit Waverly Beach</a> · Planning a trip? <a href="https://www.foxcities.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Fox Cities CVB">Explore the Fox Cities</a> for places to stay, eat and play.''',
