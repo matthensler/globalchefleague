@@ -1,5 +1,5 @@
 /**
- * Chef Battle chef applications -> Google Sheet + email.
+ * Chef Battle chef applications -> Google Sheet + Google Drive (no emails are sent).
  * Receives the "Apply to Compete" form at globalchefleague.com/chef-battle/<city>/compete/
  *
  * SETUP (one time, about 5 minutes):
@@ -10,19 +10,11 @@
  *    Click Deploy, approve the permissions, and copy the Web app URL (ends in /exec).
  * 4. Send that URL to Claude to connect the form.
  *
- * Each event gets its own tab (e.g. "Fox Cities"). New applications also email everyone in NOTIFY_EMAILS,
- * and each applicant gets a short confirmation email. Alert recipients are in NOTIFY_EMAILS below.
+ * Each event gets its own tab (e.g. "Fox Cities").
  * Headshots are saved to a Google Drive folder named "Chef Battle Headshots" (one subfolder per event),
  * and the Sheet's Headshot column links to each photo.
  */
-// Who gets an email alert for each new application. Add or remove addresses, separated by commas.
-var NOTIFY_EMAILS = [
-  'hello@globalchefleague.com',
-  'matt@globalchefleague.com',
-  'charmin@globalchefleague.com'
-];
 var HEADSHOT_FOLDER = 'Chef Battle Headshots';    // Drive folder for uploaded headshots (created automatically)
-var REPLY_TO = 'hello@globalchefleague.com';   // where chefs' replies to the confirmation email go
 var FIELDS = [
   ['name', 'Name'], ['email', 'Email'], ['phone', 'Phone'], ['city', 'City / State'],
   ['business', 'Restaurant / Business'], ['title', 'Title'], ['experience', 'Years Cooking'],
@@ -66,25 +58,6 @@ function doPost(e) {
     lock.releaseLock();
   }
 
-  var lines = FIELDS.map(function (f) { return f[1] + ': ' + clean_(p[f[0]]); }).join('\n');
-  MailApp.sendEmail({
-    to: NOTIFY_EMAILS.filter(function (a) { return a.indexOf('@') > 0; }).join(','),
-    replyTo: p.email,
-    subject: 'New chef application: ' + event + ' (' + p.name + ')',
-    body: lines + '\n\nAll applications: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
-  });
-  try {
-    MailApp.sendEmail({
-      to: p.email,
-      replyTo: REPLY_TO,
-      name: 'Global Chef League',
-      subject: 'We got your application: ' + event,
-      body: 'Hi ' + String(p.name).split(' ')[0] + ',\n\nThanks for applying to compete at ' + event + '! ' +
-            'Our team reviews every application, and we\'ll be in touch by email after applications close.\n\n' +
-            'Reminder: all competing chefs must be Global Chef League members. Not a member yet? Join at https://www.globalchefleague.com/join/\n\n' +
-            'Questions? Just reply to this email.\n\nGlobal Chef League'
-    });
-  } catch (err) {}
   return json_({ ok: true });
 }
 
