@@ -36,6 +36,8 @@ EVENTS = [
          charity=[("Chef Relief", "chef-relief.png", "https://www.globalchefleague.com/chef-relief/")],
          pantry=[], sponsors=[], chefs=[],
          share_img="assets/img/share/share-chef-battle-tucson.jpg",
+         compete=dict(spots=6, deadline="February 28, 2027", deadline_iso="2027-02-28",
+                      endpoint="https://script.google.com/macros/s/AKfycbx7jkM1eTds7VEJ7fFDt9Zbv9UCBV-jsTFDChNRb2Zn8qyJF0O3bnemMje7RhSOfeZVgA/exec"),
          reserved=False,
          intro_html='''You've watched cooking competitions on television. Now experience one live! Global Chef League's Chef Battle is coming to downtown Tucson, bringing together talented local chefs for an action-packed culinary showdown at <a href="https://corbettstucson.com/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Corbett's">Corbett's</a>, hosted by <a href="https://fourthavenue.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Historic Fourth Avenue">Historic Fourth Avenue</a>.''',
          loc_html='''In downtown Tucson on North 6th Avenue. <a href="https://corbettstucson.com/" target="_blank" rel="noopener" data-track="venue_click" data-sponsor="Corbett's">Visit Corbett's</a> · Make a night of it on <a href="https://fourthavenue.org/" target="_blank" rel="noopener" data-track="sponsor_click" data-sponsor="Historic Fourth Avenue">Historic Fourth Avenue</a>.''',
