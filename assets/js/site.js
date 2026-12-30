@@ -121,8 +121,34 @@
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
       var gas = form.action.indexOf('script.google.com') > -1;  // Google Apps Script web app: send as a simple form post
-      fetch(form.action, gas ? { method: 'POST', body: new URLSearchParams(new FormData(form)) } : { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      var fileInputs = gas ? Array.prototype.filter.call(form.querySelectorAll('input[type=file]'), function (i) { return i.files && i.files[0]; }) : [];
+      var readAll = Promise.all(fileInputs.map(function (inp) {
+        var file = inp.files[0], max = parseFloat(inp.dataset.maxMb || '8') * 1048576;
+        if (file.size > max) return Promise.reject(new Error('Your photo is too large. Please use one under ' + inp.dataset.maxMb + ' MB.'));
+        return new Promise(function (res, rej) {
+          var r = new FileReader();
+          r.onload = function () { res({ name: inp.name, file: file, data: String(r.result).split(',')[1] }); };
+          r.onerror = function () { rej(new Error('We couldn’t read your photo. Please try another file.')); };
+          r.readAsDataURL(file);
+        });
+      }));
+      readAll.then(function (files) {
+        var body;
+        if (gas) {
+          var fd = new FormData(form); body = new URLSearchParams();
+          fd.forEach(function (v, k) { if (typeof v === 'string') body.append(k, v); });
+          files.forEach(function (f) { body.append(f.name + '_name', f.file.name); body.append(f.name + '_type', f.file.type || 'image/jpeg'); body.append(f.name + '_data', f.data); });
+        }
+        return fetch(form.action, gas ? { method: 'POST', body: body } : { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      })
         .then(function (res) {
+          if (res.ok && gas) {
+            return res.json().then(function (d) {
+              if (!d || !d.ok) throw new Error((d && d.error) || 'Something went wrong. Please try again.');
+              form.reset();
+              show(msg, 'ok', form.dataset.success || 'Thanks! Your message has been sent.');
+            });
+          }
           if (res.ok) {
             form.reset();
             var img = form.querySelector('.upload img'); if (img) img.remove();

@@ -454,7 +454,8 @@ def compete_page(ev):
     {ta("a-compd","Tell us about any competitions you've done","competition_details",hint="Event names, years and results. Leave blank if this is your first.",rows=3)}
     {ta("a-why","Why do you want to compete at Chef Battle?","why",req=True,hint="And what makes your cooking stand out?",rows=5)}
     {f("a-web","Website","website","url",ph_="https://",span2=True)}
-    {f("a-photo","Link to a photo of you or your food","photo_link","url",ph_="Instagram post, Google Drive or Dropbox link",span2=True)}
+    <div class="field span2"><label for="a-headshot">Headshot <span class="req">*</span></label><span class="hint">A clear, well-lit photo of you, ideally in your chef coat. JPG or PNG, up to 8 MB. We may use it to announce you if you're selected.</span><input class="input" id="a-headshot" name="headshot" type="file" accept="image/jpeg,image/png,image/webp,image/heic" required data-max-mb="8"></div>
+    {f("a-photo","Link to photos of your food (optional)","photo_link","url",ph_="Instagram post, Google Drive or Dropbox link",span2=True)}
   </div>
   <h3 class="h3 ap-h">03 · Membership &amp; Availability</h3>
   <div class="form-grid">

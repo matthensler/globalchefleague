@@ -12,6 +12,8 @@
  *
  * Each event gets its own tab (e.g. "Fox Cities"). New applications also email everyone in NOTIFY_EMAILS,
  * and each applicant gets a short confirmation email. Alert recipients are in NOTIFY_EMAILS below.
+ * Headshots are saved to a Google Drive folder named "Chef Battle Headshots" (one subfolder per event),
+ * and the Sheet's Headshot column links to each photo.
  */
 // Who gets an email alert for each new application. Add or remove addresses, separated by commas.
 var NOTIFY_EMAILS = [
@@ -19,13 +21,14 @@ var NOTIFY_EMAILS = [
   'matt@globalchefleague.com',
   'charmin@globalchefleague.com'
 ];
+var HEADSHOT_FOLDER = 'Chef Battle Headshots';    // Drive folder for uploaded headshots (created automatically)
 var REPLY_TO = 'hello@globalchefleague.com';   // where chefs' replies to the confirmation email go
 var FIELDS = [
   ['name', 'Name'], ['email', 'Email'], ['phone', 'Phone'], ['city', 'City / State'],
   ['business', 'Restaurant / Business'], ['title', 'Title'], ['experience', 'Years Cooking'],
   ['specialty', 'Cuisine / Specialty'], ['bio', 'Bio'], ['competition_experience', 'Competition Experience'],
   ['competition_details', 'Competition Details'], ['why', 'Why Compete'],
-  ['instagram', 'Instagram'], ['website', 'Website'], ['photo_link', 'Photo Link'],
+  ['instagram', 'Instagram'], ['website', 'Website'], ['headshot_url', 'Headshot'], ['photo_link', 'Food Photos Link'],
   ['membership', 'GCL Membership'], ['available', 'Available'], ['agree', 'Agreed to Terms']
 ];
 
@@ -33,6 +36,17 @@ function doPost(e) {
   var p = (e && e.parameter) || {};
   if (p._gotcha) return json_({ ok: true });                    // spam trap
   if (!p.name || !p.email) return json_({ ok: false, error: 'Missing name or email.' });
+
+  // Save the uploaded headshot to Drive and keep its link
+  if (p.headshot_data) {
+    try {
+      var blob = Utilities.newBlob(Utilities.base64Decode(p.headshot_data), p.headshot_type || 'image/jpeg',
+        (String(p.name).replace(/[^\w\- ]/g, '').trim() || 'chef') + ' - ' + (p.headshot_name || 'headshot.jpg'));
+      p.headshot_url = folder_(HEADSHOT_FOLDER, String(p.event || 'Chef Battle')).createFile(blob).getUrl();
+    } catch (err) {
+      p.headshot_url = 'Upload failed: ' + err;
+    }
+  }
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -72,6 +86,13 @@ function doPost(e) {
     });
   } catch (err) {}
   return json_({ ok: true });
+}
+
+function folder_(rootName, subName) {
+  var it = DriveApp.getFoldersByName(rootName);
+  var root = it.hasNext() ? it.next() : DriveApp.createFolder(rootName);
+  var sub = root.getFoldersByName(subName);
+  return sub.hasNext() ? sub.next() : root.createFolder(subName);
 }
 
 function doGet() { return json_({ ok: true, service: 'Chef Battle applications' }); }
