@@ -450,6 +450,7 @@ def compete_page(ev):
     {f("a-style","Cuisine or specialty","specialty",req=True,ph_="e.g. Modern Midwest, BBQ, Italian")}
     {sel("a-comp","Competition experience","competition_experience",["This would be my first","1–2 competitions","3 or more competitions"])}
     {f("a-ig","Instagram","instagram",ph_="@yourhandle")}
+    {ta("a-bio","Short chef bio","bio",req=True,hint="A few sentences about your background, training and where you cook. We may use this to introduce you if you're selected.",rows=5)}
     {ta("a-compd","Tell us about any competitions you've done","competition_details",hint="Event names, years and results. Leave blank if this is your first.",rows=3)}
     {ta("a-why","Why do you want to compete at Chef Battle?","why",req=True,hint="And what makes your cooking stand out?",rows=5)}
     {f("a-web","Website","website","url",ph_="https://",span2=True)}
