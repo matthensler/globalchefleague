@@ -16,8 +16,8 @@
 // Who gets an email alert for each new application. Add or remove addresses, separated by commas.
 var NOTIFY_EMAILS = [
   'hello@globalchefleague.com',
-  'MATT_EMAIL_HERE',
-  'CHARMIN_EMAIL_HERE'
+  'matt@globalchefleague.com',
+  'charmin@globalchefleague.com'
 ];
 var REPLY_TO = 'hello@globalchefleague.com';   // where chefs' replies to the confirmation email go
 var FIELDS = [
