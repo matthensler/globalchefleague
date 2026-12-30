@@ -1,5 +1,6 @@
 /**
- * Chef Battle chef applications -> Google Sheet + Google Drive (no emails are sent).
+ * Chef Battle chef applications -> Google Sheet + Google Drive, with an email alert to the team.
+ * Applicants do not receive an email.
  * Receives the "Apply to Compete" form at globalchefleague.com/chef-battle/<city>/compete/
  *
  * SETUP (one time, about 5 minutes):
@@ -14,6 +15,13 @@
  * Headshots are saved to a Google Drive folder named "Chef Battle Headshots" (one subfolder per event),
  * and the Sheet's Headshot column links to each photo.
  */
+// Team alert: who gets an email when a chef submits an application. Add or remove addresses as needed.
+// (Applicants do NOT get an email.)
+var ALERT_EMAILS = [
+  'hello@globalchefleague.com',
+  'matt@globalchefleague.com',
+  'charmin@globalchefleague.com'
+];
 var HEADSHOT_FOLDER = 'Chef Battle Headshots';    // Drive folder for uploaded headshots (created automatically)
 var FIELDS = [
   ['name', 'Name'], ['email', 'Email'], ['phone', 'Phone'], ['city', 'City / State'],
@@ -57,6 +65,17 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+
+  // Alert the team (applicants get no email)
+  try {
+    var lines = FIELDS.map(function (f) { return f[1] + ': ' + clean_(p[f[0]]); }).join('\n');
+    MailApp.sendEmail({
+      to: ALERT_EMAILS.join(','),
+      replyTo: p.email,
+      subject: 'New chef application: ' + (p.event || 'Chef Battle') + ' (' + p.name + ')',
+      body: lines + '\n\nAll applications: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+    });
+  } catch (err) {}
 
   return json_({ ok: true });
 }
