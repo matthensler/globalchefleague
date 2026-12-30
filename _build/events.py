@@ -64,7 +64,7 @@ EVENTS = [
                  ("Reserved Seating", "Per seat", "$40", 40, "Elevate your Chef Battle experience with premium reserved seating.",
                   ["All general admission benefits", "Guaranteed seat at an assigned table with premium placement"],
                   "Reserved seating is limited. Individual ticket holders may share a table with other guests."),
-                 ("Reserved Table of 8", "Eight guests", "$300", 300, "Experience Chef Battle together with your own exclusive table.",
+                 ("Reserved Table of 8", "Eight guests", "$400", 400, "Experience Chef Battle together with your own exclusive table.",
                   ["Admission for eight guests", "All general admission benefits for each guest", "Exclusive use of an assigned table", "Guaranteed seating together and premium placement"],
                   "Perfect for corporate outings, client entertainment, celebrations and groups of food enthusiasts.")],
          child_price=("Children's Admission", "Ages 3–11", "$15", 15),
