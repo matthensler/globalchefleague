@@ -1,0 +1,58 @@
+{
+  "slug": "ladonna-bell",
+  "name": "LaDonna",
+  "tagline": "Asian Chef",
+  "city": "Peoria, Illinois",
+  "region": "Illinois",
+  "primary_role": "League Chef",
+  "chapter": "",
+  "achievements": [],
+  "titles": [
+    "Quad cities Chef Battle"
+  ],
+  "specialty_stat": true,
+  "specialty": "Asian",
+  "rate": "From $50",
+  "stat_rate": "From $50",
+  "area": "Midwest",
+  "bio": "After graduating from Le Cordon Bleu, Las Vegas in Culinary\n Arts in 2012, I was a chef for Flavor Flav,\nHe was the first person to believe in my talent, \nHe encouraged me to open my own personal chef business. With his believing in me and planting that seed, I will love and respect him forever.\nI love making dishes that leave you talking about how \nmuch you could tell that I love cooking",
+  "services": [
+    [
+      "Private dining",
+      "From $50"
+    ],
+    [
+      "Catering and special events",
+      "From $80"
+    ],
+    [
+      "Cooking classes",
+      "From $40"
+    ],
+    [
+      "Corporate events",
+      "From $80"
+    ],
+    [
+      "Culinary experiences",
+      "From $90"
+    ]
+  ],
+  "specialties": [
+    "Cultural Fusions",
+    "Tasting Menus"
+  ],
+  "email": "innovativech3f@gmail.com",
+  "phone": "+15632690734",
+  "phone_display": "(563) 269-0734",
+  "website": "",
+  "booking": "",
+  "instagram": "",
+  "tiktok": "",
+  "facebook": "",
+  "photo": "assets/img/chefs/ladonna-bell.jpg",
+  "photo_pos": "center 25%",
+  "gallery": [
+    "assets/img/chefs/ladonna-bell-1.jpg"
+  ]
+}
