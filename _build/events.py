@@ -68,6 +68,7 @@ EVENTS = [
                   ["Admission for eight guests", "All general admission benefits for each guest", "Exclusive use of an assigned table", "Guaranteed seating together and premium placement"],
                   "Perfect for corporate outings, client entertainment, celebrations and groups of food enthusiasts.")],
          child_price=("Children's Admission", "Ages 3–11", "$15", 15),
+         cheferee=dict(img="competition-floor.jpg"),
          judge_seat=dict(price="$750", value=750, show_price=False, sold_out=False, img="judges.jpg"),
          hero_img="competition-floor.jpg",
          hosts=[("Hosted by", "Fox Cities Convention & Visitors Bureau", "fox-cities-cvb.svg", "https://www.foxcities.org/")],   # Waverly Beach is the venue, not a sponsor
@@ -218,6 +219,8 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
         faqs = [f for f in faqs if not f[0].startswith(drop)]
         faqs = [("Is seating guaranteed?", "No. Seating is limited, based on availability and first come, first served. Chef Battle is a walk-around event, so guests are encouraged to move between cooking stations.") if q == "Is seating guaranteed?"
                 else ("Will food be served to me if I have a seat?", "No. All guests are expected to get their bites from the chefs' stations.") if q.startswith("Will food be served") else (q, a) for q, a in faqs]
+    if ev.get("cheferee"):
+        faqs.append(("What is a Cheferee?", "A Cheferee is an honorary guest who gets a behind-the-scenes Chef Battle experience: access to the competition floor, an official Cheferee shirt, meeting the competing chefs, helping with the kickoff and countdown, and tasting the chefs' dishes. Availability is extremely limited, and no culinary experience is required."))
     MAIL = "hello@globalchefleague.com"
     fq = "".join(f'<details><summary>{e(q)}</summary><p>{faq_a(a)}</p></details>' for q, a in faqs)
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
@@ -263,6 +266,29 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
       {jcta}
       <p class="ev-judge-fine">Participation is subject to official competition rules and conflict-of-interest requirements.</p>
     </div>
+  </div>
+</section>'''
+    chef_html = ""
+    cf = ev.get("cheferee")
+    if cf:
+        cperks = ["Exclusive behind-the-scenes access", "Official Cheferee shirt to wear and keep", "Meet and interact with competing chefs",
+                  "Access to the competition floor", "Participation in the official competition kickoff", "Assist with monitoring the competition and countdown",
+                  "Taste dishes prepared by competing chefs", "Exclusive photo opportunities", "Recognition as an honorary Cheferee"]
+        chref = tickets_href if on_sale else "mailto:hello@globalchefleague.com?subject=" + quote(f"Cheferee: {name}")
+        chef_html = f'''<section class="ev-chf" id="cheferee" style="scroll-margin-top:76px">
+  <div class="wrap ev-chf-in">
+    <div class="ev-chf-copy">
+      <div class="ev-chf-flag">New · Extremely Limited Availability</div>
+      <h2 class="ev-chf-h">Be a Cheferee<span class="dot">!</span></h2>
+      <p class="ev-chf-sub">Don't just watch the battle. Be part of it!</p>
+      <p class="ev-chf-lead">Get closer to the action with this exclusive, behind-the-scenes Chef Battle experience. As an honorary Cheferee, you'll step onto the competition floor, interact with competing chefs and help keep the excitement going as they race against the clock.</p>
+      <div class="ev-chf-lh">Your Cheferee Experience includes:</div>
+      <ul class="ev-chf-list">{"".join(f"<li>{e(x)}</li>" for x in cperks)}</ul>
+      <p class="ev-chf-tag">Whether you're a passionate foodie, a cooking competition enthusiast or simply looking for an unforgettable experience, this is your chance to be part of the action.</p>
+      <a class="btn btn--primary btn--lg" href="{e(chref)}" {tattrs if on_sale else 'data-track="ticket_click"'} data-tier="cheferee">Become a Cheferee</a>
+      <p class="ev-chf-fine">Extremely limited availability at each event. No culinary experience required!</p>
+    </div>
+    <div class="ev-chf-pic"><img src="{{R}}{CB_IMG}{cf["img"]}" alt="Chefs cooking on the Chef Battle competition floor" loading="lazy"></div>
   </div>
 </section>'''
     video_html = ""
@@ -337,7 +363,7 @@ var o=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{f.src=f.s
   </div>
 </section>
 
-{judge_html}
+{judge_html}{chef_html}
 <section class="section bg-bone" id="chefs">
   <div class="wrap">
     {head_block("Meet the Competing Chefs", eyebrow="The Chefs")}
