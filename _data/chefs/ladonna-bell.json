@@ -1,21 +1,23 @@
 {
   "slug": "ladonna-bell",
   "name": "LaDonna",
-  "tagline": "Asian Chef",
+  "tagline": "Asian Fusion Chef",
   "city": "Peoria, Illinois",
   "region": "Illinois",
   "primary_role": "League Chef",
   "chapter": "",
-  "achievements": [],
+  "achievements": [
+    "League Champion"
+  ],
   "titles": [
-    "Chef Battle: Quad Cities"
+    "Quad Cities Chef Battle Champion"
   ],
   "specialty_stat": true,
-  "specialty": "Asian",
+  "specialty": "Asian Fusion",
   "rate": "From $50",
   "stat_rate": "From $50",
-  "area": "Midwest",
-  "bio": "After graduating from Le Cordon Bleu Las Vegas with a degree in Culinary Arts in 2012, I worked as a chef for Flavor Flav. He was the first person to believe in my talent, and he encouraged me to open my own personal chef business. For believing in me and planting that seed, I will love and respect him forever.\n\nI love making dishes that leave you talking about how much you could tell I love cooking.",
+  "area": "Peoria, the Quad Cities and the Midwest",
+  "bio": "A Le Cordon Bleu Las Vegas graduate in Culinary Arts (2012), LaDonna began her career as a personal chef for Flavor Flav. He was the first to believe in her talent and encouraged her to launch her own personal chef business, a push she says she'll always be grateful for.\n\nToday she brings Asian flavors, cultural fusions and tasting menus to private dinners, events and classes across the Midwest, and she's a Chef Battle champion, having won Chef Battle: Quad Cities. Her goal with every plate: dishes that leave you talking about how much love went into them.",
   "services": [
     [
       "Private dining",
@@ -39,7 +41,8 @@
     ]
   ],
   "specialties": [
-    "Cultural Fusions",
+    "Asian Cuisine",
+    "Cultural Fusion",
     "Tasting Menus"
   ],
   "email": "innovativech3f@gmail.com",
