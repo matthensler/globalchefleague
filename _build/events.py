@@ -220,7 +220,7 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
         faqs = [("Is seating guaranteed?", "No. Seating is limited, based on availability and first come, first served. Chef Battle is a walk-around event, so guests are encouraged to move between cooking stations.") if q == "Is seating guaranteed?"
                 else ("Will food be served to me if I have a seat?", "No. All guests are expected to get their bites from the chefs' stations.") if q.startswith("Will food be served") else (q, a) for q, a in faqs]
     if ev.get("cheferee"):
-        faqs.append(("What is a Cheferee?", "A Cheferee is an honorary guest who gets a behind-the-scenes Chef Battle experience: access to the competition floor, an official Cheferee shirt, meeting the competing chefs, helping with the kickoff and countdown, and tasting the chefs' dishes. Availability is extremely limited, and no culinary experience is required."))
+        faqs.append(("What is a Cheferee?", "A Cheferee is an honorary guest who gets a behind-the-scenes Chef Battle experience: access to the competition floor, an official Cheferee shirt, meeting the competing chefs, helping with the kickoff and countdown, and tasting the chefs' dishes. Only 2 Cheferee tickets are available, and no culinary experience is required."))
     MAIL = "hello@globalchefleague.com"
     fq = "".join(f'<details><summary>{e(q)}</summary><p>{faq_a(a)}</p></details>' for q, a in faqs)
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
@@ -278,7 +278,7 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
         chef_html = f'''<section class="ev-chf" id="cheferee" style="scroll-margin-top:76px">
   <div class="wrap ev-chf-in">
     <div class="ev-chf-copy">
-      <div class="ev-chf-flag">New · Extremely Limited Availability</div>
+      <div class="ev-chf-flag">Only 2 Tickets Available</div>
       <h2 class="ev-chf-h">Be a Cheferee<span class="dot">!</span></h2>
       <p class="ev-chf-sub">Don't just watch the battle. Be part of it!</p>
       <p class="ev-chf-lead">Get closer to the action with this exclusive, behind-the-scenes Chef Battle experience. As an honorary Cheferee, you'll step onto the competition floor, interact with competing chefs and help keep the excitement going as they race against the clock.</p>
@@ -286,7 +286,7 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
       <ul class="ev-chf-list">{"".join(f"<li>{e(x)}</li>" for x in cperks)}</ul>
       <p class="ev-chf-tag">Whether you're a passionate foodie, a cooking competition enthusiast or simply looking for an unforgettable experience, this is your chance to be part of the action.</p>
       <a class="btn btn--primary btn--lg" href="{e(chref)}" {tattrs if on_sale else 'data-track="ticket_click"'} data-tier="cheferee">Become a Cheferee</a>
-      <p class="ev-chf-fine">Extremely limited availability at each event. No culinary experience required!</p>
+      <p class="ev-chf-fine">Only 2 Cheferee tickets available. No culinary experience required!</p>
     </div>
     <div class="ev-chf-pic"><img src="{{R}}{CB_IMG}{cf["img"]}" alt="Chefs cooking on the Chef Battle competition floor" loading="lazy"></div>
   </div>
