@@ -220,7 +220,7 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
         faqs = [("Is seating guaranteed?", "No. Seating is limited, based on availability and first come, first served. Chef Battle is a walk-around event, so guests are encouraged to move between cooking stations.") if q == "Is seating guaranteed?"
                 else ("Will food be served to me if I have a seat?", "No. All guests are expected to get their bites from the chefs' stations.") if q.startswith("Will food be served") else (q, a) for q, a in faqs]
     if ev.get("cheferee"):
-        faqs.append(("What is a Cheferee?", "A Cheferee is an honorary guest who gets a behind-the-scenes Chef Battle experience: access to the competition floor, an official Cheferee shirt, meeting the competing chefs, helping with the kickoff and countdown, and tasting the chefs' dishes. Only 2 Cheferee tickets are available, and no culinary experience is required."))
+        faqs.append(("What is a Cheferee?", "A Cheferee is an honorary guest who gets a behind-the-scenes Chef Battle experience: access to the competition floor, an official Cheferee shirt, meeting the competing chefs, and helping with the kickoff and countdown. Only 2 Cheferee tickets are available, and no culinary experience is required."))
     MAIL = "hello@globalchefleague.com"
     fq = "".join(f'<details><summary>{e(q)}</summary><p>{faq_a(a)}</p></details>' for q, a in faqs)
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
@@ -273,7 +273,7 @@ W.createWidget({{widgetType:"checkout",eventId:"{eid}",modal:true,modalTriggerEl
     if cf:
         cperks = ["Exclusive behind-the-scenes access", "Official Cheferee shirt to wear and keep", "Meet and interact with competing chefs",
                   "Access to the competition floor", "Participation in the official competition kickoff", "Assist with monitoring the competition and countdown",
-                  "Taste dishes prepared by competing chefs", "Exclusive photo opportunities", "Recognition as an honorary Cheferee"]
+                  "Exclusive photo opportunities", "Recognition as an honorary Cheferee"]
         chref = tickets_href if on_sale else "mailto:hello@globalchefleague.com?subject=" + quote(f"Cheferee: {name}")
         chef_html = f'''<section class="ev-chf" id="cheferee" style="scroll-margin-top:76px">
   <div class="wrap ev-chf-in">
